@@ -142,3 +142,6 @@ begin
                   'updated_at', p.updated_at))
                   from public.pl_progress p where p.account_id = x.id), '[]'::json));
 end $$;
+
+-- Hilfsfunktion nur intern (sonst liesse sich abfragen, wer mit wem befreundet ist)
+revoke execute on function public._pl_sind_freunde(uuid, uuid) from public, anon, authenticated;
