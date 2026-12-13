@@ -1,0 +1,77 @@
+=== k01-p1
+T: Willkommen zum ersten Lernpaket in NMG. Es geht um eine Grundfrage des ganzen Semesters: Was ist eigentlich ein Phänomen?
+# Was ist ein Phänomen?
+> Im Alltag denken wir bei einem Phänomen an etwas Rätselhaftes. Im Sachunterricht ist die Bedeutung breiter.
+- Ein Phänomen ist etwas, das sich **zeigt**, **wahrgenommen** und **befragt** wird | Ein Phänomen ist etwas, das sich zeigt, das wir wahrnehmen und zu dem wir Fragen stellen.
+- Beispiel: Der **Altkleidersack** wird erst zum Phänomen, wenn wir genauer hinschauen | Nimm den Altkleidersack. Solange er einfach an der Strasse steht, ist er nur ein Gegenstand. Zum Phänomen wird er, wenn wir genauer hinschauen und fragen: Was ist darin, woher kommt es, und wohin geht es?
+- Phänomene sind der Ausgangspunkt für **Staunen, Fragen und Lernen** | Phänomene sind darum der Ausgangspunkt für Staunen, für Fragen und für sachunterrichtliches Lernen.
+# Ziel der Vorlesung
+> Die Vorlesung will lebensweltliche Phänomene mit fachwissenschaftlichen Perspektiven verbinden. Dazu gehören Fachkonzepte und die Denk-, Arbeits- und Handlungsweisen. Daraus ergeben sich vier Kompetenzziele.
+- Beobachtungen als **unterrichtlich relevante Phänomene** erkennen | Erstens: Du erkennst in alltäglichen Beobachtungen Phänomene, die für den Unterricht bedeutsam sind.
+- Zentrale **fachwissenschaftliche Perspektiven** charakterisieren | Zweitens: Du kannst die wichtigsten fachlichen Perspektiven beschreiben.
+- **Fachkonzepte** korrekt zur Erschliessung nutzen | Drittens: Du nutzt Fachkonzepte fachlich korrekt, um ein Phänomen zu erschliessen.
+- Phänomene **vielperspektivisch** erschliessen, Konsequenzen für den Unterricht ableiten | Und viertens: Du erschliesst ein Phänomen aus mehreren Perspektiven und leitest daraus ab, was das für deinen Unterricht bedeutet.
+# Ein Beispiel aus dem Unterricht
+> Stell dir vor, du stellst einen vollen Altkleidersack ins Schulzimmer. Zuerst schauen die Kinder einfach hin. Dann kommen die Fragen: Was ist da drin? Wem gehörten diese Kleider? Was passiert jetzt mit ihnen? Und schon wird aus einem gewöhnlichen Sack ein Phänomen, das die Klasse erforschen will.
+M Nicht der Gegenstand selbst, sondern das **Wahrnehmen, Befragen und Deuten** macht ihn zum Phänomen. | Merke dir: Nicht der Gegenstand selbst ist das Phänomen. Erst das Wahrnehmen, Befragen und Deuten macht ihn dazu.
+Z: Wenn in der Prüfung gefragt wird, warum etwas ein Phänomen ist, dann begründe immer mit diesen drei Tätigkeiten: wahrnehmen, befragen, deuten.
+
+=== k01-p2
+T: In diesem Lernpaket geht es um Kinderfragen. Du lernst vier Merkmale kennen, mit denen man Kinderfragen unterscheiden kann.
+# Warum Kinderfragen wichtig sind
+> Kinderfragen haben eine hohe Bedeutung für die Kompetenzentwicklung. Sie zeigen uns, was ein Kind schon weiss und wohin sein Denken gerade geht. Brinkmann unterscheidet im Jahr 2019 vier Merkmale.
+- **Vorerfahrungen und Vorkenntnisse:** Zeigt die Frage schon vorhandenes Wissen? | Das erste Merkmal sind Vorerfahrungen und Vorkenntnisse. Du fragst dich: Zeigt die Frage, dass das Kind schon etwas weiss?
+- **Aufmerksamkeitsfokus:** eng (ein Aspekt) oder breit (Zusammenhänge)? | Das zweite Merkmal ist der Aufmerksamkeitsfokus. Ist er eng, also auf einen einzelnen Aspekt gerichtet? Oder ist er breit und umfasst mehrere Informationen und Zusammenhänge?
+- **Neue konzeptuelle Verstehensweise:** Information ergänzen oder Verständnis verändern? | Das dritte Merkmal fragt nach einer neuen konzeptuellen Verstehensweise. Will das Kind nur eine Information ergänzen, oder soll sich sein bisheriges Verständnis verändern?
+- **Philosophischer Horizont:** öffnet die Frage einen Denkraum ohne feste Antwort? | Das vierte Merkmal ist der philosophische Horizont. Öffnet die Frage einen Denkraum, für den es keine feste, richtige Antwort gibt?
+# Ein Beispiel
+> Stell dir zwei Fragen zum Altkleidersack vor. «Wie viele Kleider sind im Sack?» Diese Frage hat einen engen Fokus und ergänzt nur eine Information.
++ «Ist es gerecht, gebrauchte Kleider in andere Länder zu schicken?» Diese Frage verknüpft vieles und öffnet einen philosophischen Denkraum.
+# Warum das für dich als Lehrperson wichtig ist
+> Wenn du Kinderfragen genau anschaust, erfährst du viel über ihr Vorwissen und ihr Denken. Du kannst dann besser entscheiden, wo du im Unterricht anknüpfst. Sammle zum Beispiel zu Beginn eines Themas alle Fragen der Kinder auf Kärtchen und ordne sie mit diesen vier Merkmalen.
+M Die Zuordnung hängt von **Vorwissen, Fokus und Erkenntnisziel** ab, nicht vom **Fragewort**! | Ganz wichtig: Die Einordnung einer Frage hängt von Vorwissen, Fokus und Erkenntnisziel ab. Das Fragewort allein sagt nichts. Auch eine Warum-Frage kann ganz einfach sein.
+Z: Schau in der Prüfung also nie nur auf das Fragewort. Frag dich: Was weiss das Kind schon, wie breit ist der Blick, und was will es eigentlich herausfinden?
+
+=== k01-p3
+T: Dieses Lernpaket zeigt dir das Kompetenzstufenmodell für Kinderfragen. Es hat fünf Stufen, und wir gehen sie alle am Beispiel Altkleidersack durch.
+# Die Stufen eins bis drei
+- **Stufe 1:** kaum Vorwissen, enger Fokus, einzelne Informationen · «Wie viele Kleider sind im Sack?» | Auf Stufe eins hat das Kind kaum Vorwissen und einen engen Fokus. Es fragt nach einzelnen Informationen, Namen, Grössen oder Rekorden. Zum Beispiel: Wie viele Kleider sind im Sack?
+- **Stufe 2:** Vorwissen oder breiterer Fokus, vergleichen und ordnen · «Welche mir bekannten Stoffarten sind darin?» | Auf Stufe zwei zeigt sich Vorwissen oder ein breiterer Fokus. Das Kind will sein Weltverständnis ausdifferenzieren, also vergleichen und ordnen. Etwa: Welche der mir bekannten Stoffarten sind darin?
+- **Stufe 3:** weiter Fokus, Erklärungen und Zusammenhänge · «Warum lässt sich nicht jedes Kleid gleich gut recyceln?» | Auf Stufe drei ist der Fokus weit. Das Kind sucht Erklärungen und Zusammenhänge und stellt anspruchsvollere Warum- oder Wie-Fragen. Zum Beispiel: Warum lässt sich nicht jedes Kleidungsstück gleich gut wiederverwerten?
+# Die Stufen vier und fünf
+- **Stufe 4:** deutliches Vorwissen, Ursachen und Regelmässigkeiten erforschen · «Mischgewebe bestehen aus mehreren Fasern. Wie beeinflusst das das Recycling?» | Auf Stufe vier bringt das Kind deutliches Vorwissen mit. Es erforscht Ursachen und Regelmässigkeiten und entwickelt sein Verständnis grundlegend weiter. Etwa: Ich weiss, dass Mischgewebe aus mehreren Fasern bestehen. Wie beeinflusst das die Wiederverwertung?
+- **Stufe 5:** Kenntnisse verknüpfen, Fachbegriffe reflektiert, komplexe Schlüsse · «Ist es gerecht, gebrauchte Kleidung zu exportieren?» | Auf Stufe fünf verknüpft das Kind Kenntnisse, verwendet Fachbegriffe reflektiert und zieht komplexe Schlussfolgerungen. Manchmal wird die Frage philosophisch oder moralisch, zum Beispiel: Ist es gerecht, gebrauchte Kleidung in andere Länder zu exportieren?
+M **Prüfungsfalle:** Nicht jede Warum-Frage ist Stufe 3 oder 4. Stufe 5 muss nicht philosophisch sein. | Achtung, das ist eine typische Prüfungsfalle. Nicht jede Warum-Frage ist automatisch Stufe drei oder vier. Und Stufe fünf muss nicht zwingend philosophisch sein. Auch komplexe fachliche Schlussfolgerungen zählen dazu.
+Z: Ordne eine Frage also immer nach Vorwissen, Fokus und Tiefe des Verstehens ein. Ein Tipp für den Unterricht: Mit dem Modell kannst du Kinderfragen sammeln und gezielt die Fragen auswählen, mit denen die Klasse ihr Verständnis weiterentwickelt. Am besten übst du das Zuordnen gleich mit den Lernkarten.
+
+=== k01-p4
+T: In diesem Lernpaket lernst du sieben fachliche Perspektiven kennen. Mit ihnen kannst du jedes Phänomen aus verschiedenen Blickwinkeln betrachten.
+# Was macht eine Disziplin aus?
+> Nach Trevisan aus dem Jahr 2020 hat jede wissenschaftliche Disziplin ihre eigenen Fragen, ihre eigenen Methoden sowie eigene Begriffe und Theorien. Darum sieht jede Perspektive etwas anderes am selben Phänomen.
+# Die sieben Perspektiven, Teil 1
+- **Ethisch-philosophisch:** Werte, Beurteilung | Die ethisch-philosophische Perspektive fragt nach Werten und danach, wie man etwas beurteilt. Ist es zum Beispiel richtig, so viele Kleider zu kaufen?
+- **Religionskundlich:** religiöse Symbolik | Die religionskundliche Perspektive interessiert sich für religiöse Symbolik, zum Beispiel für Kleidung bei religiösen Festen.
+- **Historisch:** Wandel, Vergangenheit | Die historische Perspektive fragt nach der Vergangenheit und nach dem Wandel: Wie hat sich Kleidung über die Zeit verändert?
+- **Geografisch:** Räume, Anbaugebiete, Landschaft | Die geografische Perspektive schaut auf Räume, Anbaugebiete und Landschaften: Wo wächst zum Beispiel die Baumwolle?
+# Die sieben Perspektiven, Teil 2
+- **Sozioökonomisch:** Produktion, Transport, Verkauf, Kosten | Die sozioökonomische Perspektive fragt nach Produktion, Transport, Verkauf und Kosten.
+- **Naturwissenschaftlich-technisch:** Entstehung, Material, Technik | Die naturwissenschaftlich-technische Perspektive untersucht Entstehung, Material und Technik, also zum Beispiel: Woraus besteht eine Faser?
+- **Sozial:** Zusammenleben, gesellschaftliche Strukturen | Und die soziale Perspektive schaut auf das Zusammenleben und auf gesellschaftliche Strukturen.
+# Alle sieben an einem Beispiel
+> Nehmen wir ein T-Shirt. Woraus besteht es? Das fragt die Naturwissenschaft. Wo wurde es hergestellt? Das fragt die Geografie. Was hat es gekostet und wer hat daran verdient? Das ist sozioökonomisch. Wie trug man früher T-Shirts? Das ist historisch. Ist es gerecht, wie es produziert wurde? Das ist ethisch. Und warum tragen alle in der Klasse dieselbe Marke? Das ist die soziale Perspektive.
+M Der Perspektivenüberblick ist zentral für jede **Sachanalyse**. | Merke dir: Dieser Überblick über die Perspektiven ist zentral für jede Sachanalyse, also wenn du ein Unterrichtsthema fachlich vorbereitest.
+Z: Eine gute Eselsbrücke ist, dir zu jeder Perspektive eine typische Frage zum Altkleidersack zu überlegen. Dann kannst du in der Prüfung jede Frage schnell der richtigen Perspektive zuordnen.
+
+=== k01-p5
+T: Dieses Lernpaket erklärt dir den Begriff Vielperspektivität. Er ist ein Schlüsselbegriff im Sachunterricht.
+# Zwei Arten von Perspektiven
+- **Disziplinäre Perspektiven** · Wissenschaftsorientierung · «Wer hat den Kleidersack erfunden?» | Auf der einen Seite stehen die disziplinären Perspektiven. Sie stehen für Wissenschaftsorientierung und führen zu fachlich geprägten Fragen, zum Beispiel: Wer hat den Kleidersack erfunden?
+- **Subjektive Perspektiven** · Kindorientierung · «Was würde ich aus dem Kleidersack anziehen?» | Auf der anderen Seite stehen die subjektiven Perspektiven der Kinder. Sie stehen für Kindorientierung und führen zu persönlichen, lebensweltlichen Fragen, etwa: Was würde ich aus dem Kleidersack anziehen?
+# Was ist Vielperspektivität?
+- Fachliche Sichtweisen und kindliche Zugänge **in Beziehung setzen** | Vielperspektivität bedeutet, dass man die fachlichen Sichtweisen und die kindlichen Zugänge miteinander in Beziehung setzt. Es reicht also nicht, nur das eine oder nur das andere zu berücksichtigen.
+- Die **Fachbrille:** je nach Perspektive treten andere Aspekte in den Vordergrund | Ein hilfreiches Bild ist die Fachbrille. Je nachdem, welche Brille du aufsetzt, treten andere Aspekte desselben Phänomens in den Vordergrund.
+F s01-14 | Folie aus der Einführung | Auf dieser Folie siehst du die Idee der Fachbrillen. Dasselbe Phänomen sieht unter der historischen Brille ganz anders aus als unter der naturwissenschaftlichen oder der sozialen Brille.
+M Vielperspektivität = **Wissenschaftsorientierung** und **Kindorientierung** verbinden | Merke dir: Vielperspektivität verbindet Wissenschaftsorientierung und Kindorientierung.
+# Ein Beispiel für die Planung
+> Du planst eine Lektion zum Altkleidersack. Aus fachlicher Sicht möchtest du klären, was mit den Kleidern passiert. Die Kinder interessiert aber vielleicht zuerst, welche Kleider sie selbst schon weggegeben haben, und warum. Vielperspektivischer Unterricht startet bei diesen Kinderfragen und führt sie zu den fachlichen Fragen hin.
+Z: Wenn du eine Unterrichtsidee planst, prüfe also beides: Welche fachlichen Perspektiven sind wichtig, und welche Fragen haben die Kinder selbst?

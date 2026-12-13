@@ -319,13 +319,23 @@
         const n = (k.pakete || []).indexOf(p) + 1, d = getP(fid, "read", p.id);
         return `<li><a class="paket ${d ? "done" : ""} ${p.stern ? "starred" : ""}" href="#/${fid}/theorie/${k.id}/${p.id}">
           <span class="pk-check">${d ? "✓" : n}</span>
-          <span class="pk-body"><b>${esc(p.titel)}</b><small>${p.stern ? "⭐ Sternstoff · " : ""}ca. ${paketMinuten(p)} Min.${(p.folien || []).length ? " · " + p.folien.length + " Originalfolie" + (p.folien.length > 1 ? "n" : "") : ""}</small></span>
+          <span class="pk-body"><b>${esc(p.titel)}</b><small>${p.stern ? "⭐ Sternstoff · " : ""}ca. ${paketMinuten(p)} Min.${videoSek(fid, p.id) ? " · 🎬 Video " + mmss(videoSek(fid, p.id)) : ""}${(p.folien || []).length ? " · " + p.folien.length + " Originalfolie" + (p.folien.length > 1 ? "n" : "") : ""}</small></span>
           <span class="pk-go">${d ? "Erledigt" : "Lesen"} ›</span></a></li>`;
       }).join("")}</ol>
       <div class="pager">
         ${prev ? `<a class="btn ghost" href="#/${fid}/theorie/${prev.id}">‹ ${esc(prev.titel)}</a>` : "<span></span>"}
         ${next ? `<a class="btn ghost" href="#/${fid}/theorie/${next.id}">${esc(next.titel)} ›</a>` : `<a class="btn ghost" href="#/${fid}/karten">Zu den Lernkarten ›</a>`}
       </div>`, "narrow");
+  }
+  /* Erklärvideos: videos/<fach>/<paket>.mp4 (+ .vtt Untertitel, .jpg Vorschau); Liste in js/inhalt/videos.js */
+  const videoSek = (fid, pid) => ((window.PHC_VIDEOS || {})[fid] || {})[pid] || 0;
+  const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+  function videoBox(fid, p) {
+    const sek = videoSek(fid, p.id); if (!sek) return "";
+    const b = "videos/" + fid + "/" + p.id;
+    return `<figure class="video-box"><video controls preload="none" playsinline poster="${b}.jpg?v=${window.PHC_V || 1}">
+        <source src="${b}.mp4?v=${window.PHC_V || 1}" type="video/mp4"><track kind="captions" src="${b}.vtt?v=${window.PHC_V || 1}" srclang="de" label="Deutsch"></video>
+      <figcaption>🎬 Erklärvideo · ${mmss(sek)} Min. · Untertitel über das CC-Symbol im Player</figcaption></figure>`;
   }
   function paketMinuten(p) {
     const words = String(p.html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length + String(p.merke || "").split(/\s+/).length;
@@ -344,6 +354,7 @@
         <p class="eyebrow">${esc(k.titel)} · Paket ${i + 1} von ${list.length}</p>
         <h1>${esc(p.titel)}</h1>
         ${p.stern ? `<p>${sternBadge("Sternstoff – auf jeden Fall lernen")}</p>` : ""}
+        ${videoBox(fid, p)}
         <div class="prose">${p.html || ""}</div>
         ${(p.bilder || (p.bild ? [p.bild] : [])).map(b => bild(b)).join("")}
         ${p.merke ? `<div class="merke"><b>Merke</b><p>${p.merke}</p></div>` : ""}

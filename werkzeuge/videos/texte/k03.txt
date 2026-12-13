@@ -1,0 +1,87 @@
+=== k03-p1
+T: Willkommen im Kapitel «Fell, Federn, Haut und Schuppen». In diesem ersten Paket geht es um die fünf Wirbeltierklassen und um den Aufbau der Haut.
+# Die fünf Wirbeltierklassen
+> Alle Wirbeltiere haben etwas gemeinsam: eine Wirbelsäule und ein inneres Skelett. Man unterscheidet fünf Klassen.
+- **Fische:** Bachforelle, Seepferdchen | Die Fische, zum Beispiel die Bachforelle oder das Seepferdchen.
+- **Amphibien:** Grasfrosch, Feuersalamander | Die Amphibien, also Lurche, wie der Grasfrosch oder der Feuersalamander.
+- **Reptilien:** Zauneidechse, Ringelnatter | Die Reptilien, wie die Zauneidechse oder die Ringelnatter.
+- **Vögel:** Rotkehlchen, Kaiserpinguin | Die Vögel, vom Rotkehlchen bis zum Kaiserpinguin.
+- **Säugetiere:** Rotfuchs, Tümmler, Mensch | Und die Säugetiere, zum Beispiel der Rotfuchs, der Tümmler, also ein Delfin, und auch der Mensch.
+# Die drei Hautschichten
+- **Oberhaut (Epidermis):** äusserste Schicht; daraus entstehen Haare, Federn, Hautdrüsen | Die Oberhaut, auch Epidermis genannt, ist die äusserste Schicht. Aus ihr entstehen Haare, Federn und Hautdrüsen.
+- **Lederhaut (Dermis):** Blutgefässe, Nerven, Sinneszellen | Darunter liegt die Lederhaut, die Dermis. Sie enthält Blutgefässe, Nerven und Sinneszellen. Sie versorgt die Oberhaut und gibt der Haut Stabilität.
+- **Unterhaut (Subcutis):** Binde- und Fettgewebe; Polster, Energiespeicher | Ganz unten liegt die Unterhaut, die Subcutis. Sie besteht aus Binde- und Fettgewebe, polstert den Körper und speichert Energie.
+F s03-07 | Folie aus der Vorlesung | Hier siehst du die Hautschichten im Schnitt. Versuche, Oberhaut, Lederhaut und Unterhaut auf dem Bild zu finden.
+# Ektotherm oder endotherm?
+- **Ektotherm** (Fische, Amphibien, Reptilien): nutzen Umgebungswärme, bei Kälte weniger aktiv | Fische, Amphibien und Reptilien sind ektotherm. Sie nutzen die Wärme der Umgebung. Wenn es kalt ist, sind sie weniger aktiv.
+- **Endotherm** (Vögel, Säugetiere): erzeugen Wärme im Stoffwechsel, brauchen mehr Energie | Vögel und Säugetiere sind endotherm. Sie erzeugen ihre Wärme selbst durch den Stoffwechsel. Dafür brauchen sie aber auch mehr Energie, also mehr Nahrung.
+M **Ekto** = Wärme von aussen · **Endo** = Wärme von innen | Eine einfache Eselsbrücke: Ekto heisst aussen, die Wärme kommt also von aussen. Endo heisst innen, die Wärme kommt von innen.
+Z: Deshalb brauchen gerade Vögel und Säugetiere eine gute Isolation durch Federn oder Fell. Darum geht es in den nächsten Paketen.
+
+=== k03-p2
+T: In diesem Lernpaket geht es um die Haare der Säugetiere: wie ein Haar aufgebaut ist, welche Haartypen es gibt, und wozu Haare dienen.
+# Aufbau eines Haares
+- Haar aus **Keratin** (Haarmark, Haarrinde) | Ein Haar besteht aus Keratin, also einem Eiweiss. Innen liegt das Haarmark, darum herum die Haarrinde.
+- **Haarschaft** = sichtbarer Teil · **Haarwurzel** in der Haut, umgeben von der Wurzelscheide | Der Haarschaft ist der Teil, den wir sehen. Die Haarwurzel steckt in der Haut und ist von der Wurzelscheide umgeben.
+- **Haarpapille:** versorgt mit Sauerstoff und Nährstoffen, steuert neue Haarzellen | Die Haarpapille versorgt das Haar mit Sauerstoff und Nährstoffen und steuert die Bildung neuer Haarzellen. Weitere Begriffe sind die Haarzwiebel, der Haarmuskel und die Talgdrüse.
+# Wenn sich das Fell aufstellt
+- Haarmuskel kontrahiert → Haar richtet sich auf | Zieht sich der Haarmuskel zusammen, richtet sich das Haar auf. Das kennst du als Gänsehaut.
+- → dickere **ruhende Luftschicht**, grösserer Körperumriss, Talgdrüse aktiviert | Dadurch entsteht eine dickere ruhende Luftschicht, die besser isoliert. Das Tier wirkt grösser, und die Talgdrüse wird aktiviert.
+F s03-10 | Folie aus der Vorlesung | Auf dieser Folie siehst du den Aufbau des Haares mit Haarmuskel und Talgdrüse.
+# Haartypen und Haarwechsel
+- **Leit- und Grannenhaare** = Deckhaar (Schutz) · **Wollhaare** = Unterfell (isoliert) | Leit- und Grannenhaare bilden das Deckhaar und schützen. Die Wollhaare bilden das Unterfell und isolieren.
+- **Winterfell:** länger und dichter · Haarwechsel über die **Tageslänge** gesteuert | Das Winterfell ist länger und dichter. Wichtig: Der Haarwechsel wird über die Tageslänge und damit über Hormone gesteuert, nicht über die Temperatur.
+# Funktionen der Haare
+- **Tasten · Isolation · Schutz · Tarnung · optische Signale** | Haare haben viele Funktionen. Sie dienen dem Tasten, zum Beispiel die Schnurrhaare. Sie isolieren. Sie schützen, etwa als Stacheln. Sie tarnen, wie beim Eisbär oder beim Hermelin. Und sie senden Signale: Das Stinktier warnt mit seinem Muster, und beim Zebra hilft es beim Erkennen.
+M Haarwechsel: gesteuert über die **Tageslänge**, nicht über die Temperatur! | Merke dir besonders: Der Haarwechsel richtet sich nach der Tageslänge, nicht nach der Temperatur. Das ist eine typische Prüfungsfrage.
+
+=== k03-p3
+T: In diesem Lernpaket geht es um die Federn der Vögel. Du lernst den Aufbau einer Feder und die verschiedenen Federtypen kennen.
+# Aufbau einer Feder
+- **Kiel** = Schaft + Spule | Der Kiel einer Feder besteht aus dem Schaft und der Spule. Die Spule ist der untere, hohle Teil, der in der Haut steckt.
+- Schaft trägt **Federäste** mit **Federstrahlen** | Am Schaft sitzen die Federäste, und an den Federästen wiederum die Federstrahlen.
+- **Bogenstrahlen** und **Hakenstrahlen** verzahnen sich → geschlossene **Fahne** | Es gibt Bogenstrahlen und Hakenstrahlen. Sie verzahnen sich wie ein Klettverschluss. So entsteht eine geschlossene Fläche, die Fahne.
+- **Daunen** haben keine Haken → keine geschlossene Fahne | Daunen haben keine Hakenstrahlen. Darum bilden sie keine geschlossene Fahne, sondern sind locker und flauschig.
+F s03-30 | Folie aus der Vorlesung | Die Folie zeigt den Aufbau der Feder. Achte auf die kleinen Haken, die die Strahlen verbinden.
+# Die Federtypen
+- **Schwungfeder:** Flügel; Auftrieb und Vortrieb | Die Schwungfedern sitzen am Flügel und sorgen für Auftrieb und Vortrieb.
+- **Steuerfeder:** Schwanz; steuern, bremsen | Die Steuerfedern sitzen am Schwanz. Mit ihnen steuert und bremst der Vogel.
+- **Deckfeder:** bedeckt den Körper, glatte Form | Die Deckfedern bedecken den Körper und geben ihm eine glatte Form.
+- **Daune:** weiche Büschelfeder unter den Deckfedern; Wärmeisolation | Die Daunen sind weiche Büschelfedern unter den Deckfedern. Sie isolieren.
+- **Schmuckfeder:** Signal, Balz, Partnerwahl | Und die Schmuckfedern am Kopf oder Schwanz dienen als Signal bei der Balz und bei der Partnerwahl.
+# Aufgaben und Daunengewinnung
+- Wärmeisolierung · Flug · Schutz · Fortpflanzung | Alle Federn zusammen dienen der Wärmeisolierung, dem Flug, dem Schutz und der Fortpflanzung.
+- Daunen: **Lebendrupf** (tierschutzproblematisch), Mauser, tote Tiere | Daunen für Jacken und Decken werden auf drei Arten gewonnen: durch Lebendrupf, was tierschutzrechtlich problematisch ist, durch Sammeln bei der Mauser, oder von toten Tieren.
+M Daune = **ohne Haken**, darum keine Fahne, darum ideal zum **Isolieren** | Merke dir: Die Daune hat keine Haken, bildet darum keine Fahne, und genau deshalb hält sie so viel Luft fest und isoliert so gut.
+
+=== k03-p4
+T: In diesem Lernpaket vergleichen wir die Haut von Fischen, Reptilien und Amphibien. Jede ist an einen anderen Lebensraum angepasst.
+# Fische
+- Oberhaut mit vielen **Schleimdrüsen** bedeckt die **Schuppen** (Knochenplättchen) | Bei Fischen bedeckt eine Oberhaut mit vielen Schleimdrüsen die Schuppen. Die Schuppen selbst sind kleine Knochenplättchen.
+- Schutz vor Erregern · geringer **Strömungswiderstand** · Wasserhaushalt · Tarnung | Der Schleim schützt vor Krankheitserregern, verringert den Strömungswiderstand im Wasser und hilft beim Wasserhaushalt. Die Färbung dient der Tarnung.
+# Reptilien
+- **Trockene Hornschuppen** aus Keratin | Reptilien haben trockene Hornschuppen aus Keratin.
+- Barriere gegen **Austrocknung** · Sonnenwärme aufnehmen · Fortbewegung (Schlangen) | Diese Schuppen schützen vor dem Austrocknen. Das ist wichtig, weil viele Reptilien an Land in trockenen Gebieten leben. Sie helfen auch, Sonnenwärme aufzunehmen, und bei Schlangen sogar bei der Fortbewegung.
+# Amphibien
+- **Nackte, feuchte Haut** → Hautatmung, Wasseraufnahme | Amphibien haben eine nackte, feuchte Haut. Über sie atmen sie teilweise, und sie nehmen auch Wasser auf.
+- **Schleimdrüsen** gegen Austrocknung · **Giftdrüsen** gegen Feinde | Schleimdrüsen schützen vor dem Austrocknen, Giftdrüsen schützen vor Feinden.
+- Laubfrosch: Tarnung · Rotbauchunke: Warnsignal | Der Laubfrosch tarnt sich mit seiner grünen Farbe. Die Rotbauchunke dagegen warnt Feinde mit ihrem roten Bauch.
+# Eine Verstehensfrage
+> Warum ist die Haut von Amphibien stärker durchblutet als die von Reptilien? Bei der Hautatmung wandert Sauerstoff durch die feuchte Haut ins Blut, und Kohlendioxid in die andere Richtung. Eine gute Durchblutung unterstützt diesen Gasaustausch. Reptilien atmen dagegen über ihre Lungen.
+M Fisch: Schleimhaut mit Schuppen · Amphib: feuchte nackte Haut · Reptil: trockene Hornschuppen · Vogel: Federn · Säuger: Haare | Merke dir die Übersicht: Fische haben eine Schleimhaut mit Schuppen, Amphibien eine feuchte, nackte Haut, Reptilien trockene Hornschuppen, Vögel Federn und Säugetiere Haare.
+Z: Bei Verstehensfragen wie der zur Durchblutung lohnt es sich, immer den Zusammenhang von Bau und Funktion zu erklären.
+
+=== k03-p5
+T: In diesem Lernpaket geht es um Pelze, um ein Experiment zur Isolation und um ein wichtiges Prinzip, das Tiere und Menschen gleichermassen nutzen.
+# Pelze
+- Felle schon in der **Steinzeit:** Kleidung, Wetterschutz, Decke, Behausung | Schon in der Steinzeit nutzten Menschen Felle: als Kleidung, als Wetterschutz, als Decke und sogar für ihre Behausungen.
+- Pelztiere: **Nerz** (dicht, wasserabweisend), Waschbär, Chinchilla, Zobel, Nutria | Typische Pelztiere sind der Nerz mit seinem dichten, wasserabweisenden Fell, der Waschbär, das Chinchilla, der Zobel und die Nutria.
+# Das Experiment
+> Im Seminar wurde untersucht, wie gut verschiedene Materialien isolieren. Gefässe mit warmem Wasser wurden mit Fell, Leder oder Federn umhüllt.
+- **Gleiche** Starttemperatur, Gefässgrösse und Messdauer | Damit der Vergleich fair ist, müssen Starttemperatur, Gefässgrösse und Messdauer bei allen Gefässen gleich sein. Nur das Isolationsmaterial wird verändert.
+- **Kleinere Temperaturabnahme** = bessere Isolation | Gemessen wird, wie stark die Temperatur sinkt. Je kleiner die Abnahme, desto besser isoliert das Material.
+# Das Prinzip dahinter
+- Wollhaare und Daunen halten **ruhende Luft** fest | Wollhaare beim Schaf und Daunen beim Vogel halten ruhende Luft fest. Ruhende Luft leitet Wärme schlecht, darum isoliert sie gut.
+- Der Mensch nutzt **dasselbe Prinzip** in Kleidung und Decken | Der Mensch nutzt genau dasselbe Prinzip, zum Beispiel in Daunenjacken, Wollpullovern und Bettdecken.
+M Isolation hängt von der **Struktur** ab, nicht nur vom Material. | Merke dir: Ob etwas gut isoliert, hängt nicht nur vom Material ab, sondern vor allem von seiner Struktur, also davon, wie viel ruhende Luft es festhalten kann.
+Z: Das ist eine typische Verstehensleistung für die Prüfung. Du verbindest den Bau von Fell oder Federn mit ihrer Funktion und überträgst das Prinzip auf den Alltag.

@@ -1,0 +1,99 @@
+=== k09-p1
+T: Willkommen im Kapitel Stoffströme. Die Leitfrage lautet: Ist der Altkleidersack der Anfang vom Ende? In diesem ersten Paket geht es darum, was ein Stoffstrom ist, und wie viele Alttextilien in der Schweiz gesammelt werden.
+# Was ist ein Stoffstrom?
+- Der **Weg eines Materials** durch verschiedene Prozesse | Ein Stoffstrom beschreibt den Weg eines Materials durch verschiedene Prozesse.
+- Gebrauch → Sammlung → Sortierung → Wiederverwendung, Recycling oder Entsorgung | Bei Kleidung ist das zum Beispiel der Weg vom Gebrauch über die Sammlung und die Sortierung bis zur Wiederverwendung, zum Rißaikling oder zur Entsorgung.
+- Der Altkleidersack ist **nicht automatisch** der Beginn eines geschlossenen Kreislaufs | Wichtig: Der Altkleidersack ist nicht automatisch der Beginn eines geschlossenen Kreislaufs. Was mit den Kleidern passiert, ist viel komplizierter.
+# Die Zahlen aus der BAFU-Studie
+> Die Zahlen stammen aus einer Studie von Faist und anderen im Auftrag des Bundesamts für Umwelt aus dem Jahr 2024. Sie beziehen sich auf das Jahr 2022.
+- ca. **60 000 t** (6,7 kg pro Person) **separat gesammelt** ≈ 60 % | Rund 60000 Tonnen Alttextilien wurden separat gesammelt. Das sind 6,7 Kilogramm pro Person, also rund 60 Prozent.
+- ca. **36 700 t** (4,1 kg pro Person) im **Haushaltskehricht** ≈ 40 % | Rund 36700 Tonnen landeten im Haushaltskehricht, 4,1 Kilogramm pro Person. Das sind rund 40 Prozent.
+- Sortierung: ca. **2 % in der Schweiz**, **98 % im Ausland** | Von den separat gesammelten Textilien werden nur etwa 2 Prozent in der Schweiz sortiert, ganze 98 Prozent im Ausland.
+F s09-07 | Folie aus der Vorlesung | Diese Grafik zeigt die Stoffströme der Alttextilien in der Schweiz.
+# Qualität und Sammlung
+- Qualität: **39 %** höchste, **49 %** mittlere bis niedrige, **12 %** Abfall | Bei der Qualität sieht es so aus: 39 Prozent haben höchste Qualität, 49 Prozent mittlere bis niedrige Qualität, und 12 Prozent sind Abfall.
+- Sortieren ist **aufwändige Handarbeit** · grosse Sammelorganisationen: TEXAID, Tell-Tex | Das Sortieren ist aufwändige Handarbeit. Grosse Sammelorganisationen in der Schweiz sind Tex-Eid und Tell-Tex.
+M Leseregel der Grafik: **gleichfarbige Pfeile** ergeben je **100 %**, **Fragezeichen** markieren **unbekannte Mengen**. | Und eine wichtige Leseregel für die Grafik: Gleichfarbige Pfeile ergeben zusammen jeweils 100 Prozent. Fragezeichen markieren Mengen, die niemand genau kennt.
+Z: Die Zahlen 60 zu 40 und 2 zu 98 solltest du dir für die Prüfung merken. Sie kommen gerne in Zuordnungsaufgaben vor.
+
+=== k09-p2
+T: In diesem Lernpaket geht es darum, was nach der Sortierung mit den Alttextilien passiert, und welche Rißaikling-Verfahren es gibt.
+# Nach der Sortierung
+- ca. **60 % Secondhand** · **28 %** stoffliche Verwertung · **12 %** Verbrennung/Deponie | Von der sortierten Ware gehen etwa 60 Prozent in den Sekkendhänd-Verkauf. 28 Prozent werden stofflich verwertet, und 12 Prozent werden verbrannt oder deponiert.
+- Bezogen auf **sortierte** Ware · der Weg im Ausland ist oft **unbekannt** | Achtung: Diese Zahlen beziehen sich auf die sortierte Ware. Was danach im Ausland mit den Kleidern passiert, ist oft unbekannt.
+- Grosse saugfähige Stücke → **Putzlappen** | Grosse, saugfähige Stücke werden übrigens zu Putzlappen verarbeitet.
+# Drei Recyclingverfahren
+- **Mechanisch:** Textilien werden **gerissen**; lange Fasern → Garn, kurze → Vlies, Dämmmaterial | Beim mechanischen Verfahren werden die Textilien gerissen. Lange Fasern können wieder zu Garn werden, kurze zu Vlies oder Dämmmaterial. Vorher müssen Störelemente entfernt werden.
+- **Chemisch:** Chemikalien zerlegen in Polymere oder Monomere; Polyester eignet sich besonders | Beim chemischen Verfahren zerlegen Chemikalien die Materialien in Polymere oder Monomere. Polyester eignet sich dafür besonders. Viele Verfahren sind aber noch in Entwicklung.
+- **Thermochemisch:** Hitze und Chemie spalten in kleine Bausteine; frühes Stadium | Beim thermochemischen Verfahren spalten Hitze und chemische Prozesse das Material in kleine Bausteine. Diese Technik steckt noch in einem frühen Stadium.
+# Was das Recycling erschwert
+- Knöpfe, Reissverschlüsse, Aufdrucke, Verunreinigungen | Das Rißaikling wird erschwert durch Knöpfe, Reissverschlüsse, Aufdrucke und Verunreinigungen.
+- Kleine Stoffreste, fehlende Materialangaben, **Mischgewebe**, zu kurze Fasern | Und durch kleine Stoffreste, fehlende Materialangaben, Mischgewebe und zu kurze Fasern. Besonders Mischgewebe sind schwierig, weil man die Fasern kaum trennen kann.
+M **Thermochemisches Recycling ≠ thermische Verwertung**: Thermische Verwertung = Verbrennung in der **KVA**. | Merke dir eine wichtige Unterscheidung: Thermochemisches Rißaikling ist nicht dasselbe wie thermische Verwertung. Thermische Verwertung bedeutet einfach Verbrennung in der Kehrichtverbrennungsanlage.
+Z: Eine typische Prüfungsfrage verlangt, die drei Verfahren einer Beschreibung zuzuordnen. Mechanisch heisst reissen, chemisch heisst zerlegen, thermochemisch heisst mit Hitze spalten.
+
+=== k09-p3
+T: In diesem Lernpaket geht es um offene und geschlossene Kreisläufe. Du lernst die Begriffe Klohsd Luhp, Ohpen Luhp, Daunsaikling und Krädl tu Krädl kennen.
+# Closed Loop und Open Loop
+- **Closed Loop:** Material bleibt im selben Produktkreislauf · Baumwolltextil → neues Textil; PET-Flasche → PET-Flasche | Beim Klohsd Luhp, also beim geschlossenen Kreislauf, wird das Material für denselben Produktkreislauf genutzt. Aus einem Baumwolltextil werden Fasern und daraus wieder ein Textil. Oder aus einer PET-Flasche wird wieder eine PET-Flasche.
+- **Open Loop:** Material gelangt in einen anderen Kreislauf · Alttextil → Dämmstoff; PET-Flasche → Textilfaser | Beim Ohpen Luhp, also beim offenen Kreislauf, gelangt das Material in einen anderen Kreislauf. Aus Alttextilien wird zum Beispiel Dämmstoff, oder aus einer PET-Flasche eine Textilfaser.
+- **Downcycling:** zusätzlich Qualitäts- oder Wertverlust | Beim Daunsaikling kommt zusätzlich ein Verlust an Qualität oder Wert dazu. Wichtig: Nicht jeder offene Kreislauf ist automatisch Daunsaikling.
+# Cradle to Cradle
+- **Technischer Kreislauf:** Produkte zurücknehmen, demontieren, technische Nährstoffe wiederverwenden | Das Konzept Krädl tu Krädl, also von der Wiege zur Wiege, kennt zwei Kreisläufe. Im technischen Kreislauf werden Produkte zurückgenommen, zerlegt, und ihre Bestandteile werden als technische Nährstoffe wiederverwendet.
+- **Biologischer Kreislauf:** abbaubare, unschädliche Materialien zurück in die Natur | Im biologischen Kreislauf gelangen abbaubare und unschädliche Materialien zurück in die Natur.
+F s09-18 | Folie aus der Vorlesung | Auf dieser Folie siehst du die beiden Kreisläufe von Krädl tu Krädl.
+# Lineare Wirtschaft
+- Rohstoff → Produktion → Vertrieb → Nutzung → Verbrennung/Deponie | Das Gegenteil ist die lineare Wirtschaft: Rohstoff, Produktion, Vertrieb, Nutzung, und am Ende Verbrennung oder Deponie.
+- Abfall pro Person CH: **309 kg** (1970) → **706 kg** (2020) | Wie stark der Abfall zugenommen hat, zeigt eine Zahl: 1970 waren es in der Schweiz 309 Kilogramm pro Person, 2020 schon 706 Kilogramm.
+M **Closed Loop** = gleicher Kreislauf · **Open Loop** = anderer Kreislauf · **Downcycling** = mit Qualitätsverlust | Merke dir: Klohsd Luhp heisst gleicher Kreislauf, Ohpen Luhp heisst anderer Kreislauf, und Daunsaikling heisst Verlust an Qualität.
+Z: In der Prüfung kommen oft Beispiele, die du zuordnen musst. Frag dich: Entsteht wieder dasselbe Produkt? Wenn nicht, ist es ein offener Kreislauf.
+
+=== k09-p4
+T: In diesem Lernpaket geht es um die Kreislaufwirtschaft und ihre drei R: Reduce, Reuse und Recycle.
+# Die drei R
+- **Reduce:** Rohstoffverbrauch und Abfälle vermeiden · weniger, langlebigere Produkte, ökologisches Design | Das erste R heisst Riduhs, also reduzieren. Rohstoffverbrauch und Abfälle sollen vermieden werden. Das gelingt mit weniger, aber langlebigeren Produkten und mit ökologischem Design.
+- **Reuse:** teilen, wiederverwenden, reparieren, aufbereiten · Nutzungsdauer verlängern | Das zweite R heisst Rijuhs, also wiederverwenden. Dinge werden geteilt, wiederverwendet, repariert oder aufbereitet. So verlängert sich ihre Nutzungsdauer.
+- **Recycle:** Materialien zurückgewinnen, wenn weitere Nutzung nicht sinnvoll ist | Das dritte R heisst Rißaikl. Materialien werden zurückgewonnen, wenn eine weitere Nutzung nicht mehr sinnvoll ist.
+F s09-21 | Folie aus der Vorlesung | Auf dieser Folie siehst du die Kreislaufwirtschaft mit den drei R.
+# Die Reihenfolge zählt
+> Die drei R stehen in einer bewussten Reihenfolge. Am besten ist es, Abfall gar nicht erst entstehen zu lassen. Dann kommt das Wiederverwenden. Und erst am Schluss das Rißaikling.
+- Recycling braucht selbst **Energie, Wasser, teils Chemikalien** | Denn auch Rißaikling braucht selbst Energie, Wasser und teilweise Chemikalien.
+- **Verbrennung und Deponie** sind **keine** geschlossenen Stoffkreisläufe | Und Verbrennung und Deponie sind überhaupt keine geschlossenen Stoffkreisläufe.
+# Ein Beispiel aus dem Kinderalltag
+> Ein Kind braucht eine Winterjacke. Reduce wäre, die alte Jacke länger zu tragen. Reuse wäre, die Jacke vom älteren Geschwister zu übernehmen oder eine Secondhand-Jacke zu kaufen. Und Recycle wäre, die kaputte Jacke abzugeben, damit ihre Fasern verwertet werden.
+M **Reduce → Reuse → Recycle**: zuerst vermeiden, dann weiterverwenden, erst dann verwerten. | Merke dir die Reihenfolge: zuerst vermeiden, dann weiterverwenden, und erst dann verwerten.
+Z: Wenn du in der Prüfung eine Handlung zuordnen musst, achte genau darauf: Entsteht gar kein Abfall, wird etwas weiterbenutzt, oder wird Material zurückgewonnen?
+
+=== k09-p5
+T: In diesem Lernpaket geht es um die Treiber und Barrieren des Textilrecyclings und um die wirtschaftliche Seite der Altkleidersammlung.
+# Fast Fashion und ihre Folgen
+- **Fast Fashion** → mehr Alttextilien, geringere Qualität | Fäst Fäschn, also schnelle und billige Mode, führt zu mehr Alttextilien, und deren Qualität ist geringer.
+- → mehr **Sortieraufwand**, weniger **verkäufliche Ware** | Das bedeutet mehr Aufwand beim Sortieren und weniger Ware, die man wieder verkaufen kann.
+- → **höhere Kosten, geringere Erlöse** | Für die Sammelorganisationen heisst das: höhere Kosten und geringere Erlöse.
+- Der Verkauf **hochwertiger Ware finanziert** die Sammlung | Denn die ganze Sammlung wird durch den Verkauf der hochwertigen Ware finanziert. Je weniger gute Ware, desto schwieriger wird die Finanzierung.
+# Vier Einflussfaktoren nach Leal Filho
+> Leal Filjo und andere beschreiben 2019 vier Faktoren, die das Textilrecycling beeinflussen.
+- **Wirtschaftliche Tragfähigkeit** | Erstens die wirtschaftliche Tragfähigkeit: Lohnt sich das Rißaikling finanziell?
+- **Staatliche Vorschriften und Koordination** | Zweitens staatliche Vorschriften und die Koordination zwischen den Beteiligten.
+- **Informiertheit** und ökologisch-soziales **Bewusstsein** | Drittens, wie gut die Menschen informiert sind und wie ausgeprägt ihr ökologisches und soziales Bewusstsein ist.
+- **Komplexität der Lieferkette** | Und viertens die Komplexität der Lieferkette. Ein Kleidungsstück hat oft viele Stationen in verschiedenen Ländern hinter sich.
+# Was Staat und Produzierende tun können
+- Separatsammlung · **erweiterte Produzentenverantwortung** · **Ökodesign** · **digitale Produktpässe** | Laut der Studie von 2024 können Staat und Produzierende einiges tun: eine Separatsammlung einführen, die Produzentenverantwortung erweitern, auf Ökodesign setzen und digitale Produktpässe einführen. Ein solcher Pass zeigt zum Beispiel, aus welchen Materialien ein Kleidungsstück besteht.
+M Schlechte Qualität = **mehr Aufwand, weniger Erlös**. Hochwertige Ware **finanziert** die Sammlung. | Merke dir den wirtschaftlichen Kern: Schlechte Qualität bedeutet mehr Aufwand und weniger Erlös. Und hochwertige Ware finanziert die ganze Sammlung.
+Z: Das zeigt schön, wie Wirtschaft und Umwelt zusammenhängen. Genau solche Zusammenhänge sollen Kinder im Sachunterricht verstehen.
+
+=== k09-p6
+T: In diesem letzten Paket des Kapitels geht es um die Fachkonzepte im Lehrplan, um sinnvolle Vereinfachung im Unterricht und um die kritische Beurteilung von Quellen.
+# Bezüge zum Lehrplan 21
+- **NMG 3.3/3.4:** Stoffeigenschaften, Stoffveränderungen · **5.2/5.3:** Technik | Das Thema Stoffströme passt zu vielen Kompetenzbereichen. Zu N M G drei, Stoffeigenschaften und Stoffveränderungen, und zu N M G fünf, Technik.
+- **6.3:** Produktion, Transport · **6.4:** Angebot, Nachfrage, Preis · **6.5:** Konsum | Zu N M G sechs, also Produktion und Transport, Angebot, Nachfrage und Preis, und Konsum.
+- **2.x:** Mensch-Umwelt · **10.3–10.5:** Institutionen, Politik | Und zu N M G zwei, Mensch und Umwelt, sowie zu N M G zehn, Institutionen und Politik.
+# Komplexitätsreduktion
+- Vereinfachen ist sinnvoll, wenn **zentrale Zusammenhänge erhalten** bleiben | Im Unterricht musst du vereinfachen. Das ist sinnvoll, solange die zentralen Zusammenhänge erhalten bleiben.
+- **Unangemessen:** «Abfalltrennung = Recycling» oder «Recycling = Kreislauf» | Unangemessen sind dagegen Vereinfachungen wie: Abfalltrennung ist gleich Rißaikling. Oder: Rißaikling ist gleich Kreislauf. Beides stimmt so nicht, wie du in diesem Kapitel gelernt hast.
+# Quellen beurteilen
+- Nach **Autor, Zielgruppe, Zweck** beurteilen | Quellen beurteilst du nach Autor, Zielgruppe und Zweck.
+- **Unternehmen** (z. B. TEXAID): informieren Kunden mit eigenen Interessen · **Auftragsstudien** (BAFU): Methodik, Systemgrenzen, Unsicherheiten prüfen | Ein Unternehmen wie Tex-Eid informiert seine Kunden, hat aber eigene Interessen. Eine Auftragsstudie für das Bundesamt für Umwelt liefert Entscheidungsgrundlagen. Hier prüfst du Methodik, Systemgrenzen und Unsicherheiten.
+- **Reviews** fassen Forschung zusammen · **Presse** wählt nach Nachrichtenwert | Ein Review fasst die Forschung zusammen. Und die Presse wählt Themen nach ihrem Nachrichtenwert aus.
+M Datenlücken der Studie: Materialzusammensetzung, konkrete Recyclingwege, Endbestimmung; **private Weitergabe** und **Online-Verkauf** nicht erfasst. | Merke dir auch die Grenzen der Studie: Es fehlen Daten zur Materialzusammensetzung, zu den konkreten Wegen des Rißaiklings und zur Endbestimmung der Kleider. Und private Weitergabe und Online-Verkäufe sind gar nicht erfasst.
+Z: Damit hast du das Kapitel Stoffströme geschafft. Wiederhole besonders die Zahlen und die Unterscheidung der Kreisläufe mit den Lernkarten.

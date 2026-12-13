@@ -31,3 +31,8 @@ Link «Adminbereich» auf der Startseite (oder `#/admin`). Login mit dem Supabas
 - Accounts schicken sich Freundschaftsanfragen; Freunde können chatten und sehen gegenseitig ihr Profil (erledigte Pakete, Kapitel, Karten, Probeprüfungen, Erfolge – ohne Prüfungsantworten).
 - Datenbank dazu: `supabase/social.sql` (Tabellen `pl_friends`, `pl_messages`, Funktionen `pl_social`, `pl_friend`, `pl_chat`, `pl_send`, `pl_profile`). Chats sind privat, auch der Adminbereich liest sie nicht.
 - Darkmode: Menü oben rechts (bzw. 🌙 auf der Anmeldeseite); ohne Wahl folgt er der Systemeinstellung.
+
+## Erklärvideos
+
+Zu allen 100 NMG-Lernpaketen gibt es ein Erklärvideo mit Sprecher (Ordner `videos/nmg/`, Liste in `js/inhalt/videos.js`).
+Das Video erscheint oben im Lernpaket, mit Untertiteln. Texte und Renderskript liegen in `werkzeuge/videos/`.

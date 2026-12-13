@@ -1,0 +1,123 @@
+=== k02-p1
+T: Willkommen im Kapitel «Was steckt in unserer Kleidung?». In diesem ersten Paket verfolgen wir den Weg vom Rohstoff bis zum fertigen Kleidungsstück. Diesen Weg nennt man Wertschöpfungskette.
+# Die Wertschöpfungskette, Teil 1
+> Jede Station in dieser Kette fügt dem Produkt etwas hinzu. Darum heisst sie Wertschöpfungskette. Schauen wir die Stationen der Reihe nach an.
+- **Rohstoffe** und **Faserherstellung** | Am Anfang stehen die Rohstoffe. Daraus werden Fasern gewonnen oder hergestellt, zum Beispiel Baumwolle vom Feld oder Polyester aus Erdöl.
+- **Garnherstellung** | Danach werden die Fasern zu Garn versponnen.
+- **Flächenherstellung:** Weben, Stricken | Aus dem Garn entstehen textile Flächen, also Stoffe. Das geschieht zum Beispiel durch Weben oder Stricken.
+- **Veredelung** | Bei der Veredelung werden Eigenschaften und Aussehen des Stoffes verändert. Er wird zum Beispiel gefärbt, bedruckt oder weicher gemacht.
+# Die Wertschöpfungskette, Teil 2
+- **Konfektion:** Zuschneiden und Nähen | Dann folgt die Konfektion. Das ist das Zuschneiden und Nähen des Kleidungsstücks.
+- **Handel und Vertrieb** | Über Handel und Vertrieb gelangt das Kleid in die Läden oder in den Onlineshop.
+- **Nutzung und Kreislauf:** Pflege, Wiederverwendung, Recycling | Und schliesslich die Nutzung. Pflege, Wiederverwendung und Rißaikling schliessen im besten Fall den Kreislauf.
+F s02-05 | Folie aus der Vorlesung | Auf dieser Folie siehst du die ganze Kette noch einmal im Überblick. Versuche, die Stationen in der richtigen Reihenfolge aufzusagen.
+# Bezug zum Lehrplan 21
+- **NMG 3:** Stoffe wahrnehmen, untersuchen, ordnen | Das Thema passt im Lehrplan einundzwanzig zu N M G drei. Dort geht es darum, Stoffe wahrzunehmen, zu untersuchen und zu ordnen.
+- **NMG 6:** Produktion und Weg von Gütern | Ausserdem passt es zu N M G sechs, also zur Produktion und zum Weg von Gütern.
+- Verbunden mit **NMG 8** und **BNE** | Und es lässt sich mit N M G acht und mit Bildung für Nachhaltige Entwicklung verbinden.
+M Rohstoff → Faser → Garn → Fläche → Veredelung → Konfektion → Handel → Nutzung und Kreislauf | Merke dir die Kette also so: Rohstoff, Faser, Garn, Fläche, Veredelung, Konfektion, Handel, Nutzung und Kreislauf.
+Z: In der Prüfung kann eine Zuordnungsaufgabe kommen, bei der du die Schritte ordnen musst. Achte besonders auf den Unterschied zwischen Veredelung und Konfektion.
+
+=== k02-p2
+T: In diesem Lernpaket ordnen wir die textilen Faserstoffe. Du lernst, wie man Naturfasern und Chemiefasern unterscheidet, und welche Gruppen es darin gibt.
+# Naturfasern
+> Naturfasern kommen direkt aus der Natur. Man unterscheidet sie nach ihrer Herkunft.
+- **Pflanzlich** (Cellulose): Baumwolle, Flachs/Leinen, Hanf, Jute, Ramie, Sisal, Kokos | Pflanzliche Naturfasern bestehen aus Cellulose. Dazu gehören Baumwolle, Flachs, also Leinen, Hanf, Jute, Ramie, Manila, Sisal und Kokos.
+- **Tierisch** (Eiweiss): Wolle, Alpaka, Lama, Angora, Kaschmir, Mohair, Seide | Tierische Naturfasern bestehen aus Eiweiss. Dazu gehören Wolle, Alpaka, Lama, Angora, Kamelhaar, Kaschmir, Mohär und Seide.
+# Chemiefasern
+> Chemiefasern werden industriell hergestellt. Auch hier gibt es drei Gruppen.
+- Aus **natürlichen Polymeren** (meist Cellulose): Viskose, Modal, Lyocell, Cupro | Die erste Gruppe besteht aus natürlichen Polymeren, meist aus Cellulose. Man nennt sie auch regenerierte Fasern. Beispiele sind Viskose, Modal, Liozell, Acetat und Kupro.
+- Aus **synthetischen Polymeren:** Polyester, Polyamid, Polyacrylnitril, Elastan | Die zweite Gruppe besteht aus synthetischen Polymeren, die meist aus Erdöl hergestellt werden. Das sind zum Beispiel Polyester, Polyamid, Polyacrylnitril, Elastan, Polypropylen und PVC.
+- **Anorganisch:** Glas, Metall, Kohlenstoff | Die dritte Gruppe ist anorganisch. Dazu gehören Fasern aus Glas, Metall oder Kohlenstoff.
+F s02-09 | Folie aus der Vorlesung | Diese Folie zeigt die ganze Einteilung als Übersicht. Links die Naturfasern, rechts die Chemiefasern.
+# Ein Blick auf die Zahlen
+- Globale Faserproduktion 2023: ca. **124 Mio. Tonnen** | Im Jahr 2023 wurden weltweit rund 124 Millionen Tonnen Fasern produziert.
+- **Synthetische Fasern dominieren** | Den grössten Teil machen die synthetischen Fasern aus. Naturfasern allein könnten den Weltbedarf gar nicht decken.
+M **Viskose** ist trotz pflanzlichem Ausgangsstoff eine **Chemiefaser**! | Und hier eine typische Prüfungsfalle: Viskose wird zwar aus Holz, also aus Pflanzen gewonnen, ist aber trotzdem eine Chemiefaser. Denn die Cellulose wird chemisch gelöst und neu zu einer Faser geformt.
+Z: Wenn du eine Faser einordnen musst, frag dich zuerst: Kommt sie fertig aus der Natur, oder wird sie industriell hergestellt? Und dann: Woraus besteht sie?
+
+=== k02-p3
+T: In diesem Lernpaket schauen wir ganz genau hin: Wie ist eine einzelne Faser eigentlich aufgebaut? Wir gehen dafür bis zu den Molekülen hinunter.
+# Kettenmoleküle
+- Organische Faserstoffe bestehen aus **Kettenmolekülen** (Makromoleküle, Polymere) | Organische Faserstoffe bestehen aus sehr langen Kettenmolekülen. Man nennt sie auch Makromoleküle oder Polymere. Sie liegen nebeneinander oder sind miteinander verknäult.
+- Atome bilden Einzelmoleküle, viele Einzelmoleküle bilden **Ketten** | Das Prinzip ist einfach: Atome bilden Einzelmoleküle, und viele Einzelmoleküle hängen sich zu langen Ketten zusammen, ähnlich wie die Glieder einer Kette.
+# Die Elemente
+- **Kohlenstoff:** Grundgerüst | Das Grundgerüst bildet der Kohlenstoff.
+- **Sauerstoff, Wasserstoff** | Dazu kommen Sauerstoff und Wasserstoff.
+- **Stickstoff:** in Proteinfasern | Stickstoff findet man in den Proteinfasern, also in tierischen Fasern.
+- **Schwefel:** v. a. Keratin, Wolle | Und Schwefel kommt vor allem im Keratin vor, dem Eiweiss der Wolle.
+# Welche Ketten?
+- **Pflanzliche Fasern:** Celluloseketten | Pflanzliche Fasern bestehen aus Celluloseketten.
+- **Tierische Fasern:** Eiweissketten | Tierische Fasern bestehen aus Eiweissketten.
+- **Synthetische Fasern:** Polymere aus Erdöl oder Steinkohle | Und synthetische Fasern bestehen aus Polymeren, die aus Erdöl oder Steinkohle hergestellt werden.
+F s02-15 | Folie aus der Vorlesung | Die Folie zeigt den Aufbau einer Faser vom Kleinsten zum Grössten. Die Teile sind wie Bündel ineinander verschachtelt.
+M Klein → gross: Polymerkette → Elementarfibrille → Mikrofibrille → Makrofibrille → Fibrillenstrang | Merke dir die Reihenfolge vom Kleinen zum Grossen: Polymerkette, Elementarfibrille, Mikrofibrille, Makrofibrille und schliesslich der Fibrillenstrang.
+Z: Eine gute Eselsbrücke: Elementar, Mikro, Makro, das geht von klein zu gross, wie bei vielen Fachwörtern. Am Schluss steht der Strang.
+
+=== k02-p4
+T: In diesem Lernpaket geht es um pflanzliche Fasern, und ganz besonders um die wichtigste davon: die Baumwolle.
+# Pflanzliche Fasern
+> Pflanzenfasern bestehen aus Cellulose, Pektinen und Ligninen. Eine Ausnahme sind die weichen Pflanzenhaare Baumwolle und Kapok. Man unterscheidet drei Gruppen.
+- **Pflanzenhaare:** Baumwolle (Samenhaar), Kapok (Fruchtwandhaar) | Die erste Gruppe sind die Pflanzenhaare. Baumwolle ist ein Samenhaar, Kapok ein Fruchtwandhaar.
+- **Weichfasern** (Bast/Stängel): Flachs, Hanf, Ramie, Jute | Die zweite Gruppe sind die Weichfasern aus dem Bast oder Stängel, zum Beispiel Flachs, Hanf, Ramie und Jute.
+- **Hartfasern:** Manila, Sisal (Blatt), Kokos (Frucht) | Die dritte Gruppe sind die Hartfasern. Manila und Sisal sind Blattfasern, Kokos ist eine Fruchtfaser.
+# Die Baumwolle
+- **Gossypium**, ein Malvengewächs | Die Baumwollpflanze heisst Gossypium und gehört zu den Malvengewächsen.
+- **5–7 Monate** bis zur Reife, Keimung bei **21 °C** Bodentemperatur | Sie braucht fünf bis sieben Monate bis zur Reife. Zum Keimen muss der Boden etwa 21 Grad warm sein.
+- Viel **Feuchtigkeit**, aber **kein Dauerregen** | Sie braucht viel Feuchtigkeit, verträgt aber keinen Dauerregen.
+- Ernte → Nachreifen/Trocknen → **Egrenieren** → Verspinnen | Nach der Ernte reift und trocknet die Baumwolle nach. Beim Egrenieren werden die Samen von den Fasern getrennt. Danach wird die Baumwolle versponnen. Die kurzen, nicht verspinnbaren Fasern heissen Linters.
+# Folgen für die Umwelt
+- Anbau oft in trockenen Regionen → Bewässerung, **Wasserknappheit** (Aralsee) | Baumwolle wird oft in trockenen Regionen angebaut. Die Bewässerung verschärft dort die Wasserknappheit. Ein bekanntes Beispiel ist der Aralsee, der stark geschrumpft ist.
+- **Monokultur** → Schädlinge → Pestizide; Nährstoffentzug → Dünger | Ausserdem wird Baumwolle in Monokulturen angebaut. Das fördert Schädlinge, also werden Pestizide eingesetzt. Und weil dem Boden Nährstoffe entzogen werden, braucht es Dünger.
+M Kaum Baumwolle in der Schweiz: lange **warme Vegetationsperiode** und **Feuchtigkeit ohne Dauerregen** fehlen | Merke dir: In der Schweiz wird kaum Baumwolle angebaut, weil die lange, warme Wachstumszeit und die richtige Feuchtigkeit ohne Dauerregen hier nicht gegeben sind.
+Z: Das ist eine schöne Anwendungsfrage für die Prüfung: Du verbindest die Ansprüche der Pflanze mit dem Klima eines Ortes.
+
+=== k02-p5
+T: In diesem Lernpaket lernst du weitere Pflanzenfasern kennen. Zu jeder Faser gibt es eine typische Eigenschaft und einen typischen Verwendungszweck.
+# Stängelfasern
+- **Flachs (Leinen):** Stängelfaser, einjährig, 80–120 cm; Samen → Leinöl | Flachs liefert das Leinen. Es ist eine Stängelfaser von einer einjährigen Pflanze, die 80 bis 120 Zentimeter hoch wird. Aus den Samen gewinnt man Leinöl und Leinsamen. Die Fasergewinnung ist aufwendig, und Flachs wurde schon zur Zeit der Pfahlbauten genutzt.
+- **Hanf:** sehr hohe Festigkeit → Gurte, Planen, Feuerwehrschläuche | Hanf ist sehr fest. Darum macht man daraus Gurte, Planen oder sogar Feuerwehrschläuche.
+- **Ramie:** Ostasien, fein, weich, teuer | Ramie stammt aus Ostasien. Die Faser ist fein und weich, aber teuer.
+- **Jute:** holzartig, fäulnisanfällig → Säcke, Seile | Jute ist holzartig und fault leicht. Man verwendet sie vor allem für Säcke und Seile.
+# Blatt- und Fruchtfasern
+- **Manila** (Bananenblatt): Teebeutel, Geldscheine, Seile | Manila kommt aus den Blättern einer Bananenart. Daraus macht man Teebeutel, Geldscheine und Seile.
+- **Sisal** (Agave): Taue, Matten | Sisal stammt von der Agave und wird für Taue und Matten verwendet.
+- **Kokos** (Fruchthülle): elastisch, scheuerfest → Matten | Kokos kommt aus der Fruchthülle der Kokosnuss. Die Faser ist elastisch und scheuerfest und eignet sich darum gut für Fussmatten.
+# Ein Sonderfall: Kapok
+- **Kapok:** Wildwuchs, ohne Pestizide und Bewässerung, leicht, Wachsschicht → Matratzen | Kapok wächst wild und braucht weder Pestizide noch Bewässerung. Die Faser ist sehr leicht und hat eine Wachsschicht. Man nutzt sie zum Beispiel als Füllung für Matratzen.
+M Jede Faser hat ihre **Eigenschaft** und ihren **Zweck**: fest → Hanf · fäulnisanfällig → Jute · leicht → Kapok | Merke dir am besten zu jeder Faser ein Paar aus Eigenschaft und Zweck. Hanf ist fest, Jute fault leicht, Kapok ist leicht und wächst ohne Pestizide.
+Z: In der Prüfung kann eine Zuordnung kommen: Faser zu Verwendung. Mit den Paaren aus diesem Video bist du dafür gut vorbereitet.
+
+=== k02-p6
+T: In diesem Lernpaket geht es um tierische Fasern, und vor allem um die Wolle.
+# Woher kommen tierische Fasern?
+- **Wolle** stammt vom **Schaf** | Wolle im engeren Sinn stammt vom Schaf.
+- **Feine Tierhaare:** Alpaka, Lama, Vikunja, Angora (Kaninchen), Kamelhaar, Kaschmir und Mohair (Ziege) | Daneben gibt es feine Tierhaare wie Alpaka, Lama, Vikunja und Kamelhaar. Achtung: Angora stammt vom Kaninchen, und Kaschmir und Mohär stammen von der Ziege.
+- **Grobe Tierhaare:** Rind, Yak, Rosshaar · **Seiden:** Maulbeer-, Tussah-, Muschelseide | Grobe Tierhaare kommen zum Beispiel von Rind, Yak oder Pferd. Und dann gibt es noch die Seiden, darüber erfährst du im nächsten Paket mehr.
+# Wollqualitäten
+- **Schurwolle:** vom lebenden Tier, wertvollste Wolle · **Lammwolle:** erste Schur | Schurwolle wird vom lebenden Tier geschoren und ist die wertvollste Wolle. Lammwolle stammt von der ersten Schur.
+- **Hautwolle, Gerberwolle, Sterblingswolle** (geringster Wert) · **Reisswolle** = wiederaufbereitet | Haut- und Gerberwolle stammen von geschlachteten Tieren, Sterblingswolle von verendeten Tieren. Sie hat den geringsten Wert. Wiederaufbereitete Wolle heisst Reisswolle.
+- Verarbeitung: Vlies sortieren → waschen → **carbonisieren** → verspinnen | Verarbeitet wird so: Das Vlies wird sortiert, vorgewaschen und fertig gewaschen. Beim Carbonisieren entfernt man Pflanzenreste. Dann wird versponnen.
+# Aufbau der Wollfaser
+- Protein **Keratin** · Markschicht, Spindelzellenschicht, **Schuppenschicht** | Die Wollfaser besteht aus dem Protein Keratin. Sie hat eine Markschicht, eine Spindelzellenschicht für Festigkeit, Elastizität und Kräuselung, und aussen eine Schuppenschicht.
+- **Kräuselung** schliesst Luft ein → warm · Schuppen → **wasserabweisend** | Die Kräuselung schliesst Luft ein. Das isoliert, darum hält Wolle warm. Die Schuppenschicht macht die Faser wasserabweisend.
+F s02-50 | Folie aus der Vorlesung | Auf dieser Folie siehst du den Aufbau der Wollfaser mit ihren Schichten.
+# Tierschutz und Umwelt
+- **Pestizidbäder** → belastetes Waschwasser · **Mulesing** bei Lämmern | Es gibt auch Schattenseiten. Schafe werden in Pestizidbädern gegen Parasiten behandelt, dadurch wird das Waschwasser belastet. Und beim sogenannten Mulesing werden Lämmern Hautfalten entfernt, oft ohne Betäubung, um Schmeissfliegenbefall zu verhindern.
+M **Kaschmir** und **Mohair** = Ziege · **Angora** = Kaninchen, nicht Schafwolle! | Merke dir unbedingt: Kaschmir und Mohär kommen von der Ziege, Angora vom Kaninchen. Keines davon ist Schafwolle.
+
+=== k02-p7
+T: In diesem Lernpaket geht es um die Seide. Und zum Schluss fragen wir uns: Welche Aufgabe hat Kleidung überhaupt?
+# Der Seidenspinner
+- **Maulbeerspinner** (Bombyx mori): wichtigster Seidenspinner | Der wichtigste Seidenspinner ist der Maulbeerspinner, lateinisch Bombyx mori.
+- Paarung → ca. **400 Eier** → Raupe → **4 Häutungen** → Kokon → nach ca. 14 Tagen Schmetterling | Nach der Paarung legt das Weibchen etwa 400 Eier. Daraus schlüpfen Raupen, die sich viermal häuten. Dann spinnt sich die Raupe in einen Kokon ein und verpuppt sich. Nach etwa vierzehn Tagen würde ein Schmetterling schlüpfen.
+# Vom Kokon zum Faden
+- Seidenfaden: **Fibroin** (Seidenprotein), umgeben von **Serizin** (Seidenleim) | Der Seidenfaden besteht aus dem Seidenprotein Fibroin. Darum herum liegt der Seidenleim, das Serizin.
+- Kokons trocknen (Tier stirbt) → kochen → Fäden mehrerer Kokons verdrehen | Für die Gewinnung werden die Kokons getrocknet. Dabei stirbt das Tier. Dann werden sie gekocht, damit sich der Seidenleim löst. Schliesslich werden die Fäden mehrerer Kokons miteinander verdreht.
+- **Muschelseide:** Edle Steckmuschel, Byssusfäden | Eine Besonderheit ist die Muschelseide. Sie wird aus den Byssusfäden der Edlen Steckmuschel gewonnen.
+F s02-60 | Folie aus der Vorlesung | Diese Folie zeigt die Entwicklung des Seidenspinners noch einmal im Überblick.
+# Welche Aufgabe hat Kleidung?
+> Kleidung reguliert das Mikroklima zwischen Haut und Umgebung. Dabei spielen drei Dinge zusammen: Feuchtigkeit, Wärmeisolation und Luftaustausch.
+- Schutz vor **Wind, Regen, Kälte** · **Ventilation** · **Isolation** durch Lufteinschluss | Kleidung schützt vor Wind, Regen und Kälte. Sie lässt Luft zirkulieren. Und sie isoliert, weil sie Luft einschliesst.
+M **Naturfaser ≠ automatisch umweltfreundlich:** Baumwolle braucht Wasser und Pestizide, Wollwäsche belastet Abwasser, Seidengewinnung tötet die Raupe | Merke dir zum Abschluss dieses Kapitels: Eine Naturfaser ist nicht automatisch umweltfreundlich. Baumwolle braucht viel Wasser und Pestizide, die Wollwäsche belastet das Abwasser, und bei der Seidengewinnung stirbt die Raupe.
+Z: Diese Aussage eignet sich gut für eine Richtig-oder-falsch-Frage. Achte bei solchen Aussagen immer auf Wörter wie automatisch oder immer.

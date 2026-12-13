@@ -614,3 +614,8 @@ html[data-theme="dark"] .logo rect { fill: #2C3342; }
 }
 /* Profil: Balken in der Farbe des jeweiligen Fachs */
 .prof-fach.f-nmg { --acc: var(--nmg); } .prof-fach.f-sport { --acc: var(--sport); }
+
+/* Erklärvideo im Lernpaket */
+.video-box { margin: 18px 0 22px; }
+.video-box video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #1C2230; box-shadow: var(--shadow); }
+.video-box figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }

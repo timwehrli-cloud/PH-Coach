@@ -1,0 +1,92 @@
+=== k13-p1
+T: Willkommen im Kapitel «Umgang mit Komplexität und Verantwortung». In diesem ersten Paket klären wir, was im Sachunterricht eine Sache ist, und warum Sachen aus der Lebenswelt so komplex sind.
+# Was ist eine Sache?
+- Eine **Sache** ist ein Gegenstand oder Anlass für eine Untersuchung | Im Sachunterricht ist eine Sache ein Gegenstand oder ein Anlass für eine Untersuchung. Das kann Kleidung allgemein sein oder ein ganz bestimmtes T-Shirt.
+- Lebensweltliche Sachen sind **komplex** | Sachen aus der Lebenswelt der Kinder sind komplex. Ein T-Shirt hat mit Material, Herstellung, Handel, Arbeit, Mode und Umwelt zu tun.
+- Lassen sich **nicht mit einer einzigen Disziplin** erschliessen | Darum lassen sie sich nicht mit einer einzigen wissenschaftlichen Disziplin erschliessen. Die Chemie allein erklärt nicht, warum Kinder bestimmte Marken tragen wollen.
+- **Fachwissen** ermöglicht tragfähige Konzepte für das Handeln | Gleichzeitig ist Fachwissen wichtig. Es ermöglicht tragfähige Konzepte, die den Kindern beim Handeln helfen.
+# Ausgangspunkt des Sachunterrichts
+> Der Sachunterricht startet nicht bei den Fächern, sondern bei der Sache aus der Lebenswelt. Erst dann wird gefragt, welche Fächer und Perspektiven helfen, diese Sache zu verstehen.
+# Vier Lernziele des Kapitels
+- Perspektivenaddierenden und **-vernetzenden** Sachunterricht unterscheiden | Die Vorlesung hat vier Lernziele. Erstens: Du unterscheidest perspektivenaddierenden und perspektivenvernetzenden Sachunterricht.
+- Die Problematik **qualitativer Komplexitätsreduktion** beurteilen | Zweitens: Du beurteilst, warum eine bestimmte Art der Vereinfachung problematisch ist.
+- Fachliche und **erweiterte Vielperspektivität** erklären · Auswirkungen von **Perspektivität** beschreiben | Drittens: Du erklärst fachliche und erweiterte Vielperspektivität. Und viertens: Du beschreibst, wie sich Perspektivität auf den Sachunterricht auswirkt.
+M Die **lebensweltliche Sache** bestimmt die Auswahl der fachlichen Perspektiven, **nicht umgekehrt**. | Merke dir den Kernsatz: Die lebensweltliche Sache bestimmt, welche fachlichen Perspektiven ausgewählt werden, und nicht umgekehrt.
+Z: Die nächsten Pakete gehen jedes dieser vier Lernziele genauer durch.
+
+=== k13-p2
+T: In diesem Lernpaket geht es um eine zentrale Unterscheidung: Ist ein Sachunterricht perspektivenaddierend oder perspektivenvernetzend?
+# Perspektivenaddierend
+- Mehrere Fachbereiche behandeln dasselbe Oberthema **unabhängig voneinander** | Beim perspektivenaddierenden Unterricht behandeln mehrere Fachbereiche dasselbe Oberthema, aber unabhängig voneinander.
+- Beispiel: Kleiderproduktion, Fasern, Menschenrechte, Kleidung früher, **nacheinander, ohne Beziehungen** | Zum Beispiel wird beim Thema Kleidung zuerst die Kleiderproduktion behandelt, dann Fasern, dann Menschenrechte, dann Kleidung früher. Alles nacheinander, ohne Beziehungen dazwischen.
+# Perspektivenvernetzend
+- Eine **gemeinsame Frage** verbindet die relevanten Aspekte | Beim perspektivenvernetzenden Unterricht verbindet eine gemeinsame Frage die wichtigen Aspekte.
+- «Wohin mit unseren Altkleidern?»: Material → Recyclingmöglichkeiten → Kosten → Gesundheit und Umwelt | Zum Beispiel die Frage: Wohin mit unseren Altkleidern? Die Materialeigenschaften bestimmen die Rißaikling-Möglichkeiten, diese bestimmen Kosten und Wirtschaftlichkeit, und das alles hat Folgen für Gesundheit und Umwelt.
+F s13-07 | Folie aus der Vorlesung | Diese Folie zeigt den Unterschied: links die Addition, rechts die Vernetzung.
+# Vier Auswahlfragen
+- Welche Aspekte **klären die Sache grundlegend**? · Welche sind **für Kinder bedeutsam**? | Um die passenden Aspekte auszuwählen, stellst du vier Fragen. Welche Aspekte klären die Sache grundlegend? Und welche sind für die Kinder bedeutsam, heute und in Zukunft, wie Klafki sagt?
+- Welche sind laut **Lehrplan** bildungsrelevant? · **Wie hängen sie zusammen?** | Welche sind laut Lehrplan bildungsrelevant? Und wie hängen sie zusammen? Ein didaktisches Netz kann diese Beziehungen sichtbar machen.
+M Vielperspektivität verlangt **Vernetzung, nicht Addition**, und bedeutet **nicht Allperspektivität**. | Merke dir: Vielperspektivität verlangt Vernetzung und nicht bloss Addition. Und sie bedeutet nicht Allperspektivität. Man muss nicht alle Perspektiven einbeziehen, sondern die bedeutsamen auswählen und verbinden.
+Z: Und noch ein Hinweis: Fachkonzepte wie Stoffeigenschaften oder Konsumbedürfnisse sind Werkzeuge zur Analyse. Sie sind nicht der Ausgangspunkt des Unterrichts.
+
+=== k13-p3
+T: In diesem Lernpaket geht es darum, wie man Komplexität im Unterricht sinnvoll reduziert, und welche Art der Vereinfachung problematisch ist.
+# Zwei Arten der Reduktion
+- **Quantitative Reduktion:** die Anzahl Fakten oder Zusammenhänge wird verringert | Bei der quantitativen Reduktion wird die Anzahl der Fakten oder Zusammenhänge verringert. Man behandelt also zum Beispiel nur einen Zusammenhang statt fünf. Das kann sinnvoll sein.
+- **Qualitative Reduktion:** Zusammenhänge werden auf einzelne Fakten reduziert | Bei der qualitativen Reduktion werden Zusammenhänge auf einzelne Fakten verkürzt. Das ist problematisch.
+- Beispiel: nur die **Secondhandquote** nennen, ohne Qualität, Menge und Sortierkosten zu erklären | Ein Beispiel: Eine Lehrperson nennt nur die Sekkendhänd-Quote, also wie viel Prozent wiederverkauft werden. Sie erklärt aber nicht, wie Qualität, Menge und Sortierkosten zusammenhängen. Die Kinder haben dann eine Zahl, aber kein Verständnis.
+F s13-11 | Folie aus der Vorlesung | Diese Folie zeigt die beiden Arten der Komplexitätsreduktion.
+# Drei Wissensarten
+- **Datenwissen:** Nenn- und Merkwissen | Hilfreich ist die Unterscheidung von drei Wissensarten. Datenwissen ist Nenn- und Merkwissen, zum Beispiel eine Zahl.
+- **Strukturwissen:** Zusammenhänge verstehen | Strukturwissen heisst, Zusammenhänge zu verstehen, also zum Beispiel warum die Qualität die Kosten beeinflusst.
+- **Transferwissen:** übertragen und anwenden | Transferwissen heisst, dieses Verständnis auf eine neue Situation zu übertragen und anzuwenden.
+# Was heisst das für den Unterricht?
+> Eine qualitative Reduktion liefert nur Datenwissen. Eine gute Vereinfachung erhält dagegen das Strukturwissen, auch wenn sie weniger Fakten enthält. Nur so wird später auch Transfer möglich.
+M Lieber **weniger Aspekte mit erklärten Beziehungen** als **viele isolierte Fakten**. | Merke dir die Faustregel: Lieber weniger Aspekte mit erklärten Beziehungen als viele isolierte Fakten.
+Z: In der Prüfung kann ein Unterrichtsbeispiel kommen, bei dem du die Art der Reduktion bestimmen musst. Frag dich: Werden Zusammenhänge erklärt oder nur Fakten genannt?
+
+=== k13-p4
+T: In diesem Lernpaket geht es um die erweiterte Vielperspektivität. Sie geht über die fachlichen Perspektiven hinaus und umfasst insgesamt vier Perspektiven.
+# Die vier Perspektiven
+- **Fachliche Vielperspektivität / Interdisziplinarität:** fachliche Zugänge vernetzen | Die erste ist die fachliche Vielperspektivität, auch Interdisziplinarität genannt. Fachliche Zugänge werden vernetzt, um eine übergreifende Frage zu klären.
+- **Sozialkonstruktivistisch:** individuelle Weltdeutungen austauschen | Die zweite ist sozialkonstruktivistisch. Kinder tauschen ihre individuellen Weltdeutungen aus und finden einen eigenen Umgang mit der Sache.
+- **Kritisch-transformativ:** Entfaltung und gesellschaftliche Ansprüche abwägen | Die dritte ist kritisch-transformativ. Hier werden die individuelle Entfaltung und gesellschaftliche Ansprüche abgewogen. Man reflektiert, was nicht funktioniert, wer welche Interessen hat und wer Verantwortung trägt, und man entdeckt gemeinsame Handlungsmacht.
+- **Ästhetisch:** vielfältige Weltzugänge, Emotionen ernst nehmen | Die vierte ist ästhetisch. Sie umfasst vielfältige Zugänge zur Welt: kognitiv, kommunikativ, sozial, emotional und sensomotorisch. Gefühle werden ernst genommen.
+F s13-13 | Folie aus der Vorlesung | Diese Folie zeigt den Weg von der fachlichen zur erweiterten Vielperspektivität.
+# Ein Beispiel
+> Beim Thema Altkleider tauschen Kinder aus, was ihnen Kleidung bedeutet. Das ist sozialkonstruktivistisch. Sie fragen, wer im Handel profitiert und was sie gemeinsam verändern könnten. Das ist kritisch-transformativ. Und sie fühlen verschiedene Stoffe und sprechen darüber, wie es sich anfühlt, ein Lieblingsstück wegzugeben. Das ist ästhetisch.
+M **Fachlich** · **sozialkonstruktivistisch** · **kritisch-transformativ** · **ästhetisch** | Merke dir die vier Perspektiven der erweiterten Vielperspektivität: fachlich, sozialkonstruktivistisch, kritisch-transformativ und ästhetisch.
+Z: Ein Tipp für die Prüfung: Wenn in einer Aufgabe Gefühle oder Sinne vorkommen, ist es meist die ästhetische Perspektive. Wenn es um Interessen und Veränderung geht, die kritisch-transformative.
+
+=== k13-p5
+T: In diesem Lernpaket geht es um drei verwandte Begriffe: Perspektivität, Diskursivität und Kontroversität.
+# Was sind Perspektiven?
+- **Wählbare Standpunkte**, die nur einen **Teil der Wirklichkeit** zeigen | Perspektiven sind wählbare Standpunkte. Jeder Standpunkt zeigt nur einen Teil der Wirklichkeit, so wie man ein Haus von vorne anders sieht als von hinten.
+- Können sich **ergänzen** oder **widersprechen** | Perspektiven können sich ergänzen, aber auch widersprechen.
+- Auswahl nach dem **Klärungsbeitrag**, **begründet** | Welche Perspektiven man auswählt, richtet sich danach, was sie zur Klärung beitragen. Und die Auswahl muss begründet werden.
+# Was folgt daraus für den Unterricht?
+- **Sichtweisen sichtbar machen** | Im Unterricht machst du verschiedene Sichtweisen sichtbar.
+- **Standortgebundenheit** des Wissens reflektieren | Du reflektierst mit den Kindern, dass Wissen immer an einen Standort gebunden ist. Wer etwas sagt, sagt es aus einer bestimmten Position.
+- **Widersprüche** thematisieren | Und du thematisierst Widersprüche, statt sie zu verstecken.
+# Diskursivität und Kontroversität
+- **Diskursivität:** Deutungen im Austausch aushandeln | Diskursivität bedeutet, dass Deutungen im Austausch miteinander ausgehandelt werden. Die Kinder diskutieren und kommen so zu einem gemeinsamen oder zu verschiedenen Verständnissen.
+- **Kontroversität:** begründete Gegensätze sichtbar machen | Kontroversität bedeutet, begründete Gegensätze sichtbar zu machen. Das kennst du schon vom Beutelsbacher Konsens.
+# Ein Beispiel
+> Ist der Export unserer Altkleider gut oder schlecht? Eine Händlerin auf einem Markt sieht es anders als ein Arbeiter in einer geschlossenen Textilfabrik, und wieder anders als eine Schweizer Familie. Im Unterricht werden diese Sichtweisen sichtbar gemacht und diskutiert.
+M Perspektiven sind **wählbar**, zeigen nur einen **Teil der Wirklichkeit** und werden **begründet ausgewählt**. | Merke dir: Perspektiven sind wählbar, zeigen nur einen Teil der Wirklichkeit und werden begründet ausgewählt.
+Z: Diskursivität heisst aushandeln, Kontroversität heisst Gegensätze zeigen. Diese beiden Begriffe werden gern verwechselt.
+
+=== k13-p6
+T: In diesem letzten Paket des Kapitels geht es um den Text von Gryl aus dem Jahr 2025 mit dem Titel «Same same but different». Er ist prüfungsrelevante Literatur.
+# Inter- und Intradisziplinarität
+- Isolierte Themen (Mülltrennung, Frühblüher) sind **Ausschnitte grösserer Zusammenhänge** | Gryl zeigt: Isolierte Themen wie Mülltrennung oder Frühblüher sind nur Ausschnitte aus grösseren Zusammenhängen.
+- **Interdisziplinarität:** Disziplinen verknüpfen · **Intradisziplinarität:** Teilgebiete einer Disziplin verknüpfen | Interdisziplinarität verknüpft verschiedene Disziplinen. Intradisziplinarität verknüpft Teilgebiete innerhalb einer Disziplin. Die Geografie verbindet zum Beispiel intern Natur und Gesellschaft.
+# Die Trias und die doppelte Anschlussaufgabe
+- **Trias:** Kind – Welt – wissenschaftsorientierte Sache | Im Zentrum steht die Trias aus Kind, Welt und wissenschaftsorientierter Sache.
+- **Doppelte Anschlussaufgabe:** an Alltagserfahrungen anknüpfen **und** Grundlagen für die weiterführende Schule schaffen | Der Sachunterricht hat eine doppelte Anschlussaufgabe. Er knüpft an die Alltagserfahrungen der Kinder an und schafft gleichzeitig Grundlagen für die weiterführende Schule.
+- **Kindorientierung ≠ Verkindlichung** | Und Kindorientierung ist nicht dasselbe wie Verkindlichung. Personifizierte Wassertropfen, die durch den Wasserkreislauf reisen, können zum Beispiel Fehlvorstellungen fördern.
+# Wichtige Begriffe
+- **PVT** = perspektivenvernetzende Themenbereiche · **KSW-Fragen** = Kinder-Sachen-Welten-Fragen | P V T steht für perspektivenvernetzende Themenbereiche, wie nachhaltige Entwicklung, Mobilität, Sexualität oder Digitalisierung. Und K S W steht für Kinder-Sachen-Welten-Fragen.
+- **Immanente Kritik:** Widersprüche **innerhalb einer Sache** als Bildungsanlass | Die immanente Kritik nutzt Widersprüche innerhalb einer Sache als Bildungsanlass. Ein Beispiel ist der grosse Platzbedarf individueller Elektromobilität, obwohl sie als umweltfreundlich gilt.
+M **Nachhaltigkeit** ist mehr als Recyclingregeln: nicht funktionierende **Kreisläufe**, **Interessen**, **Greenwashing**, **Handlungsgrenzen** und **Gefühle** untersuchen. | Merke dir Gryls Blick auf Nachhaltigkeit: Es geht nicht nur um Rißaikling-Regeln, sondern darum, nicht funktionierende Kreisläufe, Interessen, Greenwashing, Grenzen des eigenen Handelns und auch Gefühle zu untersuchen.
+Z: Damit hast du das Kapitel geschafft. Dieser Text verbindet vieles aus dem ganzen Semester. Es lohnt sich, ihn vor der Prüfung noch einmal zu lesen.

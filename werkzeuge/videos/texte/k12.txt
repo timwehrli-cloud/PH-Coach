@@ -1,0 +1,107 @@
+=== k12-p1
+T: Willkommen im Kapitel «Individuum und Gesellschaft: Macht und Ohnmacht». In diesem ersten Paket geht es um die vier Handlungsaspekte aus dem Lehrplan einundzwanzig, und darum, welche Fachkonzepte zur Altkleiderproblematik passen.
+# Die vier Handlungsaspekte
+> Der Lehrplan einundzwanzig beschreibt für N M G vier Handlungsaspekte. Wir gehen sie am Beispiel der Altkleider durch.
+- **Die Welt wahrnehmen:** überfüllte Altkleidercontainer beobachten, Erfahrungen und Fragen sammeln | Erstens: die Welt wahrnehmen. Kinder beobachten zum Beispiel überfüllte Altkleidercontainer und sammeln ihre Erfahrungen und Fragen.
+- **Sich die Welt erschliessen:** Stoffströme, Sortierung, Bedürfnisse, Kreisläufe untersuchen | Zweitens: sich die Welt erschliessen. Kinder untersuchen Stoffströme, die Sortierung, Bedürfnisse und Kreisläufe.
+- **Sich in der Welt orientieren:** Informationen und Leitbilder reflektieren, Interessen und Folgen abwägen | Drittens: sich in der Welt orientieren. Kinder reflektieren Informationen und Leitbilder und wägen Interessen und Folgen ab.
+- **In der Welt handeln:** Kleidung länger nutzen, Vorschlag im Schülerrat | Viertens: in der Welt handeln. Kinder erproben Handlungsmöglichkeiten, zum Beispiel Kleidung länger zu nutzen oder einen Vorschlag im Schülerrat einzubringen.
+F s12-09 | Folie aus der Vorlesung | Diese Folie zeigt die vier Handlungsaspekte der Kompetenzentwicklung.
+# Fachkonzepte zur Altkleiderproblematik
+- **NMG 3.3/3.4:** Stoffeigenschaften, Stoffveränderungen | Passende Fachkonzepte sind die Stoffeigenschaften und Stoffveränderungen aus N M G drei.
+- **NMG 6.2:** Rohstoffkreislauf · **6.4:** Wirtschaftskreislauf · **6.5:** Konsumbedürfnisse | Und aus N M G sechs der Rohstoffkreislauf, der Wirtschaftskreislauf und die Konsumbedürfnisse.
+M Die vier Aspekte sind **verbunden** und wechseln sich ab, **keine starre Reihenfolge**. | Merke dir: Die vier Handlungsaspekte sind miteinander verbunden und wechseln sich ab. Es gibt keine starre Reihenfolge, die man immer einhalten müsste.
+Z: Eine gute Eselsbrücke: wahrnehmen, erschliessen, orientieren, handeln. Vom Hinschauen über das Verstehen und Abwägen bis zum Tun.
+
+=== k12-p2
+T: In diesem Lernpaket lernst du die Strukturationstheorie des Soziologen Giddens kennen. Sie erklärt, wie das Handeln einzelner Menschen und gesellschaftliche Strukturen zusammenhängen.
+# Die Dualität von Handeln und Struktur
+- **Struktur → Handeln:** Regeln und Ressourcen **ermöglichen und begrenzen** Handlungen | In die eine Richtung gilt: Strukturen wirken auf unser Handeln. Regeln und Ressourcen ermöglichen bestimmte Handlungen und begrenzen andere.
+- **Regeln** = was bedeutsam und legitim ist · **Ressourcen** = Geld, Zeit, Wissen, Zugang | Regeln sind Vorstellungen davon, was bedeutsam und legitim ist. Ressourcen sind Dinge wie Geld, Zeit, Wissen und Zugang.
+- **Handeln → Struktur:** Regeln und Ressourcen werden **produziert oder reproduziert** | In die andere Richtung gilt: Durch unser Handeln werden diese Regeln und Ressourcen hergestellt oder immer wieder bestätigt.
+F s12-15 | Folie aus der Vorlesung | Diese Folie zeigt die Dualität von Handeln und Struktur nach Giddens als Kreislauf.
+# Was das bedeutet
+- Menschen sind **weder vollständig frei** noch **passive Opfer** | Daraus folgt: Menschen sind weder vollständig frei, noch sind sie passive Opfer der Verhältnisse.
+- Handeln ist Teil **sozialer Praxis** in mehreren Bezugssystemen | Handeln ist immer Teil einer sozialen Praxis, und zwar in mehreren Bezugssystemen gleichzeitig, etwa im Freundeskreis, in der Schule und auf dem Markt.
+# Ein Beispiel
+> In einer Clique gilt Markenkleidung als wichtig. Wer Marken kauft, bestätigt diese Regel. Wer dagegen selbst gestaltete Kleidung anerkennt, kann die Regel verändern. Und das Geld, also eine Ressource, begrenzt, wer überhaupt Marken kaufen kann.
+M **Struktur** ermöglicht und begrenzt Handeln, **Handeln** produziert oder reproduziert Struktur. | Merke dir die Dualität in einem Satz: Strukturen ermöglichen und begrenzen das Handeln, und das Handeln stellt Strukturen her oder bestätigt sie.
+Z: In der Prüfung kann ein Beispiel wie die Clique kommen. Zeige dann beide Richtungen: Was ermöglicht oder begrenzt die Struktur, und wie verändert oder bestätigt das Handeln die Struktur?
+
+=== k12-p3
+T: In diesem Lernpaket geht es um den Handlungsspielraum von Menschen und um einen wichtigen Begriff: die begrenzte Verantwortungszumutung.
+# Reflexionsfragen nach Giddens
+- Welche **Normen** bestimmen, was anerkannt wird? | Die Strukturationstheorie führt zu drei Reflexionsfragen. Erstens: Welche Normen bestimmen, was anerkannt wird?
+- Welche **Mittel** stehen wem zur Verfügung? | Zweitens: Welche Mittel stehen wem zur Verfügung?
+- Welche bestehenden **Regeln stabilisiere ich** durch mein Handeln? | Und drittens: Welche bestehenden Regeln stabilisiere ich durch mein eigenes Handeln?
+# Begrenzte Verantwortungszumutung
+- Verantwortung muss zum **tatsächlichen Handlungsspielraum** passen | Die begrenzte Verantwortungszumutung bedeutet: Die Verantwortung, die wir jemandem zumuten, muss zu seinem tatsächlichen Handlungsspielraum passen.
+- Ein Kind kann **nicht allein faire Lieferketten** gewährleisten | Ein Kind kann zum Beispiel nicht allein dafür sorgen, dass Lieferketten fair sind.
+- Einkommen, Angebot, Gruppendruck und **institutionelle Regeln** begrenzen die Möglichkeiten | Sein Einkommen, das Angebot, der Gruppendruck und institutionelle Regeln begrenzen seine Möglichkeiten.
+# Warum das für den Unterricht wichtig ist
+> Wenn Kinder im Unterricht hören, dass sie allein die Welt retten müssen, kann das überfordern oder sogar Schuldgefühle auslösen. Darum ist es wichtig, die Verantwortung realistisch zu verteilen: auf Einzelne, aber auch auf Unternehmen, Politik und Gesellschaft.
+M Eine Familie, die sich **nur günstige Kleider** leisten kann, hat **nicht automatisch wenig Umweltbewusstsein**. Ressourcen und Regeln sind **Bedingungen** des Handelns. | Merke dir dieses Beispiel: Eine Familie, die sich nur günstige Kleider leisten kann, hat nicht automatisch wenig Umweltbewusstsein. Ressourcen und Regeln sind Bedingungen des Handelns.
+Z: Dieser Gedanke hängt eng mit der kompensatorischen Eigenverantwortung aus dem Kapitel Bedürfnisse zusammen. Beide warnen davor, die ganze Verantwortung auf Einzelne abzuschieben.
+
+=== k12-p4
+T: In diesem Lernpaket geht es um die Frage: Was ist eigentlich politisches Handeln? Der Soziologe Hitzler unterscheidet drei Bedeutungen.
+# Drei Bedeutungen nach Hitzler
+- **Politikerhandeln:** Handeln von Personen, die als Politiker:innen gelten | Erstens das Politikerhandeln. Gemeint ist das Handeln von Personen, die als Politikerinnen und Politiker gelten.
+- **Handeln in politischen Kontexten** (Arenen) | Zweitens das Handeln in politischen Kontexten, also in politischen Arenen wie einem Parlament.
+- **Politisches Handeln im strukturellen Sinn:** Handeln mit besonderen Merkmalen | Drittens das politische Handeln im strukturellen Sinn. Hier geht es um Handeln mit bestimmten Merkmalen, egal wer es ausübt und wo.
+# Was macht Handeln politisch?
+- Zielt darauf, **von anderen akzeptierte Möglichkeiten der Einflussnahme** zu erwerben, erhalten oder erweitern | Politisches Handeln zielt darauf, Möglichkeiten der Einflussnahme zu erwerben, zu erhalten oder zu erweitern, und zwar solche, die von anderen akzeptiert werden.
+- Sichert **Regeln des Zusammenlebens** | Es sichert die Regeln des Zusammenlebens.
+# Ein Beispiel
+- T-Shirt privat **reparieren** = individuelles Handeln | Wenn ein Kind sein T-Shirt privat repariert, ist das individuelles Handeln.
+- **Upcycling-Workshop im Schülerparlament** vorschlagen = **politisches Handeln** | Wenn es aber im Schülerparlament vorschlägt, einen Apsaikling-Workshop für alle durchzuführen, ist das politisches Handeln. Es versucht, auf die gemeinsamen Regeln und Angebote der Schule Einfluss zu nehmen.
+# Schule als Erprobungsraum
+> Bergmüller betont 2019: Die Schule ist ein kontinuierlicher, gemeinsamer Rahmen. Hier können Kinder erproben, wie gesellschaftliche Veränderung funktioniert, zum Beispiel im Klassenrat oder im Schülerparlament.
+M Politisch ist Handeln, das auf **akzeptierte Einflussnahme** auf das **Zusammenleben** zielt, nicht nur das Handeln von Politiker:innen. | Merke dir: Politisch ist nicht nur das, was Politikerinnen und Politiker tun. Politisch ist jedes Handeln, das auf akzeptierte Einflussnahme auf das Zusammenleben zielt.
+Z: In der Prüfung lautet die typische Frage: Ist diese Handlung privat oder politisch? Frag dich dann: Geht es nur um mich, oder um gemeinsame Regeln?
+
+=== k12-p5
+T: In diesem Lernpaket lernst du den Beutelsbacher Konsens kennen. Er beschreibt drei Grundsätze für politische Bildung, die auch für die Primarschule gelten.
+# Die drei Grundsätze
+- **Überwältigungsverbot:** keine Meinung aufzwingen; eigenständige Urteilsbildung ermöglichen | Erstens das Überwältigungsverbot. Lehrpersonen dürfen den Kindern keine Meinung aufzwingen. Sie sollen ihnen ermöglichen, sich selbst ein Urteil zu bilden.
+- **Kontroversitätsgebot:** was kontrovers ist, auch kontrovers darstellen; fehlende Perspektiven ergänzen | Zweitens das Kontroversitätsgebot. Was in Wissenschaft, Politik und Gesellschaft umstritten ist, muss auch im Unterricht umstritten dargestellt werden. Fehlende Perspektiven werden ergänzt.
+- **Schüler:innenorientierung:** politische Situationen und eigene Interessen analysieren und vertreten | Drittens die Schülerinnen- und Schülerorientierung. Kinder sollen befähigt werden, politische Situationen und ihre eigenen Interessen zu analysieren und sich dafür einzusetzen.
+# Neutralität heisst nicht Meinungslosigkeit
+- Meinung **sachlich und transparent** einbringen oder für sich behalten | Neutralität der Lehrperson heisst nicht, keine Meinung zu haben. Du darfst deine Meinung sachlich und transparent einbringen, oder sie für dich behalten.
+- Aber: **keine Parteienwerbung, keine Einseitigkeit, keine Diffamierung** | Aber es gibt keine Parteienwerbung, keine Einseitigkeit und keine Diffamierung.
+# Drei Grenzen der Kontroversität (POLIS)
+- **Eigene Rolle:** Aussagen der Lehrperson haben Gewicht | Das Heft Polis nennt drei Grenzen. Erstens die eigene Rolle: Was die Lehrperson sagt, hat für Kinder grosses Gewicht.
+- **Sagbares:** menschenverachtende Positionen nicht als gleichwertig darstellen; **Menschenwürde verteidigen** | Zweitens die Grenze des Sagbaren: Menschenverachtende Positionen werden nicht als gleichwertige Meinung dargestellt. Die Menschenwürde wird verteidigt.
+- **Komplexität:** begründet auswählen | Drittens die Komplexität: Man kann nicht alle Positionen zeigen, darum wählt man begründet aus.
+M **Überwältigungsverbot · Kontroversitätsgebot · Schüler:innenorientierung** | Merke dir die drei Grundsätze: Überwältigungsverbot, Kontroversitätsgebot und Schülerinnen- und Schülerorientierung.
+Z: Ein Beispiel für eine Prüfungsfrage: Eine Lehrperson verlangt, dass alle Kinder nur noch Secondhand kaufen. Das verletzt das Überwältigungsverbot und missachtet die begrenzte Verantwortungszumutung.
+
+=== k12-p6
+T: In diesem Lernpaket geht es um politische Bildung und um ein praktisches Werkzeug: die Politik-Brille mit sechs Basiskonzepten.
+# Politische Bildung
+- Begleitet Lernende zu **handlungsfähigen politischen Subjekten** | Politische Bildung begleitet Lernende auf dem Weg zu handlungsfähigen politischen Menschen. Es geht um Orientierung, Kritik, Urteil und Beteiligung.
+- **Politik (Patzelt):** Handeln, das auf **allgemein verbindliche Regelungen und Entscheidungen** zielt | Patzelt definiert Politik als menschliches Handeln, das auf allgemein verbindliche Regelungen und Entscheidungen zielt.
+# Die sechs Gläser der Politik-Brille
+- **Macht:** Wer übt mit welcher Berechtigung Macht aus? | Das erste Glas ist die Macht. Wer übt mit welcher Berechtigung Macht aus? Wer bestimmt zum Beispiel die Arbeitsbedingungen in einer Kleiderfabrik?
+- **Recht:** Wie entsteht Recht, wie verhält es sich zur Gerechtigkeit? | Das zweite ist das Recht. Wie entsteht Recht, und wie verhält es sich zur Gerechtigkeit?
+- **Gemeinwohl:** Was ist gut für die Gemeinschaft? | Das dritte ist das Gemeinwohl. Was ist gut für die ganze Gemeinschaft?
+- **System:** Wie wirken Staat, Markt, Unternehmen zusammen? | Das vierte ist das System. Wie wirken Staat, Markt und Unternehmen zusammen?
+- **Öffentlichkeit:** öffentlich oder privat; wie werden Missstände öffentlich? | Das fünfte ist die Öffentlichkeit. Was ist öffentlich, was privat, und wie werden Missstände öffentlich bekannt?
+- **Knappheit:** Wie wird der Umgang mit knappen Gütern geregelt? | Und das sechste ist die Knappheit. Wie wird der Umgang mit knappen Gütern geregelt, zum Beispiel mit Wasser für den Baumwollanbau?
+F s12-29 | Folie aus der Vorlesung | Diese Folie zeigt, wie die Brille Macht auf das Thema Kleiderproduktion angewendet wird.
+M Vorgehen: **Sachthema → politische Dimension → passendes Glas → Fragen**. Nicht alle sechs sind immer nötig. | Merke dir das Vorgehen: Vom Sachthema zur politischen Dimension, dann das passende Glas wählen und Fragen stellen. Nicht alle sechs Gläser sind immer nötig.
+Z: Die sechs Gläser lassen sich gut als Lernkarten üben: Zu jeder Frage passt genau ein Glas.
+
+=== k12-p7
+T: In diesem letzten Paket des Kapitels geht es um die Kompetenzen und die didaktischen Prinzipien der politischen Bildung, so wie sie im Heft Polis beschrieben werden.
+# Vier Kompetenzbereiche
+- **Sachkompetenz · Urteilskompetenz · Handlungskompetenz · Methodenkompetenz** | Politische Bildung fördert vier Kompetenzbereiche: Sachkompetenz, Urteilskompetenz, Handlungskompetenz und Methodenkompetenz.
+# Das Schulgebäude-Modell des Lehrplans 21
+- **Fundament:** Gesetze, demokratische Werte | Der Lehrplan einundzwanzig beschreibt politische Bildung mit dem Bild eines Schulgebäudes. Das Fundament bilden Gesetze und demokratische Werte.
+- **Parterre:** NMG, etwa Klassenrat und Institutionen · **Obergeschoss:** RZG, Demokratie und Menschenrechte | Im Parterre liegt N M G, zum Beispiel mit dem Klassenrat und dem Kennenlernen von Institutionen. Im Obergeschoss liegt das Fach Räume, Zeiten, Gesellschaften der Oberstufe, mit Demokratie und Menschenrechten.
+- **Leitungen:** fächerübergreifend | Und die Leitungen, die durch das ganze Haus gehen, stehen für die fächerübergreifende politische Bildung.
+# Didaktische Prinzipien
+- **Adressatenorientierung** · **exemplarisches Lernen** · **Problemorientierung** | Die didaktischen Prinzipien sind: Adressatenorientierung, also an den Kindern ausgerichtet, exemplarisches Lernen an einem typischen Beispiel, und Problemorientierung.
+- **Kontroversität** · **Handlungsorientierung** | Dazu kommen Kontroversität und Handlungsorientierung.
+M **Handlungsorientierung** heisst: Möglichkeiten **erfahren**, nicht zu einer **bestimmten Handlung erziehen**. | Merke dir bei der Handlungsorientierung eine wichtige Unterscheidung: Kinder sollen Handlungsmöglichkeiten erfahren. Sie sollen aber nicht zu einer bestimmten Handlung erzogen werden.
+Z: Zum Schluss des Kapitels: Wissenschaftliche Theorien wie die von Giddens oder Hitzler sind Denkwerkzeuge. Sie helfen, nicht sichtbare Strukturen zu verstehen und Verantwortung angemessen einzuschätzen.

@@ -1,0 +1,158 @@
+=== k11-p1
+T: Willkommen im Kapitel «Rißaikling historisch: Lumpensammler und Papier». Auch dieses Kapitel ist Sternstoff aus Knöpkes Seminar. Wir beginnen mit den drei Lernzielen, die auf der Folie mit Sternen markiert sind.
+# Die drei Lernziele mit Stern
+> Diese drei Ziele zeigen dir genau, was in der Prüfung zu diesem Thema erwartet wird.
+- Die **Arbeitsschritte** von der Sammlung und Sortierung der Lumpen bis zur **Herstellung von Papier** verstehen | Erstens: Du verstehst die einzelnen Arbeitsschritte, von der Sammlung und Sortierung der Lumpen bis zur Herstellung von Papier.
+- Die Bedeutung von **Wiederverwertung und Kreislaufwirtschaft** am historischen Beispiel der **Lumpensammlerei** reflektieren | Zweitens: Du reflektierst die Bedeutung von Wiederverwertung und Kreislaufwirtschaft am historischen Beispiel der Lumpensammlerei.
+- Die Geschichte der Papierherstellung als Beispiel für **wirtschaftliche, technologische und gesellschaftliche Transformationsprozesse** erläutern | Drittens: Du kannst die Geschichte der Papierherstellung als Beispiel für wirtschaftliche, technologische und gesellschaftliche Veränderungsprozesse erläutern.
+F s11-06 | Originalfolie · Sitzung 11, Folie 6 · Lernziele | Hier siehst du die Originalfolie mit den Lernzielen. Die drei Ziele mit Stern sind die prüfungsrelevanten.
+# Was dich in diesem Kapitel erwartet
+- **Multiperspektivität:** Wer hatte welches Interesse an Lumpen? | Zuerst schauen wir, wer früher welches Interesse an Lumpen hatte.
+- **Papierherstellung** in zehn Schritten | Dann gehen wir die Papierherstellung in zehn Schritten durch.
+- **Wertschöpfungskette**, **damals und heute**, **Dauer und Wandel** | Und schliesslich geht es um die Wertschöpfungskette, um den Vergleich von damals und heute, und um Dauer und Wandel.
+M Die drei Sternziele: **Arbeitsschritte** verstehen · **Wiederverwertung** reflektieren · **Transformationsprozesse** erläutern | Merke dir die drei Sternziele: die Arbeitsschritte verstehen, die Wiederverwertung reflektieren und die Veränderungsprozesse erläutern.
+Z: Nutze diese Ziele als Checkliste. Wenn du am Ende des Kapitels zu jedem Ziel etwas erklären kannst, bist du gut vorbereitet.
+
+=== k11-p2
+T: In diesem Lernpaket geht es um Multiperspektivität: Eine Sache, die Lumpensammlung, wird aus vielen Blickwinkeln betrachtet. Sternstoff.
+# Wer hatte welches Interesse?
+- **Stadtregierung:** Rohstoffmangel verhindern; Verordnungen zur Abgabe von Lumpen | Die Stadtregierung wollte einen Rohstoffmangel verhindern. Sie erliess Verordnungen, dass Lumpen abgegeben werden mussten.
+- **Papiermühlen:** Lumpen als wertvoller Rohstoff | Für die Papiermühlen waren Lumpen ein wertvoller Rohstoff.
+- **Drucker:** Papier als Grundlage für Bücher | Für die Drucker war Papier die Grundlage für ihre Bücher.
+- **Bürgerliche Haushalte:** Entsorgung alter Textilien | Für die bürgerlichen Haushalte ging es um die Entsorgung alter Textilien.
+- **Lumpensammler:innen:** Erwerb des Lebensunterhalts | Und für die Lumpensammlerinnen und Lumpensammler war es die Arbeit, mit der sie ihren Lebensunterhalt verdienten.
+F s11-13 | Originalfolie · Sitzung 11, Folie 13 | Hier siehst du die Originalfolie mit dem Stern. Achtung: Das Bild darauf ist ausdrücklich von einer künstlichen Intelligenz erzeugt. Es ist eine moderne Veranschaulichung und keine historische Bildquelle.
+# Hintergrund
+- Lumpen teils gegen **Nadeln, Scheren, Garn** getauscht · **Gesundheitsrisiken** durch Staub und Krankheitserreger | Lumpen wurden teilweise gegen Nadeln, Scheren oder Garn getauscht. Die Arbeit war gefährlich, denn Staub und Krankheitserreger bedrohten die Gesundheit.
+- **Basel:** Papierbedarf durch Konzil, Universität und Buchdruck · **St. Albantal** mit Wasserkraft | In Basel war der Papierbedarf gross, wegen des Konzils, der Universität und des Buchdrucks. Im Sankt Albantal standen Papiermühlen, die mit Wasserkraft betrieben wurden.
+M Die **Bewertung** der Lumpensammlung hängt von der **sozialen Position** ab. | Merke dir den Kern der Multiperspektivität: Wie man die Lumpensammlung bewertet, hängt von der sozialen Position ab. Für die Papiermühle war sie ein Segen, für die Sammlerin harte und gefährliche Arbeit.
+Z: Und denk an den Hinweis zum Bild: Eine KI-generierte Darstellung ist keine Quelle. Genau das ist Quellenkritik.
+
+=== k11-p3
+T: In diesem Lernpaket beginnen wir mit der Papierherstellung aus Lumpen. Wir schauen uns die ersten drei Schritte an. Sternstoff.
+# Schritt 1: Lumpensammlung und Vorbereitung
+- **Hadern** aus Leinen, Hanf oder Baumwolle sammeln, sortieren | Zuerst werden Lumpen gesammelt, man nennt sie auch Hadern. Sie bestehen aus Leinen, Hanf oder Baumwolle und werden sortiert.
+- Knöpfe und Nähte entfernen, reinigen, zerschneiden | Dann werden Knöpfe und Nähte entfernt, die Lumpen werden gereinigt und zerschnitten.
+- Feuchte Lagerung im Lumpenkeller: kontrollierte Fäulnis = **Mazeration** | Anschliessend werden sie feucht im Lumpenkeller gelagert. Dort beginnen sie kontrolliert zu faulen. Das nennt man Mazeration.
+# Schritt 2: Stampfwerk
+- Ein **Wasserrad** treibt Stempel an | Im Stampfwerk treibt ein Wasserrad schwere Stempel an.
+- Lumpen werden mit Wasser zu grobem Faserbrei zerfasert = **Halbzeug** | Die Stempel zerfasern die Lumpen zusammen mit Wasser zu einem groben Faserbrei. Dieser grobe Brei heisst Halbzeug.
+# Schritt 3: Holländer
+- Ab dem **17. Jh.:** Mahlen und Wasserzugabe → feine Pulpe = **Ganzstoff** | Ab dem siebzehnten Jahrhundert kam eine neue Maschine dazu: der Holländer. Durch Mahlen und Zugabe von Wasser entsteht eine feine Pulpe. Sie heisst Ganzstoff.
+- Der Holländer **ersetzte das Faulen** der Lumpen | Der Holländer ersetzte übrigens das Faulen der Lumpen. Er machte die Herstellung schneller.
+F s11-23 | Originalfolie · Sitzung 11, Folie 23 | Hier siehst du die Originalfolie mit dem Stern zu den ersten Schritten der Papierherstellung.
+M **Mazeration** erleichtert die Fasertrennung. **Halbzeug** = grob, **Ganzstoff** = fein. | Merke dir: Die Mazeration erleichtert es, die Fasern zu trennen. Halbzeug ist der grobe Brei aus dem Stampfwerk, Ganzstoff der feine Brei aus dem Holländer.
+Z: Eine einfache Eselsbrücke: Halb ist noch nicht ganz fertig, also grob. Ganz ist fertig gemahlen, also fein.
+
+=== k11-p4
+T: In diesem Lernpaket geht es mit den Schritten vier bis sechs der Papierherstellung weiter: Schöpfen, Gautschen und Pressen. Sternstoff.
+# Schritt 4: Schöpfen
+- Verdünnte Pulpe in der **Bütte** | Die verdünnte Pulpe kommt in einen grossen Bottich, die Bütte.
+- **Schöpfsieb** eintauchen, waagrecht anheben, leicht schütteln | Der Papiermacher taucht das Schöpfsieb ein, hebt es waagrecht an und schüttelt es leicht.
+- → Fasern **verfilzen**, Wasser läuft ab · am **«Esel»** tropft der Bogen ab | Dabei verfilzen die Fasern miteinander, und das Wasser läuft ab. Danach tropft der Bogen an einer Vorrichtung ab, die man Esel nennt.
+# Schritt 5: Gautschen
+- Den **nassen Bogen auf Filz ablegen** | Beim Gautschen wird der nasse Bogen vom Sieb auf einen Filz abgelegt.
+- **Abwechselnd** Filz und Bogen stapeln | So entsteht ein Stapel, in dem sich Filz und Papierbogen abwechseln.
+# Schritt 6: Pressen
+- Die **Spindelpresse** entfernt Wasser | Dann kommt der ganze Stapel in die Spindelpresse. Sie presst das Wasser heraus.
+- und **verdichtet** die Faserstruktur | Gleichzeitig wird die Faserstruktur verdichtet. Das Papier wird dadurch fester.
+F s11-24 | Originalfolie · Sitzung 11, Folie 24 | Auf der Originalfolie mit dem Stern siehst du diese drei Schritte dargestellt.
+# Im Unterricht ausprobieren
+> Diese Schritte lassen sich mit Kindern gut nachmachen. Mit Altpapier, Wasser und einem einfachen Sieb können sie selbst Papier schöpfen, gautschen und pressen. So erleben sie den historischen Prozess mit allen Sinnen.
+M **Gautschen** = Übertragen auf Filz, **nicht** Schöpfen und **nicht** Pressen! | Merke dir genau: Gautschen heisst, den Bogen auf den Filz zu übertragen. Es ist weder das Schöpfen noch das Pressen. Diese Verwechslung ist eine beliebte Prüfungsfalle.
+Z: Die Reihenfolge lautet also: zuerst schöpfen, dann gautschen, dann pressen.
+
+=== k11-p5
+T: In diesem Lernpaket schliessen wir die Papierherstellung mit den Schritten sieben bis zehn ab. Sternstoff.
+# Schritt 7: Trocknen
+- Bögen vom Filz lösen, auf **luftigen Dachböden** aufhängen | Nach dem Pressen werden die Bögen vom Filz gelöst und zum Trocknen aufgehängt, meist auf luftigen Dachböden.
+# Schritt 8: Leimen
+- **Leimbad** aus tierischen Haut- und Knochenresten | Danach wird das Papier geleimt. Dafür taucht man es in ein Leimbad aus tierischen Haut- und Knochenresten.
+- **Vermindert die Saugfähigkeit**, Tinte verläuft weniger | Der Leim vermindert die Saugfähigkeit des Papiers. So verläuft die Tinte beim Schreiben weniger. Ungeleimtes Papier würde die Tinte aufsaugen wie ein Löschblatt.
+# Schritt 9: Erneut trocknen und pressen
+- **Restfeuchte** entfernen, **Oberfläche verdichten** | Dann wird das Papier noch einmal getrocknet und gepresst. Dabei wird die Restfeuchte entfernt und die Oberfläche weiter verdichtet.
+# Schritt 10: Glätten und veredeln
+- Pressen, Gewichte oder **Satinierhämmer** → gleichmässige Oberfläche | Zum Schluss wird das Papier geglättet und veredelt. Mit Pressen, Gewichten oder sogenannten Satinierhämmern entsteht eine gleichmässige Oberfläche.
+F s11-25 | Originalfolie · Sitzung 11, Folie 25 | Hier siehst du die Originalfolie mit dem Stern zu den letzten Schritten.
+# Alle zehn Schritte im Überblick
+> Sammeln und vorbereiten, stampfen, im Holländer mahlen, schöpfen, gautschen, pressen, trocknen, leimen, erneut trocknen und pressen, und schliesslich glätten.
+M **Leimen** macht das Papier **beschreibbar**. **Glätten** verbessert die **Oberfläche**. | Merke dir die Funktion der letzten Schritte: Das Leimen macht das Papier beschreibbar. Das Glätten verbessert die Oberfläche.
+Z: Wenn du die zehn Schritte in drei Gruppen lernst, also Faserbrei herstellen, Bogen formen und Papier fertigstellen, kannst du sie dir viel leichter merken.
+
+=== k11-p6
+T: In diesem Lernpaket geht es um den Begriff Wertschöpfungskette, am Beispiel des Papiers. Sternstoff.
+# Was ist eine Wertschöpfungskette?
+- **Alle Schritte** eines Produkts: Rohstoffgewinnung → Herstellung → Vertrieb → Nutzung → Entsorgung | Eine Wertschöpfungskette umfasst alle Schritte eines Produkts oder einer Dienstleistung, von der Rohstoffgewinnung über Herstellung, Vertrieb und Nutzung bis zur Entsorgung.
+- Ressourcen werden eingesetzt, **wirtschaftliche Werte** geschaffen | Dabei werden Ressourcen eingesetzt, und auf jeder Stufe entsteht wirtschaftlicher Wert.
+# Beispiel Schulheft
+> Rohstoff, Papier, Heft, Transport, Verkauf, Nutzung, Entsorgung, Rißaikling und schliesslich erneute Rohstoffgewinnung. Hier schliesst sich der Kreis also durch das Rißaikling.
+# Merkmale
+- Verschiedene **Akteure**, **Arbeitsteilung**, **Spezialisierung** | Typisch für eine Wertschöpfungskette sind verschiedene Akteure, Arbeitsteilung und Spezialisierung.
+- Wirtschaftlicher **Mehrwert**, **soziale und ökologische** Aspekte | Es entsteht wirtschaftlicher Mehrwert, und es gibt immer auch soziale und ökologische Aspekte.
+- **Lokal, national oder global** | Eine Kette kann lokal, national oder global organisiert sein.
+F s11-29 | Originalfolie · Sitzung 11, Folie 29 | Auf der Originalfolie mit dem Stern siehst du die Wertschöpfungskette dargestellt.
+# Die historische Merkkette
+> Flachs, Garn, Leinenstoff, Leinenhemd, Lumpen, Papier, Buch. Aus der Pflanze wird ein Hemd, aus dem abgetragenen Hemd ein Lumpen, und aus dem Lumpen das Papier für ein Buch.
+M Eine Wertschöpfungskette ist **nicht automatisch** ein **geschlossener Kreislauf**. | Merke dir: Eine Wertschöpfungskette ist nicht automatisch ein geschlossener Kreislauf. Aus dem Hemd wird Papier, nicht wieder ein Hemd. Das erinnert an den offenen Kreislauf aus dem Kapitel Stoffströme.
+Z: Die historische Merkkette ist eine schöne Möglichkeit, um mit Kindern über Wiederverwertung zu sprechen. Sie zeigt, dass Rißaikling keine moderne Erfindung ist.
+
+=== k11-p7
+T: In diesem Lernpaket vergleichen wir die Papierherstellung von damals mit der von heute. Sternstoff.
+# Rohstoffe
+- **Früher:** gebrauchte Textilien als Rohstoff | Früher waren gebrauchte Textilien der Rohstoff für Papier.
+- **Heute:** Holz, Zellstoff und Recyclingpapier aus verschiedenen Ländern | Heute werden Holz, Zellstoff und Recyclingpapier aus verschiedenen Ländern verwendet.
+# Organisation
+- **Früher:** lokale Sammlung, regionale Papiermühlen, **kurze Wege** | Früher wurde lokal gesammelt, und regionale Papiermühlen verarbeiteten die Lumpen. Die Wege waren kurz.
+- **Heute:** globaler Handel, spezialisierte Industriebetriebe | Heute gibt es einen globalen Handel und spezialisierte Industriebetriebe.
+# Arbeit und Märkte
+- **Früher:** Handarbeit · **heute:** automatisierte Produktion | Früher war die Herstellung Handarbeit. Heute ist die Produktion automatisiert.
+- **Früher:** regionale Märkte, persönlicher Kontakt · **heute:** weltweite Absatzmärkte | Früher waren die Märkte regional, und Produzenten und Käufer kannten sich oft persönlich. Heute wird das Papier auf der ganzen Welt verkauft.
+F s11-30 | Originalfolie · Sitzung 11, Folie 30 | Hier siehst du den Vergleich von damals und heute auf der Originalfolie mit dem Stern.
+# Was bleibt gleich?
+> Trotz aller Unterschiede gibt es auch etwas, das bleibt: Auch heute werden gebrauchte Materialien zu neuem Papier verarbeitet. Nur sind es heute Altpapier statt Lumpen.
+M **Global** heisst **nicht ohne Recycling**: Moderne Papierproduktion nutzt auch **Recyclingpapier**. | Merke dir: Global heisst nicht ohne Rißaikling. Auch die moderne Papierproduktion nutzt Recyclingpapier.
+Z: Solche Vergleiche sind typisch für das historische Lernen. Sie verbinden Vergangenheit und Gegenwart und machen Dauer und Wandel sichtbar.
+
+=== k11-p8
+T: In diesem Lernpaket betrachten wir die Lumpensammlung unter dem Blickwinkel von Dauer und Wandel. Und wir schauen, wo das Thema im Lehrplan einundzwanzig vorkommt. Sternstoff.
+# Bezüge zum Lehrplan 21
+- **NMG 9:** Wandel der Konsumpraktiken, Arbeitsformen, Produktion, Recyclingpraktiken | Das Thema passt zu N M G neun: zum Wandel von Konsum, Arbeitsformen, Produktion und Rißaikling.
+- **NMG 6:** Produktion, Konsum, Ressourcen, Kreislaufwirtschaft, Wertschöpfung | Zu N M G sechs: Produktion, Konsum, Ressourcen, Kreislaufwirtschaft und Wertschöpfung.
+- **NMG 11:** wenig anerkannte Arbeit, Eigentum an Abfall, Umgang mit Armut | Und zu N M G elf: Hier geht es um gesellschaftlich wenig anerkannte Arbeit, um die Frage, wem Abfall gehört, und um den Umgang mit Armut.
+# Vergleichspaare
+- **Lumpensammlung – Altkleidersammlung** | Für einen historischen Vergleich eignen sich vier Paare. Die Lumpensammlung und die heutige Altkleidersammlung.
+- **Lumpenpapier – Recyclingpapier** | Das Lumpenpapier und das heutige Recyclingpapier.
+- **Lokale – globale Kreisläufe** | Lokale Kreisläufe früher und globale Kreisläufe heute.
+- **Notwendigkeit – Nachhaltigkeit** | Und das Motiv: Früher war Wiederverwertung eine Notwendigkeit, heute ist sie vor allem eine Frage der Nachhaltigkeit.
+F s11-38 | Originalfolie · Sitzung 11, Folie 38 | Auf der Originalfolie mit dem Stern siehst du diese Vergleiche.
+M **Kontinuität:** Abfälle werden zu Ressourcen. **Wandel:** Materialien, Akteure, Technik, Handelswege und Motive. | Merke dir: Was bleibt, ist die Idee, dass Abfälle zu Ressourcen werden. Was sich wandelt, sind die Materialien, die Akteure, die Technik, die Handelswege und die Motive.
+Z: Genau diese Unterscheidung von Kontinuität und Wandel kennst du schon aus dem Kapitel Posamenterei. Hier kannst du sie an einem neuen Beispiel anwenden.
+
+=== k11-p9
+T: In diesem Lernpaket ziehen wir ein Fazit: Was lässt sich am Beispiel der Lumpensammler über historisches Lernen lernen? Sternstoff.
+# Prinzipien des historischen Lernens
+- **Perspektivenwechsel** · **Kontinuität und Wandel** | Das Beispiel zeigt mehrere Prinzipien des historischen Lernens: den Perspektivenwechsel, also verschiedene Sichtweisen auf dieselbe Sache, und die Frage nach Kontinuität und Wandel.
+- **Quellenarbeit** und **ausserschulisches Lernen** · **Lebensweltbezug** | Dazu kommen Quellenarbeit und ausserschulisches Lernen, zum Beispiel ein Besuch in der Basler Papiermühle, und der Bezug zur Lebenswelt der Kinder.
+- **Historisches Vergleichen** · **Vernetzung** von Geschichte und Gegenwart | Und schliesslich das historische Vergleichen und die Vernetzung von Geschichte und Gegenwart.
+F s11-39 | Originalfolie · Sitzung 11, Folie 39 | Hier siehst du das Fazit auf der Originalfolie mit dem Stern.
+# Drei Einsichten
+- Wiederverwertung ist **keine moderne Erfindung** | Erstens: Wiederverwertung ist keine moderne Erfindung.
+- Gebrauchte Textilien waren **wertvolle Rohstoffe** | Zweitens: Gebrauchte Textilien waren früher wertvolle Rohstoffe.
+- Konsum, Rohstoffbedarf, wirtschaftliche Interessen und soziale Verhältnisse **hängen zusammen** | Drittens: Konsum, Rohstoffbedarf, wirtschaftliche Interessen und soziale Verhältnisse hängen eng zusammen.
+M Ökologischer Nutzen bedeutet **nicht automatisch soziale Gerechtigkeit**: Die Sammler:innen arbeiteten oft unter **schwierigen Bedingungen**. | Und eine wichtige kritische Einsicht: Ökologischer Nutzen bedeutet nicht automatisch soziale Gerechtigkeit. Die Lumpensammlerinnen und Lumpensammler arbeiteten oft unter sehr schwierigen Bedingungen.
+Z: Dieser Gedanke lässt sich gut auf heute übertragen, zum Beispiel auf die Menschen, die unsere Altkleider im Ausland sortieren.
+
+=== k11-p10
+T: In diesem letzten Paket des Kapitels geht es darum, wie Holz die Lumpen ersetzte, und um eine besondere Basler Geschichte: den Lumpen-Lewi. Dieses Paket ist fakultativ und vertieft das Thema.
+# Der Weg des Papiers
+- Papier in **China** entwickelt, über den **arabisch-islamischen Raum** nach Europa | Papier wurde in China entwickelt und gelangte über den arabisch-islamischen Raum nach Europa.
+- **13. Jh., Italien:** wasserradgetriebene Stampfwerke, Drahtschöpfformen, Leimung | Im Italien des dreizehnten Jahrhunderts kamen wasserradgetriebene Stampfwerke, Schöpfformen aus Draht und die Leimung auf.
+# Holz ersetzt Lumpen
+- Steigender Papierbedarf (Buchdruck, Zeitungen) → **Hadernknappheit** | Durch den Buchdruck und später die Zeitungen stieg der Papierbedarf stark an. Die Lumpen, also Hadern, wurden knapp.
+- **1843** Keller erprobt den **Holzschliff**, **1845** übernimmt Voelter das Patent | 1843 erprobte Friedrich Gottlob Keller den Holzschliff. 1845 übernahm Heinrich Völter das Patent.
+- Holzschliff wenig fest, vergilbt · **chemischer Zellstoff** (1860–1890) entfernt **Lignin** | Der Holzschliff war aber wenig fest und vergilbte. Erst der chemische Zellstoff zwischen 1860 und 1890 entfernte das Lignin. Damit ersetzte Holz die Lumpen, und die Lumpensammlerei verlor ihre Bedeutung.
+# Zwei Vertiefungen
+- **Graf (2020):** Das Bild vom stets verarmten Lumpensammler ist stark vom 19. Jh. geprägt | Graf zeigt 2020: Das Bild vom immer verarmten Lumpensammler ist stark vom neunzehnten Jahrhundert geprägt. Früher waren Lumpen begehrt und mussten oft gekauft werden.
+- **Tobias Levy («Lumpen-Levy», 1850–1920):** vom Arbeiter zum Unternehmer · Fabrik in Birsfelden | Tobias Lewi, genannt Lumpen-Lewi, lebte von 1850 bis 1920. Er stieg vom Arbeiter zum Unternehmer auf und hatte eine Fabrik in Birsfelden. Seine Firma Geva hiess später Recupa.
+M **Holz ersetzt Lumpen:** Holzschliff (1843) → chemischer Zellstoff (1860–1890) → die Lumpensammlerei verliert an Bedeutung. | Merke dir: Holz ersetzte die Lumpen, zuerst durch den Holzschliff ab 1843 und dann durch den chemischen Zellstoff. Dadurch verlor die Lumpensammlerei ihre Bedeutung.
+Z: Der Lumpen-Lewi zeigt eine frühe Form der Kreislaufwirtschaft, entstanden aus wirtschaftlicher Notwendigkeit. Damit hast du das Kapitel geschafft.
