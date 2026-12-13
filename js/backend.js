@@ -55,6 +55,7 @@
       chat: (t, mit, nach) => rpc("pl_chat", { p_token: t, p_mit: mit, p_nach: nach || 0 }),
       send: (t, an, text) => rpc("pl_send", { p_token: t, p_an: an, p_text: text }),
       profile: (t, id) => rpc("pl_profile", { p_token: t, p_id: id }),
+      updateMe: (t, d) => rpc("pl_update_me", { p_token: t, p_avatar: d.avatar || null, p_old_pin: d.altPin || null, p_new_pin: d.neuPin || null }),
 
       admin: {
         async session() { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
@@ -185,6 +186,17 @@
         // Demo: die andere Person antwortet kurz darauf
         if (!db.antwortet) { db.antwortet = true; setTimeout(() => { db.messages.push({ id: ++db.msgId, von: an, an: a.id, text: "Hoi! 👋 Das ist eine Demo-Antwort. Im echten Portal schreibt hier deine Freundin oder dein Freund.", gelesen: false, created_at: new Date().toISOString() }); persist(); }, 1500); }
         return { id: m.id };
+      },
+      async updateMe(t, d) {
+        const a = byToken(t);
+        if (d.avatar) a.avatar = d.avatar;
+        if (d.neuPin) {
+          if (a.pin !== d.altPin) return wait({ error: "PIN_FALSCH" });
+          a.pin = d.neuPin;
+          Object.keys(db.sessions).forEach(k => { if (db.sessions[k] === a.id && k !== t) delete db.sessions[k]; });
+        }
+        persist();
+        return wait({ ok: true, avatar: a.avatar });
       },
       async profile(t, id) {
         const a = byToken(t);

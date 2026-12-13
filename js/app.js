@@ -131,6 +131,7 @@
             <div class="dd-title">${esc(a.name || "")}</div>
             <button class="dd-item" data-act="nav" data-h="#/profil"><span>👤</span><span><b>Mein Profil</b><small>Was du schon geschafft hast</small></span></button>
             <button class="dd-item" data-act="nav" data-h="#/freunde"><span>👥</span><span><b>Freunde & Chat</b></span></button>
+            <button class="dd-item" data-act="nav" data-h="#/konto"><span>⚙️</span><span><b>Profilbild & Code ändern</b></span></button>
             <button class="dd-item" data-act="nav" data-h="#/fach"><span>🧭</span><span><b>Fachauswahl</b></span></button>
             <button class="dd-item" data-act="theme"><span>${isDark() ? "☀️" : "🌙"}</span><span><b>${isDark() ? "Heller Modus" : "Darkmode"}</b></span></button>
             <button class="dd-item" data-act="logout"><span>🚪</span><span><b>Abmelden</b></span></button>
@@ -861,7 +862,14 @@
   /* ================================================================== */
   /*  ADMIN                                                              */
   /* ================================================================== */
-  const AVATARE = ["🎓", "🧑‍🏫", "👩‍🏫", "👨‍🏫", "🦊", "🐻", "🐼", "🦉", "🐸", "🐙", "🦄", "🐝", "🐯", "🐨", "🌈", "🍀", "🎨", "🎯", "🏀", "🎹", "☕", "🌍", "🏃", "🧠"];
+  const AVATAR_GRUPPEN = [
+    ["Tiere", "🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐶 🐱 🐰 🐹 🦔 🐿️ 🐔 🐧 🦉 🦆 🦅 🦜 🦩 🐝 🦋 🐞 🐌 🐢 🦎 🐍 🐙 🐬 🐳 🦈 🦄 🐴 🦒 🦓 🐘 🦥"],
+    ["Menschen & Figuren", "🎓 🧑‍🏫 👩‍🏫 👨‍🏫 🧑‍🎓 👩‍🎓 👨‍🎓 🧑‍🔬 🧑‍🎨 🧑‍🚀 🧑‍🍳 🧑‍🌾 🦸 🧙 🧚 🧜 🥷 🤓 😎 🥳 🤠 😺 👻 🤖 👽 🐲"],
+    ["Natur", "🌍 🌈 🌻 🌵 🍀 🌸 🌷 🌲 🍁 🍄 🌙 ⭐ ☀️ ⚡ 🔥 ❄️ 🌊 🏔️ 🌋 🪐"],
+    ["Essen", "🍎 🍋 🍓 🍉 🍒 🥑 🍕 🍔 🌮 🍩 🧁 🍪 🍫 🥨 🧀 ☕ 🧋"],
+    ["Sport & Freizeit", "🏃 ⚽ 🏀 🏐 🎾 🚴 🏊 ⛷️ 🛹 🧗 🎯 🎨 🎹 🎸 🥁 🎧 📚 🎲 🧩 🎮 🚀 ✈️ 🚲 🧠 💡 🔭"]
+  ].map(([t, l]) => [t, l.split(" ")]);
+  const AVATARE = AVATAR_GRUPPEN.flatMap(g => g[1]);
   const randCode = () => Array.from({ length: CODE_LEN }, () => Math.floor(Math.random() * EM.length));
 
   async function viewAdmin(reload) {
@@ -1147,7 +1155,7 @@
     page(fid, `${crumbs(fid, ich ? [{ t: "Mein Profil" }] : [{ t: "Freunde & Chat", h: "#/freunde" }, { t: acc.name }])}
       <div class="prof-head"><span class="av">${esc(acc.avatar || "🎓")}</span>
         <div><h1>${esc(acc.name)}</h1><div class="meta">${acc.created_at ? "Dabei seit " + fmtTag(acc.created_at) : ""}${!ich && acc.last_login ? " · zuletzt angemeldet " + fmtTag(acc.last_login) : ""}</div></div>
-        <div class="acts">${ich ? `<a class="btn ghost" href="#/freunde">👥 Freunde & Chat${socialCount() ? ` <span class="pill">${socialCount()}</span>` : ""}</a>`
+        <div class="acts">${ich ? `<a class="btn ghost" href="#/konto">⚙️ Profilbild & Code</a><a class="btn ghost" href="#/freunde">👥 Freunde & Chat${socialCount() ? ` <span class="pill">${socialCount()}</span>` : ""}</a>`
           : freund ? `<a class="btn primary" href="#/chat/${id}">💬 Chat</a><button class="btn ghost" data-act="fr" data-a="entfernen" data-id="${id}">Freundschaft beenden</button>` : ""}</div></div>
       <div class="kpis">
         <div class="kpi"><b>${tot("read")}</b><span>Lernpakete erledigt</span></div>
@@ -1157,6 +1165,65 @@
       </div>
       <h3>Erfolge</h3><div class="erfolge">${erfolge(st).map(([ic, t, on]) => `<div class="erfolg ${on ? "" : "off"}"><span class="e-ic">${ic}</span><span>${esc(t)}</span></div>`).join("")}</div>
       ${FAECHER.map(fachBox).join("")}`, "narrow");
+  }
+
+  /* ---------- Eigenes Konto: Profilbild und Emoji-Code ---------- */
+  const pinLeer = (msg, bad) => ({ stage: "alt", alt: [], neu: [], wdh: [], msg: msg || "", bad: !!bad, busy: false });
+  function viewKonto() {
+    const fid = curF(), a = S.account;
+    S.pin = pinLeer();
+    page(fid, `${crumbs(fid, [{ t: "Mein Profil", h: "#/profil" }, { t: "Profilbild & Code" }])}
+      <section class="hero small"><h1>⚙️ Profilbild & Emoji-Code</h1><p class="lead">Hier änderst du dein Profilbild und den Emoji-Code, mit dem du dich anmeldest.</p></section>
+      <section class="panel konto-sec"><h2>Profilbild</h2>
+        <div class="konto-av"><span class="av" id="kAv">${esc(a.avatar)}</span><span class="muted">Tippe auf ein neues Bild. Es wird sofort gespeichert.</span></div>
+        ${AVATAR_GRUPPEN.map(([t, l]) => `<h3>${esc(t)}</h3><div class="avpick big">${l.map(x =>
+          `<button type="button" class="${x === a.avatar ? "on" : ""}" data-act="myav" data-a="${x}" aria-label="Profilbild ${x}">${x}</button>`).join("")}</div>`).join("")}
+      </section>
+      <section class="panel konto-sec"><h2>Emoji-Code ändern</h2>
+        <p class="muted small">Zur Sicherheit brauchst du deinen bisherigen Code. Nach der Änderung werden deine anderen Geräte abgemeldet.</p>
+        <div id="pinBox">${pinBoxHtml()}</div></section>`, "narrow");
+  }
+  function pinBoxHtml() {
+    const P = S.pin, cur = P[P.stage];
+    const titel = { alt: "1 · Gib deinen bisherigen Code ein", neu: "2 · Wähle deinen neuen Code", wdh: "3 · Wiederhole den neuen Code" }[P.stage];
+    return `<p class="pin-step"><b>${titel}</b></p>
+      <div class="slots">${Array.from({ length: CODE_LEN }, (_, i) => `<span class="slot ${cur[i] != null ? "full" : ""}">${cur[i] != null ? EM[cur[i]] : ""}</span>`).join("")}</div>
+      <div class="keypad">${EM.map((e, i) => `<button class="key" data-act="pinkey" data-i="${i}" aria-label="Emoji ${i + 1}" ${P.busy ? "disabled" : ""}>${e}</button>`).join("")}</div>
+      <div class="row center"><button class="btn ghost small" data-act="pindel">⌫ Löschen</button>${P.stage !== "alt" ? `<button class="btn ghost small" data-act="pinreset">Von vorne</button>` : ""}</div>
+      ${P.msg ? `<p class="${P.bad ? "err" : "okline"}">${esc(P.msg)}</p>` : ""}`;
+  }
+  function drawPin() { const b = document.getElementById("pinBox"); if (b) b.innerHTML = pinBoxHtml(); }
+  async function pinKey(i) {
+    const P = S.pin; if (!P || P.busy) return;
+    const cur = P[P.stage]; if (cur.length >= CODE_LEN) return;
+    cur.push(i); P.msg = ""; P.bad = false;
+    if (cur.length < CODE_LEN) return drawPin();
+    if (P.stage === "alt") P.stage = "neu";
+    else if (P.stage === "neu") {
+      if (P.neu.join("-") === P.alt.join("-")) { P.msg = "Der neue Code ist gleich wie der bisherige. Wähle einen anderen."; P.bad = true; P.neu = []; }
+      else P.stage = "wdh";
+    } else if (P.wdh.join("-") !== P.neu.join("-")) {
+      P.msg = "Die Wiederholung stimmt nicht überein. Wähle den neuen Code nochmals."; P.bad = true; P.neu = []; P.wdh = []; P.stage = "neu";
+    } else {
+      P.busy = true; drawPin();
+      try {
+        const r = await API.updateMe(S.token, { altPin: P.alt.join("-"), neuPin: P.neu.join("-") });
+        if (r && r.error) S.pin = pinLeer(r.error === "GESPERRT" ? "Zu viele Fehlversuche. Warte zwei Minuten und versuche es dann nochmals." : "Der bisherige Code stimmt nicht. Versuche es nochmals.", true);
+        else { S.pin = pinLeer("Gespeichert ✓ Dein neuer Code: " + P.neu.map(x => EM[x]).join(" ") + ". Präge ihn dir gut ein!"); toast("Emoji-Code geändert ✓"); }
+      } catch (e) { S.pin = pinLeer(); handleErr(e, e.code === "FEHLT" ? "Diese Funktion ist noch nicht aktiviert." : "Der Code konnte nicht geändert werden."); }
+    }
+    drawPin();
+  }
+  async function setAvatar(x) {
+    const alt = S.account.avatar; if (!x || x === alt) return;
+    const zeige = (v) => {
+      document.querySelectorAll('[data-act="myav"]').forEach(b => b.classList.toggle("on", b.dataset.a === v));
+      const k = document.getElementById("kAv"); if (k) k.textContent = v;
+      document.querySelectorAll(".avatar-btn .av").forEach(e => { e.textContent = v; });
+    };
+    S.account.avatar = x; zeige(x);
+    try { await API.updateMe(S.token, { avatar: x }); S.accounts = null; toast("Profilbild gespeichert ✓"); }
+    catch (e) { S.account.avatar = alt; zeige(alt); handleErr(e, e.code === "FEHLT" ? "Diese Funktion ist noch nicht aktiviert." : "Das Profilbild konnte nicht gespeichert werden."); }
   }
 
   /* ================================================================== */
@@ -1178,6 +1245,7 @@
     if (f === "freunde") return viewFreunde();
     if (f === "chat" && sec) return viewChat(sec);
     if (f === "profil") return viewProfil(sec);
+    if (f === "konto") return viewKonto();
     if (!fach(f)) return go("#/fach");
     if (S.account.prefs.fach !== f) setFach(f);
     if (!sec) return viewDashboard(f);
@@ -1207,6 +1275,10 @@
       case "logout": logout(); break;
       case "theme": setTheme(isDark() ? "light" : "dark"); if (S.token || location.hash.startsWith("#/admin")) render(); else viewLogin(); break;
       case "fr": friendAction(d.id, d.a); break;
+      case "myav": setAvatar(d.a); break;
+      case "pinkey": pinKey(+d.i); break;
+      case "pindel": { const P = S.pin; if (P && !P.busy) { P[P.stage].pop(); P.msg = ""; drawPin(); } break; }
+      case "pinreset": S.pin = pinLeer(); drawPin(); break;
       /* Login */
       case "pick": S.loginSel = d.id; S.code = []; viewLogin(); break;
       case "unpick": S.loginSel = null; S.code = []; viewLogin(); break;

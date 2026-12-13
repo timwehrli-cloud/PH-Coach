@@ -619,3 +619,17 @@ html[data-theme="dark"] .logo rect { fill: #2C3342; }
 .video-box { margin: 18px 0 22px; }
 .video-box video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #1C2230; box-shadow: var(--shadow); }
 .video-box figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+/* Eigenes Konto: Profilbild und Emoji-Code */
+.konto-sec { margin-bottom: 18px; }
+.konto-sec h2 { margin-bottom: 10px; }
+.konto-sec h3 { margin: 18px 0 8px; }
+.konto-av { display: flex; align-items: center; gap: 14px; }
+.konto-av .av { font-size: 44px; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); flex: none; }
+.avpick.big { gap: 6px; }
+.avpick.big button { width: 48px; height: 48px; font-size: 26px; border-radius: 12px; }
+.avpick.big button.on { border-color: var(--acc); background: var(--acc-soft); box-shadow: 0 0 0 2px var(--acc-soft); }
+.pin-step { text-align: center; margin: 14px 0 0; }
+.okline { color: var(--ok); font-weight: 700; text-align: center; margin-top: 12px; }
+.key:disabled { opacity: .5; cursor: wait; }
+@media (max-width: 600px) { .avpick.big button { width: 44px; height: 44px; font-size: 24px; } }

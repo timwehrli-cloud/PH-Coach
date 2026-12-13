@@ -36,3 +36,7 @@ Link «Adminbereich» auf der Startseite (oder `#/admin`). Login mit dem Supabas
 
 Zu allen 100 NMG-Lernpaketen gibt es ein Erklärvideo mit Sprecher (Ordner `videos/nmg/`, Liste in `js/inhalt/videos.js`).
 Das Video erscheint oben im Lernpaket, mit Untertiteln. Texte und Renderskript liegen in `werkzeuge/videos/`.
+
+## Eigenes Profil
+
+Unter «⚙️ Profilbild & Code ändern» (Menü oben rechts oder im Profil) wählt jede Person ihr Profilbild aus 130 Emojis und ändert ihren Emoji-Code: bisherigen Code eingeben → neuen Code wählen → wiederholen. Datenbankfunktion: `supabase/profil.sql` (`pl_update_me`; 5 Fehlversuche → 2 Minuten Sperre, danach werden die anderen Geräte abgemeldet).
