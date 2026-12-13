@@ -40,3 +40,7 @@ Das Video erscheint oben im Lernpaket, mit Untertiteln. Texte und Renderskript l
 ## Eigenes Profil
 
 Unter «⚙️ Profilbild & Code ändern» (Menü oben rechts oder im Profil) wählt jede Person ihr Profilbild aus 130 Emojis und ändert ihren Emoji-Code: bisherigen Code eingeben → neuen Code wählen → wiederholen. Datenbankfunktion: `supabase/profil.sql` (`pl_update_me`; 5 Fehlversuche → 2 Minuten Sperre, danach werden die anderen Geräte abgemeldet).
+
+## «Keine Motivation»
+
+Roter Knopf unten auf der Fachübersicht und der Fachauswahl. Er öffnet ein bildschirmfüllendes Motivationsvideo (`js/motivation.js`), das im Takt der Tonspur `motivation/motivation.m4a|ogg` animiert ist: mit Namen, Lernstand und Tagen bis zur Prüfung. Tonspur (Beat, Effekte, Sprecher) und Zeitplan (`js/motivation-daten.js`) erzeugt `werkzeuge/motivation/make.py`.

@@ -239,7 +239,25 @@
     }).join("");
     page("", `<section class="hero"><h1>Hallo ${esc(S.account.name.split(" ")[0])} ${esc(S.account.avatar)}</h1>
       <p class="lead">Wofür bereitest du dich vor? Du kannst das Fach später oben rechts jederzeit wechseln.</p></section>
-      <div class="fach-grid">${cards}</div>`);
+      <div class="fach-grid">${cards}</div>
+      ${motivKnopf("")}`);
+  }
+
+  /* «Keine Motivation»: öffnet das Motivationsvideo (js/motivation.js) */
+  const motivKnopf = (fid) => window.PHC_MOTIVATION ? `<div class="motiv-wrap"><button class="motiv-btn" data-act="motiv" data-f="${fid}">🔥 Keine Motivation</button><small>Drück drauf, mit Ton!</small></div>` : "";
+  function motivation(fid) {
+    const fa = fid ? [fid] : FAECHER;
+    const sts = fa.map(f => stats(f));
+    const F = fid ? fach(fid) : null;
+    let tage = null;
+    const datum = F && F.pruefung && F.pruefung.datum;
+    if (datum) { const heute = new Date(); heute.setHours(0, 0, 0, 0); const d = new Date(datum); d.setHours(0, 0, 0, 0); tage = Math.round((d - heute) / 86400000); }
+    let weiter = null;
+    if (fid) { const p = allePakete(F).find(x => !getP(fid, "read", x.id)); if (p) weiter = "#/" + fid + "/theorie/" + p.kap.id + "/" + p.id; }
+    window.PHC_MOTIVATION.open({
+      name: S.account.name, pakete: sts.reduce((n, x) => n + x.read, 0), karten: sts.reduce((n, x) => n + x.cnt.ja, 0), tage, weiter,
+      onGo: () => go(weiter || (fid ? "#/" + fid + "/theorie" : "#/fach"))
+    });
   }
 
   /* ================================================================== */
@@ -270,7 +288,8 @@
           <div class="tile-stat">${st.last ? (isBestanden(F) ? `Letzte: <b>${st.last.punkte}/${st.last.max}</b> Punkte · ${examOk(F, st.last) ? "bestanden ✓" : "noch nicht bestanden"}` : `Letzte Note <b>${noteFmt(st.last.note)}</b> · Beste <b>${noteFmt(st.best)}</b>`) : "Noch keine Prüfung geschrieben"}</div>
           ${st.exams.length ? sparkline(st.exams.slice(0, 8).reverse().map(e => e.note)) : progress(0)}
           <span class="tile-go">Prüfung starten →</span></a>
-      </div>`);
+      </div>
+      ${motivKnopf(fid)}`);
   }
 
   function sparkline(notes) {
@@ -1273,6 +1292,7 @@
       case "dd": { const dd = el.closest(".dd"); const open = dd.classList.contains("open"); document.querySelectorAll(".dd.open").forEach(x => x.classList.remove("open")); if (!open) dd.classList.add("open"); break; }
       case "nav": go(d.h); break;
       case "logout": logout(); break;
+      case "motiv": motivation(d.f); break;
       case "theme": setTheme(isDark() ? "light" : "dark"); if (S.token || location.hash.startsWith("#/admin")) render(); else viewLogin(); break;
       case "fr": friendAction(d.id, d.a); break;
       case "myav": setAvatar(d.a); break;
