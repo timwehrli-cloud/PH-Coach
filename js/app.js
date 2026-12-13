@@ -76,15 +76,25 @@
   }
 
   /* Statistik pro Fach */
-  function stats(fid) {
+  const allePakete = (F) => F.kapitel.flatMap(k => (k.pakete || []).map(p => Object.assign({ kap: k }, p)));
+  function stats(fid, prog) {
+    prog = prog || S.prog;
+    const g = (k, i) => prog[pkey(fid, k, i)];
     const F = fach(fid);
-    const read = F.kapitel.filter(k => getP(fid, "read", k.id)).length;
+    const pk = allePakete(F);
+    const read = pk.filter(p => g("read", p.id)).length;
+    const sternPk = pk.filter(p => p.stern), sternRead = sternPk.filter(p => g("read", p.id)).length;
+    const kapDone = F.kapitel.filter(k => (k.pakete || []).length && k.pakete.every(p => g("read", p.id))).length;
     const cnt = { ja: 0, teils: 0, nein: 0, blank: 0, neu: 0 };
-    F.karten.forEach(c => { const p = getP(fid, "card", c.id); cnt[p ? p.r : "neu"]++; });
-    const exams = listP(fid, "exam").map(x => x.data).filter(d => d && d.note).sort((a, b) => (b.ende || "").localeCompare(a.ende || ""));
+    F.karten.forEach(c => { const p = g("card", c.id); const r = p && cnt[p.r] != null ? p.r : "neu"; cnt[r]++; });
+    const exams = Object.keys(prog).filter(x => x.startsWith(fid + "|exam|")).map(x => prog[x]).filter(d => d && d.max).sort((a, b) => (b.ende || "").localeCompare(a.ende || ""));
     const best = exams.reduce((m, d) => Math.max(m, d.note), 0);
-    return { read, kapitel: F.kapitel.length, cnt, karten: F.karten.length, exams, best, last: exams[0] };
+    const bestPct = exams.reduce((m, d) => Math.max(m, d.max ? d.punkte / d.max : 0), 0);
+    return { read, pakete: pk.length, sternPk: sternPk.length, sternRead, kapDone, kapitel: F.kapitel.length, cnt, karten: F.karten.length, exams, best, bestPct, last: exams[0] };
   }
+  const isBestanden = (F) => F.pruefung && F.pruefung.modus === "bestanden";
+  const examLabel = (F, e) => isBestanden(F) ? `${e.punkte}/${e.max} P.` : noteFmt(e.note);
+  const examOk = (F, e) => isBestanden(F) ? e.punkte >= (F.pruefung.bestehen || 0.6) * e.max : e.note >= 4;
 
   /* ---------------- Bausteine ---------------- */
   const LOGO = `<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#1C2230"/><path d="M11 21.5l6 6 12-14" fill="none" stroke="#F2B33D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -109,6 +119,7 @@
     return `<header class="top">
       <a class="brand" href="#/${fid || "fach"}">${LOGO}<span>PH-Coach</span></a>
       <div class="top-right">
+        <a class="icon-btn" href="#/freunde" title="Freunde & Chat" aria-label="Freunde und Chat">👥<span class="badge" id="socBadge" ${socialCount() ? "" : "hidden"}>${socialCount()}</span></a>
         ${F ? `<div class="dd" data-dd>
           <button class="chip-btn" data-act="dd" aria-haspopup="true"><span class="dot"></span>${esc(F.icon)} ${esc(F.name)} <span class="caret">▾</span></button>
           <div class="dd-menu" role="menu"><div class="dd-title">Fach wechseln</div>
@@ -118,7 +129,10 @@
           <button class="avatar-btn" data-act="dd" aria-haspopup="true" title="${esc(a.name)}"><span class="av">${esc(a.avatar || "🎓")}</span><span class="nm">${esc(a.name || "")}</span></button>
           <div class="dd-menu right" role="menu">
             <div class="dd-title">${esc(a.name || "")}</div>
+            <button class="dd-item" data-act="nav" data-h="#/profil"><span>👤</span><span><b>Mein Profil</b><small>Was du schon geschafft hast</small></span></button>
+            <button class="dd-item" data-act="nav" data-h="#/freunde"><span>👥</span><span><b>Freunde & Chat</b></span></button>
             <button class="dd-item" data-act="nav" data-h="#/fach"><span>🧭</span><span><b>Fachauswahl</b></span></button>
+            <button class="dd-item" data-act="theme"><span>${isDark() ? "☀️" : "🌙"}</span><span><b>${isDark() ? "Heller Modus" : "Darkmode"}</b></span></button>
             <button class="dd-item" data-act="logout"><span>🚪</span><span><b>Abmelden</b></span></button>
           </div></div>
       </div></header>`;
@@ -166,7 +180,7 @@
     $app.innerHTML = `<main class="login"><div class="login-card">
       <div class="login-brand">${LOGO}<div><b>PH-Coach</b><small>Prüfungsvorbereitung · PH FHNW</small></div></div>
       ${inner}</div>
-      <a class="admin-link" href="#/admin">Adminbereich</a></main>${demoBadge()}`;
+      <a class="admin-link" href="#/admin">Adminbereich</a></main>${themeFloat()}${demoBadge()}`;
   }
 
   async function tryLogin() {
@@ -200,7 +214,7 @@
 
   async function logout(silent) {
     if (S.token && !silent) API.logout(S.token);
-    S.token = null; S.account = null; S.prog = {}; S.karten = null; S.accounts = null;
+    S.token = null; S.account = null; S.prog = {}; S.karten = null; S.accounts = null; S.social = null; stopChat();
     STORE.del("phc-token");
     go("#/");
   }
@@ -219,7 +233,7 @@
       return `<button class="fach-card f-${f}" data-act="choose" data-f="${f}">
         <span class="fach-icon">${esc(F.icon)}</span>
         <span class="fach-name">${esc(F.name)}</span><span class="fach-lang">${esc(F.lang)}</span>
-        <span class="fach-meta"><span>📖 ${st.read}/${st.kapitel} Kapitel</span><span>🃏 ${st.cnt.ja}/${st.karten} gewusst</span><span>📝 ${st.best ? "Beste Note " + noteFmt(st.best) : "Noch keine Prüfung"}</span></span>
+        <span class="fach-meta"><span>📖 ${st.read}/${st.pakete} Lernpakete</span><span>🃏 ${st.cnt.ja}/${st.karten} gewusst</span><span>📝 ${st.last ? "Letzte Prüfung: " + examLabel(F, st.last) : "Noch keine Prüfung"}</span></span>
         <span class="go">Los geht's →</span></button>`;
     }).join("");
     page("", `<section class="hero"><h1>Hallo ${esc(S.account.name.split(" ")[0])} ${esc(S.account.avatar)}</h1>
@@ -232,26 +246,27 @@
   /* ================================================================== */
   function viewDashboard(fid) {
     const F = fach(fid), st = stats(fid);
-    const next = F.kapitel.find(k => !getP(fid, "read", k.id));
+    const nextP = allePakete(F).find(p => !getP(fid, "read", p.id));
     const rparts = RATINGS.map(r => ({ n: st.cnt[r.id], cls: r.cls, label: r.label })).concat([{ n: st.cnt.neu, cls: "r-neu", label: "Neu" }]);
     page(fid, `${platzhalterHinweis(F)}
       <section class="hero"><p class="eyebrow">${esc(F.icon)} ${esc(F.lang)}</p><h1>${esc(F.name)}</h1>
         <p class="lead">Lies die Theorie, festige sie mit Lernkarten und teste dich im Prüfungssimulator.</p></section>
+      ${F.pruefung && F.pruefung.termin ? `<div class="note-exam">📅 <b>Prüfung:</b> ${esc(F.pruefung.termin)}</div>` : ""}
       <div class="tiles">
         <a class="tile" href="#/${fid}/theorie">
           <div class="tile-head"><span class="tile-ic">📖</span><span class="step">1</span></div>
-          <h2>Theorie lernen</h2><p>Alle Semesterthemen in Kapiteln zum Nachlesen.</p>
-          <div class="tile-stat"><b>${st.read}</b> von ${st.kapitel} Kapiteln gelesen</div>${progress(pct(st.read, st.kapitel))}
-          <span class="tile-go">${next ? "Weiter: " + esc(next.titel) : "Alles gelesen ✓"} →</span></a>
+          <h2>Theorie lernen</h2><p>Alle Semesterthemen in kleinen Lernpaketen zum Abhaken.</p>
+          <div class="tile-stat"><b>${st.read}</b> von ${st.pakete} Lernpaketen erledigt</div>${progress(pct(st.read, st.pakete))}
+          <span class="tile-go">${nextP ? "Weiter: " + esc(nextP.titel) : "Alles erledigt ✓"} →</span></a>
         <a class="tile" href="#/${fid}/karten">
           <div class="tile-head"><span class="tile-ic">🃏</span><span class="step">2</span></div>
-          <h2>Lernkarten</h2><p>Frage, Antwort, Selbsteinschätzung – bis alles sitzt.</p>
+          <h2>Lernkarten & Quiz</h2><p>Karteikarten oder Multiple-Choice-Quiz – in Sets nach Wahl.</p>
           <div class="tile-stat"><b>${st.cnt.ja}</b> von ${st.karten} Karten gewusst</div>${bar(rparts)}
           <span class="tile-go">Karten üben →</span></a>
         <a class="tile" href="#/${fid}/pruefung">
           <div class="tile-head"><span class="tile-ic">📝</span><span class="step">3</span></div>
-          <h2>Prüfungssimulator</h2><p>Prüfungsähnliche Fragen mit Zeitlimit und Note.</p>
-          <div class="tile-stat">${st.last ? `Letzte Note <b>${noteFmt(st.last.note)}</b> · Beste <b>${noteFmt(st.best)}</b>` : "Noch keine Prüfung geschrieben"}</div>
+          <h2>Prüfungssimulator</h2><p>${esc((F.pruefung && F.pruefung.kurz) || "Prüfungsähnliche Fragen mit Zeitlimit.")}</p>
+          <div class="tile-stat">${st.last ? (isBestanden(F) ? `Letzte: <b>${st.last.punkte}/${st.last.max}</b> Punkte · ${examOk(F, st.last) ? "bestanden ✓" : "noch nicht bestanden"}` : `Letzte Note <b>${noteFmt(st.last.note)}</b> · Beste <b>${noteFmt(st.best)}</b>`) : "Noch keine Prüfung geschrieben"}</div>
           ${st.exams.length ? sparkline(st.exams.slice(0, 8).reverse().map(e => e.note)) : progress(0)}
           <span class="tile-go">Prüfung starten →</span></a>
       </div>`);
@@ -266,59 +281,101 @@
   /* ================================================================== */
   /*  THEORIE                                                            */
   /* ================================================================== */
+  const theoStern = {};
+  const sternBadge = (t) => `<span class="star-badge" title="Blauer Stern: besonders prüfungsrelevant">⭐ ${t || "Sternstoff"}</span>`;
+  function kapStats(fid, k) {
+    const pk = k.pakete || [];
+    return { done: pk.filter(p => getP(fid, "read", p.id)).length, total: pk.length, stars: pk.filter(p => p.stern).length };
+  }
   function viewTheorie(fid) {
-    const F = fach(fid), st = stats(fid);
+    const F = fach(fid), st = stats(fid), only = !!theoStern[fid];
+    const hasStars = allePakete(F).some(p => p.stern);
+    const kaps = F.kapitel.filter(k => !only || (k.pakete || []).some(p => p.stern));
     page(fid, `${crumbs(fid, [{ t: "Theorie lernen" }])}
-      <section class="hero small"><h1>📖 Theorie lernen</h1><p class="lead">${st.read} von ${st.kapitel} Kapiteln gelesen</p>${progress(pct(st.read, st.kapitel))}</section>
+      <section class="hero small"><h1>📖 Theorie lernen</h1><p class="lead">${st.read} von ${st.pakete} Lernpaketen erledigt. Jedes Paket dauert nur wenige Minuten.</p>${progress(pct(st.read, st.pakete))}</section>
       ${platzhalterHinweis(F)}
-      <ol class="chapters">${F.kapitel.map((k, i) => {
-        const r = getP(fid, "read", k.id);
-        return `<li><a class="chapter ${r ? "done" : ""}" href="#/${fid}/theorie/${k.id}">
-          <span class="ch-nr">${i + 1}</span>
-          <span class="ch-body"><b>${esc(k.titel)}</b><small>${esc(k.kurz || "")}</small></span>
-          <span class="ch-state">${r ? "✓ Gelesen" : "Offen"}</span></a></li>`;
+      ${hasStars ? `<div class="row wrapline filterbar"><label class="switch"><input type="checkbox" data-act="theostern" data-f="${fid}" ${only ? "checked" : ""}><span></span>Nur ⭐ Sternstoff zeigen</label><span class="muted small">⭐ = auf den Folien mit blauem Stern markiert (Knöpke): für die Prüfung besonders relevant.</span></div>` : ""}
+      <ol class="chapters">${kaps.map(k => {
+        const i = F.kapitel.indexOf(k), ks = kapStats(fid, k), done = ks.total && ks.done === ks.total;
+        return `<li><a class="chapter ${done ? "done" : ""}" href="#/${fid}/theorie/${k.id}">
+          <span class="ch-nr">${done ? "✓" : i + 1}</span>
+          <span class="ch-body"><b>${esc(k.titel)}</b><small>${k.dozent ? esc(k.dozent) + " · " : ""}${ks.total} Pakete${ks.stars ? " · ⭐ " + ks.stars + " Stern-Pakete" : ""}</small>${progress(pct(ks.done, ks.total))}</span>
+          <span class="ch-state">${ks.done}/${ks.total}</span></a></li>`;
       }).join("")}</ol>`);
   }
 
   function viewKapitel(fid, kid) {
     const F = fach(fid), idx = F.kapitel.findIndex(k => k.id === kid);
     if (idx < 0) return go("#/" + fid + "/theorie");
-    const k = F.kapitel[idx], prev = F.kapitel[idx - 1], next = F.kapitel[idx + 1];
-    const read = getP(fid, "read", k.id);
+    const k = F.kapitel[idx], only = !!theoStern[fid];
+    const pk = (k.pakete || []).filter(p => !only || p.stern);
+    const ks = kapStats(fid, k);
+    const prev = F.kapitel[idx - 1], next = F.kapitel[idx + 1];
     page(fid, `${crumbs(fid, [{ t: "Theorie lernen", h: "#/" + fid + "/theorie" }, { t: "Kapitel " + (idx + 1) }])}
-      <div class="reader">
-        <aside class="toc"><div class="toc-title">Kapitel</div>${F.kapitel.map((c, i) => `
-          <a href="#/${fid}/theorie/${c.id}" class="${c.id === kid ? "on" : ""} ${getP(fid, "read", c.id) ? "done" : ""}"><span>${i + 1}</span>${esc(c.titel)}</a>`).join("")}</aside>
-        <article class="article">
-          <p class="eyebrow">Kapitel ${idx + 1} von ${F.kapitel.length}</p>
-          <h1>${esc(k.titel)}</h1>
-          ${k.kurz ? `<p class="lead">${esc(k.kurz)}</p>` : ""}
-          ${(k.abschnitte || []).map(a => `<section class="abschnitt">
-            ${a.titel ? `<h2>${esc(a.titel)}</h2>` : ""}<div class="prose">${a.html || ""}</div>
-            ${bild(a.bild)}
-            ${a.merke ? `<div class="merke"><b>Merke</b><p>${esc(a.merke)}</p></div>` : ""}</section>`).join("")}
-          <div class="read-box ${read ? "is-read" : ""}">
-            <div><b>${read ? "Als gelesen markiert ✓" : "Fertig mit dem Kapitel?"}</b><small>${read ? "Gespeichert am " + fmtDate(read.t) : "Markiere es, damit du den Überblick behältst."}</small></div>
-            <button class="btn ${read ? "ghost" : "primary"}" data-act="read" data-f="${fid}" data-k="${k.id}">${read ? "Wieder als ungelesen" : "✓ Als gelesen markieren"}</button>
-          </div>
-          <div class="pager">
-            ${prev ? `<a class="btn ghost" href="#/${fid}/theorie/${prev.id}">‹ ${esc(prev.titel)}</a>` : "<span></span>"}
-            ${next ? `<a class="btn ghost" href="#/${fid}/theorie/${next.id}">${esc(next.titel)} ›</a>` : `<a class="btn ghost" href="#/${fid}/karten">Zu den Lernkarten ›</a>`}
-          </div>
-        </article></div>`, "wide");
+      <section class="hero small"><p class="eyebrow">Kapitel ${idx + 1} von ${F.kapitel.length}${k.dozent ? " · " + esc(k.dozent) : ""}</p><h1>${esc(k.titel)}</h1>
+        ${k.kurz ? `<p class="lead">${esc(k.kurz)}</p>` : ""}${progress(pct(ks.done, ks.total))}<p class="muted small">${ks.done} von ${ks.total} Paketen erledigt${only ? " · Filter: nur ⭐ Sternstoff" : ""}</p></section>
+      ${k.hinweis ? `<div class="note-info">${k.hinweis}</div>` : ""}
+      <ol class="pakete">${pk.map(p => {
+        const n = (k.pakete || []).indexOf(p) + 1, d = getP(fid, "read", p.id);
+        return `<li><a class="paket ${d ? "done" : ""} ${p.stern ? "starred" : ""}" href="#/${fid}/theorie/${k.id}/${p.id}">
+          <span class="pk-check">${d ? "✓" : n}</span>
+          <span class="pk-body"><b>${esc(p.titel)}</b><small>${p.stern ? "⭐ Sternstoff · " : ""}ca. ${paketMinuten(p)} Min.${(p.folien || []).length ? " · " + p.folien.length + " Originalfolie" + (p.folien.length > 1 ? "n" : "") : ""}</small></span>
+          <span class="pk-go">${d ? "Erledigt" : "Lesen"} ›</span></a></li>`;
+      }).join("")}</ol>
+      <div class="pager">
+        ${prev ? `<a class="btn ghost" href="#/${fid}/theorie/${prev.id}">‹ ${esc(prev.titel)}</a>` : "<span></span>"}
+        ${next ? `<a class="btn ghost" href="#/${fid}/theorie/${next.id}">${esc(next.titel)} ›</a>` : `<a class="btn ghost" href="#/${fid}/karten">Zu den Lernkarten ›</a>`}
+      </div>`, "narrow");
+  }
+  function paketMinuten(p) {
+    const words = String(p.html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length + String(p.merke || "").split(/\s+/).length;
+    return Math.max(2, Math.round(words / 130 + (p.folien || []).length * 0.7));
+  }
+
+  function viewPaket(fid, kid, pid) {
+    const F = fach(fid), k = F.kapitel.find(x => x.id === kid);
+    if (!k) return go("#/" + fid + "/theorie");
+    const list = (k.pakete || []).filter(p => !theoStern[fid] || p.stern);
+    const i = list.findIndex(p => p.id === pid); if (i < 0) return go("#/" + fid + "/theorie/" + kid);
+    const p = list[i], prev = list[i - 1], next = list[i + 1], d = getP(fid, "read", p.id);
+    const kidx = F.kapitel.indexOf(k);
+    page(fid, `${crumbs(fid, [{ t: "Theorie", h: "#/" + fid + "/theorie" }, { t: "Kapitel " + (kidx + 1), h: "#/" + fid + "/theorie/" + kid }, { t: "Paket " + (i + 1) }])}
+      <article class="article paket-view ${p.stern ? "starred" : ""}">
+        <p class="eyebrow">${esc(k.titel)} · Paket ${i + 1} von ${list.length}</p>
+        <h1>${esc(p.titel)}</h1>
+        ${p.stern ? `<p>${sternBadge("Sternstoff – auf jeden Fall lernen")}</p>` : ""}
+        <div class="prose">${p.html || ""}</div>
+        ${(p.bilder || (p.bild ? [p.bild] : [])).map(b => bild(b)).join("")}
+        ${p.merke ? `<div class="merke"><b>Merke</b><p>${p.merke}</p></div>` : ""}
+        ${(p.folien || []).length ? `<div class="folien"><h3>${p.stern ? "⭐ Originalfolie" + (p.folien.length > 1 ? "n" : "") + " mit Stern" : "Originalfolie" + (p.folien.length > 1 ? "n" : "")}</h3>${p.folien.map(f => `<a class="folie" href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="${esc(f.titel || "Folie")}" loading="lazy"><span>${esc(f.titel || "")} <i>🔍 gross</i></span></a>`).join("")}</div>` : ""}
+        <div class="read-box ${d ? "is-read" : ""}">
+          <div><b>${d ? "Paket erledigt ✓" : "Alles verstanden?"}</b><small>${d ? "Abgehakt am " + fmtDate(d.t) : "Hake das Paket ab – der Fortschritt wird gespeichert."}</small></div>
+          ${d ? `<button class="btn ghost" data-act="pundo" data-f="${fid}" data-p="${p.id}">Rückgängig</button>`
+              : `<button class="btn primary" data-act="pdone" data-f="${fid}" data-p="${p.id}" data-next="${next ? "#/" + fid + "/theorie/" + kid + "/" + next.id : "#/" + fid + "/theorie/" + kid}">✓ Erledigt${next ? " – weiter" : ""}</button>`}
+        </div>
+        <div class="pager">
+          ${prev ? `<a class="btn ghost" href="#/${fid}/theorie/${kid}/${prev.id}">‹ Vorheriges</a>` : `<a class="btn ghost" href="#/${fid}/theorie/${kid}">‹ Übersicht</a>`}
+          ${next ? `<a class="btn ghost" href="#/${fid}/theorie/${kid}/${next.id}">Nächstes ›</a>` : `<a class="btn ghost" href="#/${fid}/theorie/${kid}">Kapitel-Übersicht ›</a>`}
+        </div>
+      </article>`, "narrow");
   }
 
   /* ================================================================== */
   /*  LERNKARTEN                                                         */
   /* ================================================================== */
-  const kartenWahl = {}; // pro Fach: { kap: Set, modus }
+  const kartenWahl = {}; // pro Fach
   function wahl(fid) {
-    if (!kartenWahl[fid]) kartenWahl[fid] = { kap: new Set(fach(fid).kapitel.map(k => k.id)), modus: "alle" };
+    if (!kartenWahl[fid]) kartenWahl[fid] = { kap: new Set(fach(fid).kapitel.map(k => k.id)), modus: "alle", stern: false, art: "karten", anzahl: 20, set: "alle" };
     return kartenWahl[fid];
+  }
+  const QUIZTYPEN = ["einfach", "mehrfach", "richtigfalsch", "luecke", "zuordnung"];
+  function quizPool(fid) {
+    const F = fach(fid), w = wahl(fid);
+    return F.pruefung.pool.filter(q => QUIZTYPEN.includes(q.typ) && w.kap.has(q.kapitel) && (!w.stern || q.stern));
   }
   function kartenAuswahl(fid) {
     const F = fach(fid), w = wahl(fid);
-    return F.karten.filter(c => w.kap.has(c.kapitel)).filter(c => {
+    return F.karten.filter(c => w.kap.has(c.kapitel) && (!w.stern || c.stern)).filter(c => {
       const p = getP(fid, "card", c.id);
       if (w.modus === "neu") return !p;
       if (w.modus === "schwach") return !p || p.r !== "ja";
@@ -331,32 +388,58 @@
     return shuffle(list).map(c => ({ c, r: rank[(getP(fid, "card", c.id) || { r: "neu" }).r] + Math.random() * 1.5 }))
       .sort((a, b) => a.r - b.r).map(x => x.c);
   }
+  function kartenSets(F) {
+    const sets = [{ id: "alle", label: "Alle Kapitel" }];
+    if (F.karten.some(c => c.stern)) sets.push({ id: "stern", label: "⭐ Sternstoff" });
+    [...new Set(F.kapitel.map(k => k.dozent).filter(Boolean))].forEach(d => sets.push({ id: "doz:" + d, label: "👤 " + d }));
+    return sets;
+  }
+  function setWaehlen(fid, id) {
+    const F = fach(fid), w = wahl(fid); w.set = id; w.stern = false;
+    if (id === "alle") w.kap = new Set(F.kapitel.map(k => k.id));
+    else if (id === "stern") { w.stern = true; w.kap = new Set(F.kapitel.map(k => k.id)); }
+    else if (id.startsWith("doz:")) w.kap = new Set(F.kapitel.filter(k => k.dozent === id.slice(4)).map(k => k.id));
+  }
 
   function viewKarten(fid) {
     const F = fach(fid), st = stats(fid), w = wahl(fid);
-    const auswahl = kartenAuswahl(fid);
+    const isQuiz = w.art === "quiz";
+    const auswahl = isQuiz ? quizPool(fid) : kartenAuswahl(fid);
+    const n = w.anzahl ? Math.min(w.anzahl, auswahl.length) : auswahl.length;
     const box = (lbl, n, cls) => `<div class="statbox ${cls}"><b>${n}</b><span>${lbl}</span></div>`;
     page(fid, `${crumbs(fid, [{ t: "Lernkarten" }])}
-      <section class="hero small"><h1>🃏 Lernkarten</h1><p class="lead">Lies die Frage, überlege dir die Antwort, dreh die Karte um – und schätze dich ehrlich ein.</p></section>
+      <section class="hero small"><h1>🃏 Lernkarten & Quiz</h1><p class="lead">Wähle ein Set und eine Lernform. Karteikarten: umdrehen und selbst einschätzen. Quiz: Fragen wie an der Prüfung, mit sofortiger Rückmeldung.</p></section>
       ${platzhalterHinweis(F)}
       <div class="statboxes">${RATINGS.map(r => box(r.label, st.cnt[r.id], r.cls)).join("")}${box("Neu", st.cnt.neu, "r-neu")}</div>
       <div class="panel">
-        <h3>Kapitel</h3>
-        <div class="chips">${F.kapitel.map((k, i) => `<button class="chip ${w.kap.has(k.id) ? "on" : ""}" data-act="kap" data-f="${fid}" data-k="${k.id}">${i + 1} · ${esc(k.titel)}</button>`).join("")}
+        <h3>1 · Lernform</h3>
+        <div class="seg big">${[["karten", "🃏 Karteikarten"], ["quiz", "✅ Quiz (Multiple Choice)"]].map(([id, l]) =>
+          `<button class="${w.art === id ? "on" : ""}" data-act="kart" data-f="${fid}" data-m="${id}">${l}</button>`).join("")}</div>
+        <h3>2 · Set</h3>
+        <div class="chips">${kartenSets(F).map(s => `<button class="chip ${w.set === s.id ? "on" : ""}" data-act="kset" data-f="${fid}" data-s="${esc(s.id)}">${esc(s.label)}</button>`).join("")}</div>
+        <details class="kapwahl" ${w.set === "eigen" ? "open" : ""}><summary>Eigenes Set: Kapitel einzeln wählen</summary>
+          <div class="chips">${F.kapitel.map((k, i) => `<button class="chip small ${w.kap.has(k.id) ? "on" : ""}" data-act="kap" data-f="${fid}" data-k="${k.id}">${i + 1} · ${esc(k.titel)}</button>`).join("")}
           <button class="chip link" data-act="kapall" data-f="${fid}">${w.kap.size === F.kapitel.length ? "Keine" : "Alle"}</button></div>
-        <h3>Welche Karten?</h3>
-        <div class="seg">${[["alle", "Alle Karten"], ["schwach", "Was noch nicht sitzt"], ["neu", "Nur neue"]].map(([id, l]) =>
-          `<button class="${w.modus === id ? "on" : ""}" data-act="modus" data-f="${fid}" data-m="${id}">${l}</button>`).join("")}</div>
+          <label class="switch small"><input type="checkbox" data-act="kstern" data-f="${fid}" ${w.stern ? "checked" : ""}><span></span>Nur ⭐ Sternstoff</label>
+        </details>
+        ${isQuiz ? "" : `<h3>3 · Welche Karten?</h3>
+        <div class="seg">${[["alle", "Alle"], ["schwach", "Was noch nicht sitzt"], ["neu", "Nur neue"]].map(([id, l]) =>
+          `<button class="${w.modus === id ? "on" : ""}" data-act="modus" data-f="${fid}" data-m="${id}">${l}</button>`).join("")}</div>`}
+        <h3>${isQuiz ? "3" : "4"} · Wie viele?</h3>
+        <div class="seg">${[[10, "10"], [20, "20"], [0, "Alle"]].map(([v, l]) =>
+          `<button class="${w.anzahl === v ? "on" : ""}" data-act="kanz" data-f="${fid}" data-v="${v}">${l}</button>`).join("")}</div>
         <div class="row between wrapline start-row">
-          <span class="muted">${auswahl.length} Karte${auswahl.length === 1 ? "" : "n"} ausgewählt</span>
-          <button class="btn primary big" data-act="kstart" data-f="${fid}" ${auswahl.length ? "" : "disabled"}>Karten lernen →</button>
+          <span class="muted">${n} ${isQuiz ? "Quizfrage" + (n === 1 ? "" : "n") : "Karte" + (n === 1 ? "" : "n")} in dieser Runde${auswahl.length > n ? ` (aus ${auswahl.length})` : ""}</span>
+          <button class="btn primary big" data-act="${isQuiz ? "qstart" : "kstart"}" data-f="${fid}" ${n ? "" : "disabled"}>${isQuiz ? "Quiz starten" : "Karten lernen"} →</button>
         </div>
       </div>
       <div class="row end"><button class="btn ghost small" data-act="kreset" data-f="${fid}">Bewertungen zurücksetzen</button></div>`);
   }
 
   function startKarten(fid) {
-    const list = kartenReihenfolge(fid, kartenAuswahl(fid));
+    const w = wahl(fid);
+    let list = kartenReihenfolge(fid, kartenAuswahl(fid));
+    if (w.anzahl) list = list.slice(0, w.anzahl);
     if (!list.length) return;
     S.karten = { fid, queue: list.map(c => c.id), pos: 0, flipped: false, done: {}, again: {}, total: list.length };
     go("#/" + fid + "/karten/lernen");
@@ -446,6 +529,72 @@
         </div></section>`, "narrow");
   }
 
+  /* ---------------- Quiz (Multiple Choice üben) ---------------- */
+  function startQuiz(fid) {
+    const w = wahl(fid);
+    let pool = shuffle(quizPool(fid));
+    // Schwaches zuerst
+    pool.sort((a, b) => ((getP(fid, "card", "q:" + a.id) || {}).r === "ja") - ((getP(fid, "card", "q:" + b.id) || {}).r === "ja"));
+    if (w.anzahl) pool = pool.slice(0, w.anzahl);
+    if (!pool.length) return;
+    S.quiz = { fid, ids: pool.map(q => q.id), pos: 0, answers: {}, checked: false, res: {} };
+    go("#/" + fid + "/karten/quiz");
+  }
+  function viewQuiz(fid) {
+    const Q = S.quiz, F = fach(fid);
+    if (!Q || Q.fid !== fid) return go("#/" + fid + "/karten");
+    if (Q.pos >= Q.ids.length) return viewQuizEnde(fid);
+    const q = frage(fid, Q.ids[Q.pos]), a = Q.answers[q.id];
+    const kap = F.kapitel.find(k => k.id === q.kapitel);
+    let fb = "";
+    if (Q.checked) {
+      const p = Q.res[q.id], full = p >= q.punkte;
+      fb = `<div class="feedback ${full ? "ok" : p > 0 ? "mid" : "low"}"><b>${full ? "Richtig! ✓" : p > 0 ? "Teilweise richtig" : "Leider falsch"}</b> <span>${String(p).replace(".", ",")} / ${q.punkte} Pkt.</span>
+        ${loesungBlock(q, a)}${q.erklaerung ? `<p class="expl">💡 ${esc(q.erklaerung)}</p>` : ""}</div>`;
+    }
+    page(fid, `${crumbs(fid, [{ t: "Lernkarten", h: "#/" + fid + "/karten" }, { t: "Quiz" }])}
+      <div class="study">
+        <div class="study-top"><span>Frage ${Q.pos + 1} von ${Q.ids.length}</span><button class="btn ghost small" data-act="qend">Quiz beenden</button></div>
+        ${progress(pct(Q.pos, Q.ids.length))}
+        <div class="qcard quiz ${q.stern ? "starred" : ""}"><div class="qhead"><span class="qnr">${typName[q.typ]}</span><span class="qmeta">${q.stern ? "⭐ " : ""}Kap. ${F.kapitel.indexOf(kap) + 1} · ${q.punkte} Pkt.${q.niveau ? " · " + (q.niveau === "B" ? "Verstehen" : "Anwenden") : ""}</span></div>
+          <p class="qtext">${esc(q.frage)}</p>${bild(q.bild)}${qInput(q, a, "quiz", Q.checked)}</div>
+        ${fb}
+        <div class="row center">${Q.checked ? `<button class="btn primary big" data-act="qnext">${Q.pos + 1 < Q.ids.length ? "Nächste Frage →" : "Auswertung →"}</button>`
+          : `<button class="btn primary big" data-act="qcheck">Antwort prüfen</button>`}</div>
+      </div>`, "narrow");
+  }
+  function viewQuizEnde(fid) {
+    const Q = S.quiz;
+    const ids = Q.ids.filter(id => Q.res[id] != null);
+    const max = ids.reduce((s, id) => s + frage(fid, id).punkte, 0), sum = ids.reduce((s, id) => s + Q.res[id], 0);
+    const falsch = ids.filter(id => Q.res[id] < frage(fid, id).punkte);
+    page(fid, `${crumbs(fid, [{ t: "Lernkarten", h: "#/" + fid + "/karten" }, { t: "Quiz fertig" }])}
+      <section class="done-card"><div class="big-emoji">${falsch.length ? "💪" : "🏆"}</div><h1>Quiz geschafft!</h1>
+        <p class="lead">${ids.length} Fragen · ${String(Math.round(sum * 2) / 2).replace(".", ",")} von ${max} Punkten (${pct(sum, max)} %)</p>${progress(pct(sum, max))}
+        <div class="row center wrapline" style="margin-top:18px">
+          ${falsch.length ? `<button class="btn primary" data-act="qagain">${falsch.length} Frage${falsch.length === 1 ? "" : "n"} nochmals üben</button>` : ""}
+          <a class="btn ghost" href="#/${fid}/karten">Neues Set</a><a class="btn ghost" href="#/${fid}">Zur Übersicht</a></div></section>`, "narrow");
+  }
+  function quizCheck() {
+    const Q = S.quiz; if (!Q || Q.checked) return;
+    const q = frage(Q.fid, Q.ids[Q.pos]);
+    const p = autoPunkte(q, Q.answers[q.id]) || 0;
+    Q.res[q.id] = p; Q.checked = true;
+    setP(Q.fid, "card", "q:" + q.id, { r: p >= q.punkte ? "ja" : p > 0 ? "teils" : "nein", t: new Date().toISOString() });
+    viewQuiz(Q.fid);
+  }
+  function loesungBlock(q, a) {
+    if (q.typ === "richtigfalsch") return `<table class="rf small"><tbody>${q.aussagen.map((s, i) => {
+      const g = a && a[i]; const ok = g === s.richtig;
+      return `<tr><td>${esc(s.text)}</td><td class="${g == null ? "" : ok ? "ok" : "low"}">${g == null ? "–" : g ? "richtig" : "falsch"}</td><td class="muted nowrap">Lösung: ${s.richtig ? "richtig" : "falsch"}</td></tr>`;
+    }).join("")}</tbody></table>`;
+    if (q.typ === "zuordnung") return `<table class="rf small zu-tab"><tbody>${q.paare.map((p, i) => {
+      const g = a && a[i]; const ok = g === p.b;
+      return `<tr><td>${esc(p.a)}</td><td class="${!g ? "" : ok ? "ok" : "low"}">${g ? esc(g) : "–"}</td><td class="muted">Lösung: ${esc(p.b)}</td></tr>`;
+    }).join("")}</tbody></table>`;
+    return `<div class="two"><div class="ans"><small>Deine Antwort</small><p>${zeigeAntwort(q, a)}</p></div><div class="ans muster"><small>Lösung</small><p>${zeigeLoesung(q)}</p></div></div>`;
+  }
+
   /* ================================================================== */
   /*  PRÜFUNGSSIMULATOR                                                  */
   /* ================================================================== */
@@ -459,26 +608,28 @@
   }
   const frage = (fid, id) => fach(fid).pruefung.pool.find(q => q.id === id);
 
+  const examPool = (F, w) => F.pruefung.pool.filter(q => w.kap.has(q.kapitel) && (!F.pruefung.typen || F.pruefung.typen.includes(q.typ)));
   function viewPruefung(fid) {
     const F = fach(fid), P = F.pruefung, w = pwahl(fid), st = stats(fid);
-    const pool = P.pool.filter(q => w.kap.has(q.kapitel));
-    const anz = Math.min(P.anzahl, pool.length);
+    const pool = examPool(F, w);
+    const anz = P.punkteZiel ? "≈" + P.punkteZiel + " P." : Math.min(P.anzahl, pool.length);
     const running = loadExam();
     page(fid, `${crumbs(fid, [{ t: "Prüfungssimulator" }])}
-      <section class="hero small"><h1>📝 Prüfungssimulator</h1><p class="lead">Fragen wie an der Prüfung – am Schluss bekommst du eine theoretische Note (Skala 1–6).</p></section>
+      <section class="hero small"><h1>📝 Prüfungssimulator</h1><p class="lead">${isBestanden(F) ? "Fragen wie an der Prüfung. Am Schluss siehst du deine Punkte und ob es zum Bestehen reicht." : "Fragen wie an der Prüfung. Am Schluss bekommst du eine theoretische Note (Skala 1–6)."}</p></section>
       ${platzhalterHinweis(F)}
+      ${P.info ? `<div class="note-info"><b>So ist die echte Prüfung:</b> ${P.info}</div>` : ""}
       ${running && running.fid === fid && !running.ende ? `<div class="note-run"><b>Du hast eine Prüfung angefangen.</b> <a class="btn primary small" href="#/${fid}/pruefung/laeuft">Weiterschreiben</a> <button class="btn ghost small" data-act="xdiscard">Verwerfen</button></div>` : ""}
       <div class="panel">
-        <div class="exam-facts"><div><b>${anz}</b><span>Fragen</span></div><div><b>${w.zeit ? P.minuten + " Min." : "–"}</b><span>Zeit</span></div><div><b>${pool.length}</b><span>Fragen im Pool</span></div></div>
+        <div class="exam-facts"><div><b>${P.punkteZiel ? P.punkteZiel : anz}</b><span>${P.punkteZiel ? "Punkte" : "Fragen"}</span></div><div><b>${w.zeit ? P.minuten + " Min." : "–"}</b><span>Zeit</span></div><div><b>${pool.length}</b><span>Fragen im Pool</span></div></div>
         <h3>Prüfungsstoff</h3>
-        <div class="chips">${F.kapitel.map((k, i) => `<button class="chip ${w.kap.has(k.id) ? "on" : ""}" data-act="pkap" data-f="${fid}" data-k="${k.id}">${i + 1} · ${esc(k.titel)}</button>`).join("")}</div>
+        <div class="chips">${F.kapitel.map((k, i) => `<button class="chip small ${w.kap.has(k.id) ? "on" : ""}" data-act="pkap" data-f="${fid}" data-k="${k.id}">${i + 1} · ${esc(k.titel)}</button>`).join("")}</div>
         <label class="switch"><input type="checkbox" data-act="pzeit" data-f="${fid}" ${w.zeit ? "checked" : ""}><span></span>Mit Zeitlimit (${P.minuten} Minuten)</label>
-        <div class="row between wrapline start-row"><span class="muted">Offene Fragen bewertest du nach der Abgabe selbst anhand der Musterlösung.</span>
-          <button class="btn primary big" data-act="xstart" data-f="${fid}" ${anz ? "" : "disabled"}>Prüfung starten →</button></div>
+        <div class="row between wrapline start-row"><span class="muted">${P.typen && !P.typen.includes("offen") ? "Multiple Choice: falsche Kreuze geben Abzug (wie an der echten Prüfung). Zuordnungen: kein Abzug." : "Offene Fragen bewertest du nach der Abgabe selbst anhand der Musterlösung und der Bewertungshinweise."}</span>
+          <button class="btn primary big" data-act="xstart" data-f="${fid}" ${pool.length ? "" : "disabled"}>Prüfung starten →</button></div>
       </div>
       <h2 class="sec">Bisherige Prüfungen</h2>
       ${st.exams.length ? `<div class="history">${st.exams.map(e => `<a class="hist" href="#/${fid}/pruefung/ergebnis/${e.id}">
-        <span class="hist-note ${e.note >= 4 ? "ok" : "low"}">${noteFmt(e.note)}</span>
+        <span class="hist-note ${examOk(F, e) ? "ok" : "low"} ${isBestanden(F) ? "wide" : ""}">${isBestanden(F) ? pct(e.punkte, e.max) + "%" : noteFmt(e.note)}</span>
         <span><b>${fmtDate(e.ende)}</b><small>${e.punkte} / ${e.max} Punkte · ${e.fragen.length} Fragen${e.offen ? " · Selbsteinschätzung offen" : ""}</small></span><span class="go">Ansehen ›</span></a>`).join("")}</div>`
       : `<div class="empty">Noch keine Prüfung geschrieben.</div>`}`);
   }
@@ -486,13 +637,20 @@
   function startExam(fid) {
     const F = fach(fid), P = F.pruefung, w = pwahl(fid);
     const byKap = {};
-    P.pool.filter(q => w.kap.has(q.kapitel)).forEach(q => { (byKap[q.kapitel] = byKap[q.kapitel] || []).push(q); });
+    examPool(F, w).forEach(q => { (byKap[q.kapitel] = byKap[q.kapitel] || []).push(q); });
     Object.keys(byKap).forEach(k => { byKap[k] = shuffle(byKap[k]); });
-    const pick = [], order = F.kapitel.map(k => k.id).filter(k => byKap[k]);
-    const anz = Math.min(P.anzahl, order.reduce((s, k) => s + byKap[k].length, 0));
-    // reihum aus jedem Kapitel eine Frage, damit der ganze Stoff vorkommt
-    while (pick.length < anz) {
-      for (const k of shuffle(order)) { if (pick.length < anz && byKap[k].length) pick.push(byKap[k].pop()); }
+    const order = F.kapitel.map(k => k.id).filter(k => byKap[k]);
+    const pick = [];
+    if (P.punkteZiel) {
+      // Punkte gleichmässig auf die Kapitel/Themen verteilen
+      const ziel = P.punkteZiel, proKap = ziel / order.length;
+      order.forEach(k => { let sum = 0; byKap[k] = byKap[k].filter(q => { if (sum + q.punkte <= proKap + 0.01) { pick.push(q); sum += q.punkte; return false; } return true; }); });
+      let total = pick.reduce((s, q) => s + q.punkte, 0);
+      const rest = shuffle(order.flatMap(k => byKap[k])).sort((a, b) => a.punkte - b.punkte);
+      for (const q of rest) { if (total >= ziel) break; if (total + q.punkte <= ziel) { pick.push(q); total += q.punkte; } }
+    } else {
+      const total = order.reduce((s, k) => s + byKap[k].length, 0), anz = Math.min(P.anzahl, total);
+      while (pick.length < anz) { for (const k of shuffle(order)) { if (pick.length < anz && byKap[k].length) pick.push(byKap[k].pop()); } }
     }
     const kapIdx = (q) => order.indexOf(q.kapitel);
     pick.sort((a, b) => kapIdx(a) - kapIdx(b));
@@ -502,20 +660,23 @@
     go("#/" + fid + "/pruefung/laeuft");
   }
 
+  const zOpts = (q) => q.kategorien || [...new Set(q.paare.map(p => p.b))].sort((x, y) => x.localeCompare(y, "de"));
   function qInput(q, a, nr, readonly) {
     const dis = readonly ? "disabled" : "";
     if (q.typ === "einfach") return `<div class="opts">${q.optionen.map((o, i) =>
-      `<label class="opt"><input type="radio" name="q${nr}" data-q="${q.id}" data-t="einfach" value="${i}" ${a === i ? "checked" : ""} ${dis}><span>${esc(o)}</span></label>`).join("")}</div>`;
-    if (q.typ === "mehrfach") return `<p class="hint">Mehrere Antworten möglich.</p><div class="opts">${q.optionen.map((o, i) =>
+      `<label class="opt"><input type="radio" name="q${nr}-${q.id}" data-q="${q.id}" data-t="einfach" value="${i}" ${a === i ? "checked" : ""} ${dis}><span>${esc(o)}</span></label>`).join("")}</div>`;
+    if (q.typ === "mehrfach") return `<p class="hint">Mehrere Antworten möglich – falsche Kreuze geben Abzug.</p><div class="opts">${q.optionen.map((o, i) =>
       `<label class="opt"><input type="checkbox" data-q="${q.id}" data-t="mehrfach" value="${i}" ${(a || []).includes(i) ? "checked" : ""} ${dis}><span>${esc(o)}</span></label>`).join("")}</div>`;
     if (q.typ === "richtigfalsch") return `<table class="rf"><thead><tr><th></th><th>richtig</th><th>falsch</th></tr></thead><tbody>${q.aussagen.map((s, i) =>
-      `<tr><td>${esc(s.text)}</td>${[true, false].map(v => `<td><input type="radio" name="q${nr}-${i}" data-q="${q.id}" data-t="rf" data-i="${i}" value="${v}" ${a && a[i] === v ? "checked" : ""} ${dis} aria-label="${v ? "richtig" : "falsch"}"></td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    if (q.typ === "luecke") return `<input class="inp" type="text" data-q="${q.id}" data-t="luecke" value="${esc(a || "")}" placeholder="Antwort eintragen" autocomplete="off" ${dis}>`;
+      `<tr><td>${esc(s.text)}</td>${[true, false].map(v => `<td><input type="radio" name="q${nr}-${q.id}-${i}" data-q="${q.id}" data-t="rf" data-i="${i}" value="${v}" ${a && a[i] === v ? "checked" : ""} ${dis} aria-label="${v ? "richtig" : "falsch"}"></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (q.typ === "zuordnung") { const opts = zOpts(q); return `<p class="hint">Ordne jedem Begriff das Passende zu (kein Abzug für Fehler).</p><div class="zu">${q.paare.map((p, i) =>
+      `<label class="zu-row"><span>${esc(p.a)}</span><select data-q="${q.id}" data-t="zu" data-i="${i}" ${dis}><option value="">– wählen –</option>${opts.map(o => `<option ${a && a[i] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`).join("")}</div>`; }
+    if (q.typ === "luecke") return `<input class="inp" type="text" data-q="${q.id}" data-t="luecke" value="${esc(a || "")}" placeholder="Fachbegriff eintragen" autocomplete="off" autocapitalize="off" ${dis}>`;
     if (q.typ === "offen") return `<textarea class="inp" rows="4" data-q="${q.id}" data-t="offen" placeholder="Deine Antwort …" ${dis}>${esc(a || "")}</textarea>`;
     return "";
   }
   const answered = (q, a) => a != null && (Array.isArray(a) ? a.length > 0 : typeof a === "object" ? Object.keys(a).length > 0 : String(a).trim() !== "");
-  const typName = { einfach: "Eine Antwort", mehrfach: "Mehrere Antworten", richtigfalsch: "Richtig / falsch", luecke: "Lückentext", offen: "Offene Frage" };
+  const typName = { einfach: "Single Choice", mehrfach: "Multiple Choice", richtigfalsch: "Richtig / falsch", luecke: "Kurzantwort", zuordnung: "Zuordnung", offen: "Offene Frage" };
 
   function viewExamRun(fid) {
     const x = loadExam();
@@ -552,13 +713,19 @@
     upd(); tickTimer._i = setInterval(upd, 1000);
   }
 
-  function onExamInput(el) {
-    const x = loadExam(); if (!x) return;
+  function readAnswer(el, cur) {
     const id = el.dataset.q, t = el.dataset.t;
-    if (t === "einfach") x.antworten[id] = +el.value;
-    else if (t === "mehrfach") x.antworten[id] = Array.from(document.querySelectorAll(`input[data-q="${id}"]:checked`)).map(i => +i.value);
-    else if (t === "rf") { const a = x.antworten[id] || {}; a[el.dataset.i] = el.value === "true"; x.antworten[id] = a; }
-    else x.antworten[id] = el.value;
+    if (t === "einfach") return +el.value;
+    if (t === "mehrfach") return Array.from(el.closest(".opts").querySelectorAll(`input[data-q="${id}"]:checked`)).map(i => +i.value);
+    if (t === "rf") { const a = Object.assign({}, cur || {}); a[el.dataset.i] = el.value === "true"; return a; }
+    if (t === "zu") { const a = Object.assign({}, cur || {}); if (el.value) a[el.dataset.i] = el.value; else delete a[el.dataset.i]; return a; }
+    return el.value;
+  }
+  function onExamInput(el) {
+    const id = el.dataset.q;
+    if (/\/karten\/quiz/.test(location.hash) && S.quiz) { if (!S.quiz.checked) S.quiz.answers[id] = readAnswer(el, S.quiz.answers[id]); return; }
+    const x = loadExam(); if (!x) return;
+    x.antworten[id] = readAnswer(el, x.antworten[id]);
     saveExam(x);
     const qs = x.fragen.map(i => frage(x.fid, i)).filter(Boolean);
     const c = document.getElementById("xcount"); if (c) c.textContent = qs.filter(q => answered(q, x.antworten[q.id])).length + " / " + qs.length + " beantwortet";
@@ -579,6 +746,7 @@
       return half(Math.max(0, (r - f) / n) * q.punkte);
     }
     if (q.typ === "luecke") return (q.loesung || []).some(l => norm(l) === norm(a)) ? q.punkte : 0;
+    if (q.typ === "zuordnung") { const n = q.paare.length; const r = q.paare.filter((p, i) => a && a[i] === p.b).length; return half(r / n * q.punkte); }
     return null; // offen → Selbsteinschätzung
   }
 
@@ -616,12 +784,14 @@
     if (q.typ === "einfach") return a == null ? "<i>keine Antwort</i>" : esc(q.optionen[a]);
     if (q.typ === "mehrfach") return a && a.length ? a.map(i => esc(q.optionen[i])).join(", ") : "<i>keine Antwort</i>";
     if (q.typ === "luecke") return a ? esc(a) : "<i>keine Antwort</i>";
+    if (q.typ === "zuordnung") return a ? q.paare.map((p, i) => esc(p.a) + " → " + (a[i] ? esc(a[i]) : "–")).join("<br>") : "<i>keine Antwort</i>";
     return "";
   }
   function zeigeLoesung(q) {
     if (q.typ === "einfach") return esc(q.optionen[q.loesung]);
     if (q.typ === "mehrfach") return q.loesung.map(i => esc(q.optionen[i])).join(", ");
     if (q.typ === "luecke") return q.loesung.map(esc).join(" / ");
+    if (q.typ === "zuordnung") return q.paare.map(p => esc(p.a) + " → " + esc(p.b)).join("<br>");
     return "";
   }
 
@@ -641,12 +811,13 @@
     const fertig = !x.offen;
     page(fid, `${crumbs(fid, [{ t: "Prüfungssimulator", h: "#/" + fid + "/pruefung" }, { t: "Ergebnis" }])}
       <section class="result">
-        <div class="grade ${x.note >= 4 ? "ok" : "low"}"><span class="grade-lbl">${fertig ? "Note" : "Vorläufige Note"}</span><b id="gnote">${noteFmt(x.note)}</b><small>gerundet: ${noteHalb(x.note)}</small></div>
+        ${isBestanden(F) ? `<div class="grade ${examOk(F, x) ? "ok" : "low"}"><span class="grade-lbl">${fertig ? "Punkte" : "Vorläufig"}</span><b id="gnote">${pct(x.punkte, x.max)}%</b><small>${examOk(F, x) ? "bestanden" : "nicht bestanden"}</small></div>`
+          : `<div class="grade ${x.note >= 4 ? "ok" : "low"}"><span class="grade-lbl">${fertig ? "Note" : "Vorläufige Note"}</span><b id="gnote">${noteFmt(x.note)}</b><small>gerundet: ${noteHalb(x.note)}</small></div>`}
         <div class="result-txt">
-          <h1>${fertig ? (x.note >= 5 ? "Stark! 🎉" : x.note >= 4 ? "Bestanden 👍" : "Da geht noch was 💪") : "Fast fertig"}</h1>
+          <h1>${fertig ? (isBestanden(F) ? (examOk(F, x) ? "Bestanden 👍" : "Noch nicht bestanden 💪") : (x.note >= 5 ? "Stark! 🎉" : x.note >= 4 ? "Bestanden 👍" : "Da geht noch was 💪")) : "Fast fertig"}</h1>
           <p class="lead"><b id="gpunkte">${x.punkte}</b> von ${x.max} Punkten · ${qs.length} Fragen · ${fmtDate(x.ende)}</p>
           ${!fertig ? `<p class="warnline">Bewerte unten noch <b>${x.offen}</b> offene Frage${x.offen === 1 ? "" : "n"} selbst – erst dann steht die Note fest.</p>` : ""}
-          <p class="muted small">Theoretische Note nach linearer Skala: Note = 1 + 5 × Punkte / Maximum.</p>
+          <p class="muted small">${isBestanden(F) ? `Bestehensgrenze: ${Math.round((F.pruefung.bestehen || 0.6) * 100)} % = ${Math.ceil((F.pruefung.bestehen || 0.6) * x.max * 2) / 2} von ${x.max} Punkten.` : "Theoretische Note nach linearer Skala: Note = 1 + 5 × Punkte / Maximum."}</p>
         </div>
       </section>
       <h2 class="sec">Nach Kapitel</h2>
@@ -660,7 +831,7 @@
         return `<div class="qcard"><div class="qhead"><span class="qnr">Frage ${x.fragen.indexOf(q.id) + 1}</span><span class="qmeta">Offene Frage · ${q.punkte} Pkt.</span></div>
           <p class="qtext">${esc(q.frage)}</p>
           <div class="two"><div class="ans"><small>Deine Antwort</small><p>${x.antworten[q.id] ? esc(x.antworten[q.id]).replace(/\n/g, "<br>") : "<i>keine Antwort</i>"}</p></div>
-            <div class="ans muster"><small>Musterlösung</small><p>${esc(q.muster || "")}</p></div></div>
+            <div class="ans muster"><small>Musterlösung / Bewertungshinweise</small><div>${q.muster || ""}</div></div></div>
           <div class="selfrate"><span>Wie viele Punkte gibst du dir?</span>${steps.map(s =>
             `<button class="pt ${v === s ? "on" : ""}" data-act="selbst" data-f="${fid}" data-x="${x.id}" data-q="${q.id}" data-v="${s}">${String(s).replace(".", ",")}</button>`).join("")}</div></div>`;
       }).join("") : ""}
@@ -668,12 +839,7 @@
       <ol class="review">${qs.filter(q => q.typ !== "offen").map(q => {
         const p = x.auto[q.id] || 0, a = x.antworten[q.id];
         const cls = p >= q.punkte ? "ok" : p > 0 ? "mid" : "low";
-        let body;
-        if (q.typ === "richtigfalsch") body = `<table class="rf small"><tbody>${q.aussagen.map((s, i) => {
-          const g = a && a[i]; const ok = g === s.richtig;
-          return `<tr><td>${esc(s.text)}</td><td class="${g == null ? "" : ok ? "ok" : "low"}">${g == null ? "–" : g ? "richtig" : "falsch"}</td><td class="muted nowrap">Lösung: ${s.richtig ? "richtig" : "falsch"}</td></tr>`;
-        }).join("")}</tbody></table>`;
-        else body = `<div class="two"><div class="ans"><small>Deine Antwort</small><p>${zeigeAntwort(q, a)}</p></div><div class="ans muster"><small>Lösung</small><p>${zeigeLoesung(q)}</p></div></div>`;
+        const body = loesungBlock(q, a);
         return `<li class="qcard rv ${cls}"><div class="qhead"><span class="qnr">Frage ${x.fragen.indexOf(q.id) + 1}</span><span class="qpts ${cls}">${String(p).replace(".", ",")} / ${q.punkte} Pkt.</span></div>
           <p class="qtext">${esc(q.frage)}</p>${body}${q.erklaerung ? `<p class="expl">💡 ${esc(q.erklaerung)}</p>` : ""}</li>`;
       }).join("")}</ol>
@@ -690,7 +856,7 @@
   async function viewAdmin(reload) {
     document.body.dataset.fach = "";
     const shell = (inner) => {
-      $app.innerHTML = `<header class="top"><a class="brand" href="#/">${LOGO}<span>PH-Coach</span></a><div class="top-right"><span class="admin-tag">Adminbereich</span></div></header>
+      $app.innerHTML = `<header class="top"><a class="brand" href="#/">${LOGO}<span>PH-Coach</span></a><div class="top-right"><button class="icon-btn" data-act="theme" aria-label="Darkmode umschalten">${isDark() ? "☀️" : "🌙"}</button><span class="admin-tag">Adminbereich</span></div></header>
         <main class="wrap">${inner}</main>${demoBadge()}`;
     };
     if (reload || !S.admin.user) {
@@ -723,11 +889,11 @@
 
     const progFor = (aid, f) => {
       const F = fach(f), rows = S.admin.prog.filter(p => p.account_id === aid && p.subject === f);
-      const read = rows.filter(r => r.kind === "read").length;
-      const ja = rows.filter(r => r.kind === "card" && r.data && r.data.r === "ja").length;
-      const ex = rows.filter(r => r.kind === "exam" && r.data && r.data.note);
-      const best = ex.reduce((m, r) => Math.max(m, r.data.note), 0);
-      return `<div class="aprog"><b>${esc(F.icon)} ${esc(F.name)}</b><span>📖 ${read}/${F.kapitel.length}</span><span>🃏 ${ja}/${F.karten.length}</span><span>📝 ${ex.length ? ex.length + "× · beste " + noteFmt(best) : "–"}</span></div>`;
+      const read = rows.filter(r => r.kind === "read").length, nPk = allePakete(F).length;
+      const ja = rows.filter(r => r.kind === "card" && !String(r.item_id).startsWith("q:") && r.data && r.data.r === "ja").length;
+      const ex = rows.filter(r => r.kind === "exam" && r.data && r.data.max);
+      const best = ex.reduce((m, r) => Math.max(m, isBestanden(F) ? r.data.punkte / r.data.max : r.data.note), 0);
+      return `<div class="aprog"><b>${esc(F.icon)} ${esc(F.name)}</b><span>📖 ${read}/${nPk}</span><span>🃏 ${ja}/${F.karten.length}</span><span>📝 ${ex.length ? ex.length + "× · beste " + (isBestanden(F) ? Math.round(best * 100) + " %" : noteFmt(best)) : "–"}</span></div>`;
     };
 
     const L = S.admin.list;
@@ -780,10 +946,214 @@
   }
 
   /* ================================================================== */
+  /*  DARKMODE                                                           */
+  /* ================================================================== */
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    STORE.set("phc-theme", t);
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#12151C" : "#F5F2EC";
+  }
+  const themeFloat = () => `<button class="icon-btn theme-float" data-act="theme" title="${isDark() ? "Heller Modus" : "Darkmode"}" aria-label="Darkmode umschalten">${isDark() ? "☀️" : "🌙"}</button>`;
+
+  /* ================================================================== */
+  /*  FREUNDE · CHAT · PROFIL                                            */
+  /* ================================================================== */
+  const curF = () => (S.account && S.account.prefs.fach && fach(S.account.prefs.fach)) ? S.account.prefs.fach : "";
+  const socialCount = () => S.social ? S.social.eingang.length + S.social.freunde.reduce((n, f) => n + (+f.ungelesen || 0), 0) : 0;
+  const fmtTag = (iso) => iso ? new Date(iso).toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" }) : "–";
+  const fmtZeit = (iso) => new Date(iso).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
+
+  async function refreshSocial() {
+    if (!S.token || !API.social) return;
+    try { S.social = await API.social(S.token); S.socialFehlt = false; }
+    catch (e) { if (e.code === "FEHLT") S.socialFehlt = true; else if (e.code === "SITZUNG") handleErr(e); else console.error(e); }
+    const b = document.getElementById("socBadge");
+    if (b) { const n = socialCount(); b.textContent = n; b.hidden = !n; }
+  }
+  setInterval(() => { if (S.token && S.account && !S.chat && document.visibilityState === "visible") refreshSocial(); }, 30000);
+
+  const fehltHinweis = () => `<div class="note-info"><b>Freunde & Chat werden gerade eingerichtet.</b> Die Datenbank für diese Funktion ist noch nicht aktiviert – bald geht's los.</div>`;
+  const personAv = (p) => `<span class="av">${esc(p.avatar || "🎓")}</span>`;
+
+  async function viewFreunde() {
+    const fid = curF();
+    if (!S.social) {
+      page(fid, `<section class="hero small"><h1>👥 Freunde & Chat</h1></section><div class="empty">Lädt …</div>`, "narrow");
+      await refreshSocial();
+      if (location.hash !== "#/freunde") return;
+    }
+    if (!S.accounts) { try { S.accounts = await API.listAccounts(); } catch (e) { S.accounts = []; } }
+    const so = S.social || { freunde: [], eingang: [], ausgang: [] };
+    const bekannt = new Set([S.account.id, ...so.freunde.map(x => x.id), ...so.eingang.map(x => x.id), ...so.ausgang.map(x => x.id)]);
+    const andere = (S.accounts || []).filter(a => !bekannt.has(a.id));
+    const sec = (titel, n, inner) => `<section class="soc-sec"><h2>${titel} <span class="count">${n}</span></h2>${inner}</section>`;
+    page(fid, `${crumbs(fid, [{ t: "Freunde & Chat" }])}
+      <section class="hero small"><h1>👥 Freunde & Chat</h1>
+        <p class="lead">Schickt euch Freundschaftsanfragen. Freunde können miteinander chatten und sehen auf dem Profil, was die anderen schon geschafft haben.</p>
+        <div class="row wrapline"><a class="btn ghost" href="#/profil">👤 Mein Profil ansehen</a></div></section>
+      ${S.socialFehlt ? fehltHinweis() : `
+      ${so.eingang.length ? sec("📬 Anfragen an dich", so.eingang.length, `<div class="soc-list">${so.eingang.map(p => `
+        <div class="person">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b><small>möchte mit dir befreundet sein · ${fmtTag(p.seit)}</small></span>
+          <span class="acts"><button class="btn primary small" data-act="fr" data-a="annehmen" data-id="${p.id}">✓ Annehmen</button><button class="btn ghost small" data-act="fr" data-a="ablehnen" data-id="${p.id}">Ablehnen</button></span></div>`).join("")}</div>`) : ""}
+      ${sec("💬 Deine Freunde", so.freunde.length, so.freunde.length ? `<div class="soc-list">${so.freunde.map(p => `
+        <div class="person"><a class="who-link" href="#/profil/${p.id}">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b><small>${+p.ungelesen ? `<span class="pill">${p.ungelesen} neu</span> ` : ""}${p.letzte ? "Letzte Nachricht " + fmtDate(p.letzte) : "Befreundet seit " + fmtTag(p.seit)}</small></span></a>
+          <span class="acts"><a class="btn primary small" href="#/chat/${p.id}">💬 Chat</a><a class="btn ghost small" href="#/profil/${p.id}">👤 Profil</a></span></div>`).join("")}</div>`
+        : `<div class="empty">Noch keine Freunde. Schick unten eine Anfrage an deine Mitstudierenden!</div>`)}
+      ${so.ausgang.length ? sec("⏳ Gesendete Anfragen", so.ausgang.length, `<div class="soc-list">${so.ausgang.map(p => `
+        <div class="person">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b><small>Anfrage gesendet · wartet auf Antwort</small></span>
+          <span class="acts"><button class="btn ghost small" data-act="fr" data-a="entfernen" data-id="${p.id}">Zurückziehen</button></span></div>`).join("")}</div>`) : ""}
+      ${sec("🔎 Mitstudierende finden", andere.length, andere.length ? `
+        ${andere.length > 6 ? `<input class="inp soc-search" id="socSearch" type="search" placeholder="Name suchen …" autocomplete="off">` : ""}
+        <div class="soc-list" id="findList">${andere.map(p => `
+        <div class="person" data-name="${esc(p.name.toLowerCase())}">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b></span>
+          <span class="acts"><button class="btn small" data-act="fr" data-a="anfragen" data-id="${p.id}">➕ Anfrage senden</button></span></div>`).join("")}</div>`
+        : `<div class="empty">Alle Accounts sind schon in deiner Liste.</div>`)}`}`, "narrow");
+  }
+
+  async function friendAction(id, aktion) {
+    const p = [...(S.social ? [...S.social.freunde, ...S.social.eingang, ...S.social.ausgang] : []), ...(S.accounts || [])].find(x => x.id === id) || { name: "" };
+    if (aktion === "entfernen" && S.social && S.social.freunde.some(x => x.id === id) &&
+      !(await ask(`Freundschaft mit <b>${esc(p.name)}</b> beenden? Ihr könnt dann nicht mehr chatten und seht eure Profile nicht mehr.`, "Beenden", true))) return;
+    try {
+      S.social = await API.friend(S.token, id, aktion);
+      toast({ anfragen: "Anfrage an " + p.name + " gesendet ✓", annehmen: "Ihr seid jetzt befreundet 🎉", ablehnen: "Anfrage abgelehnt", entfernen: "Erledigt" }[aktion]);
+      render();
+    } catch (e) { handleErr(e, e.code === "ZU_VIELE_ANFRAGEN" ? "Du hast zu viele offene Anfragen." : "Hat nicht geklappt."); }
+  }
+
+  /* ---------- Chat ---------- */
+  function stopChat() { if (S.chat) { clearInterval(S.chat.timer); S.chat = null; } }
+
+  async function viewChat(id) {
+    const fid = curF();
+    if (!S.social) await refreshSocial();
+    if (S.socialFehlt) return page(fid, `${crumbs(fid, [{ t: "Freunde & Chat", h: "#/freunde" }, { t: "Chat" }])}${fehltHinweis()}`, "narrow");
+    const p = S.social && S.social.freunde.find(x => x.id === id);
+    if (!p) return page(fid, `${crumbs(fid, [{ t: "Freunde & Chat", h: "#/freunde" }, { t: "Chat" }])}<div class="empty">Chatten könnt ihr erst, wenn ihr befreundet seid.<br><br><a class="btn" href="#/freunde">Zu den Freunden</a></div>`, "narrow");
+    page(fid, `${crumbs(fid, [{ t: "Freunde & Chat", h: "#/freunde" }, { t: p.name }])}
+      <div class="chat">
+        <div class="chat-head"><a class="row" href="#/profil/${p.id}"><span class="av">${esc(p.avatar)}</span><span><b>${esc(p.name)}</b><br><small class="muted">Profil ansehen ›</small></span></a></div>
+        <div class="chat-msgs" id="msgs" aria-live="polite"><div class="chat-empty">Lädt …</div></div>
+        <form class="chat-form" id="chatForm" autocomplete="off"><textarea class="inp" name="text" rows="1" maxlength="1000" placeholder="Nachricht schreiben …" enterkeyhint="send" aria-label="Nachricht"></textarea><button class="btn primary" type="submit">Senden</button></form>
+      </div>`, "narrow");
+    S.chat = { mit: id, msgs: [], last: 0, timer: null };
+    await loadChat(true);
+    if (S.chat && S.chat.mit === id) S.chat.timer = setInterval(() => { if (document.visibilityState === "visible") loadChat(false); }, 4000);
+    const ta = document.querySelector("#chatForm textarea"); if (ta && matchMedia("(min-width: 700px)").matches) ta.focus();
+  }
+
+  async function loadChat(first) {
+    const c = S.chat; if (!c) return;
+    try {
+      const neu = await API.chat(S.token, c.mit, c.last);
+      if (S.chat !== c) return;
+      if (neu.length) { c.msgs = c.msgs.concat(neu); c.last = neu[neu.length - 1].id; }
+      if (neu.length || first) drawMsgs();
+      if (neu.some(m => !m.mir) && S.social) { const f = S.social.freunde.find(x => x.id === c.mit); if (f) f.ungelesen = 0; }
+    } catch (e) {
+      if (e.code === "KEINE_FREUNDE") { stopChat(); S.social = null; toast("Ihr seid nicht mehr befreundet.", true); go("#/freunde"); }
+      else if (first) handleErr(e, "Chat konnte nicht geladen werden.");
+    }
+  }
+
+  function drawMsgs() {
+    const el = document.getElementById("msgs"); if (!el || !S.chat) return;
+    if (!S.chat.msgs.length) { el.innerHTML = `<div class="chat-empty"><p style="font-size:36px;margin:0">👋</p>Noch keine Nachrichten.<br>Schreib die erste!</div>`; return; }
+    let tag = "";
+    el.innerHTML = S.chat.msgs.map(m => {
+      const t = fmtTag(m.at), sep = t !== tag ? `<div class="msg-day">${t}</div>` : ""; tag = t;
+      return `${sep}<div class="msg ${m.mir ? "mine" : ""}">${esc(m.text)}<time>${fmtZeit(m.at)}</time></div>`;
+    }).join("");
+    el.scrollTop = el.scrollHeight;
+  }
+
+  async function sendChat(form) {
+    const ta = form.text, text = ta.value.trim();
+    if (!text || !S.chat) return;
+    const btn = form.querySelector("button"); btn.disabled = true;
+    try { await API.send(S.token, S.chat.mit, text); ta.value = ""; await loadChat(false); }
+    catch (e) { handleErr(e, e.code === "ZU_SCHNELL" ? "Langsam 🙂 – kurz warten und nochmals senden." : "Nachricht nicht gesendet."); }
+    btn.disabled = false; ta.focus();
+  }
+
+  /* ---------- Profil ---------- */
+  function erfolge(st) {
+    const sum = (k) => FAECHER.reduce((n, f) => n + (typeof k === "function" ? k(st[f], fach(f)) : st[f][k]), 0);
+    const nmg = st.nmg, sp = st.sport;
+    return [
+      ["📖", "Erstes Lernpaket", sum("read") >= 1],
+      ["🏁", "Erstes Kapitel abgeschlossen", sum("kapDone") >= 1],
+      ["📚", "25 Lernpakete erledigt", sum("read") >= 25],
+      ["⭐", "Alle Sternpakete (NMG)", nmg.sternPk > 0 && nmg.sternRead === nmg.sternPk],
+      ["🃏", "50 Karten gewusst", sum((x) => x.cnt.ja) >= 50],
+      ["📝", "Erste Probeprüfung", sum((x) => x.exams.length) >= 1],
+      ["🎯", "Probeprüfung bestanden", FAECHER.some(f => st[f].exams.some(e => examOk(fach(f), e)))],
+      ["🌍", "NMG-Theorie komplett", nmg.read === nmg.pakete],
+      ["🏃", "Sport-Theorie komplett", sp.read === sp.pakete]
+    ];
+  }
+
+  async function viewProfil(id) {
+    const fid = curF(), ich = !id || id === S.account.id;
+    let acc, prog;
+    if (ich) {
+      acc = Object.assign({}, S.account); prog = S.prog;
+      if (!S.meMeta) { try { S.meMeta = (await API.profile(S.token, S.account.id)).account; } catch (e) { S.meMeta = {}; } }
+      Object.assign(acc, { created_at: S.meMeta.created_at });
+    } else {
+      page(fid, `<div class="empty">Profil wird geladen …</div>`, "narrow");
+      try {
+        const r = await API.profile(S.token, id);
+        acc = r.account; prog = {};
+        (r.progress || []).forEach(p => { prog[pkey(p.subject, p.kind, p.item_id)] = p.data; });
+      } catch (e) {
+        if (e.code === "SITZUNG") return handleErr(e);
+        return page(fid, `${crumbs(fid, [{ t: "Freunde & Chat", h: "#/freunde" }, { t: "Profil" }])}${e.code === "FEHLT" ? fehltHinweis() : `<div class="empty">🔒 Profile sehen nur Freunde.<br><br><a class="btn" href="#/freunde">Freundschaftsanfrage senden</a></div>`}`, "narrow");
+      }
+      if (location.hash !== "#/profil/" + id) return;
+    }
+    const st = {}; FAECHER.forEach(f => { st[f] = stats(f, prog); });
+    const tot = (k) => FAECHER.reduce((n, f) => n + (typeof k === "function" ? k(st[f]) : st[f][k]), 0);
+    const freund = !ich && S.social && S.social.freunde.find(x => x.id === id);
+    const fachBox = (f) => {
+      const F = fach(f), x = st[f];
+      const g = (k, i) => prog[pkey(f, k, i)];
+      const rparts = RATINGS.map(r => ({ n: x.cnt[r.id], cls: r.cls, label: r.label })).concat([{ n: x.cnt.neu, cls: "r-neu", label: "Neu" }]);
+      const bestTxt = !x.exams.length ? "noch keine" : isBestanden(F)
+        ? `${x.exams.length}× · bestes Resultat ${Math.round(x.bestPct * 100)} %${x.exams.some(e => examOk(F, e)) ? " · bestanden ✓" : ""}`
+        : `${x.exams.length}× · beste Note ${noteFmt(x.best)}`;
+      return `<section class="prof-fach f-${f}"><h2>${esc(F.icon)} ${esc(F.name)}</h2>
+        <div class="prof-row"><span>📖 Lernpakete</span>${progress(pct(x.read, x.pakete))}<b>${x.read}/${x.pakete}</b></div>
+        ${x.sternPk ? `<div class="prof-row"><span>⭐ Sternstoff</span>${progress(pct(x.sternRead, x.sternPk))}<b>${x.sternRead}/${x.sternPk}</b></div>` : ""}
+        <div class="prof-row"><span>🃏 Lernkarten</span>${bar(rparts)}<b>${x.cnt.ja} gewusst</b></div>
+        <div class="prof-row"><span>📝 Probeprüfungen</span><span class="muted">${bestTxt}</span><span>${x.last ? fmtTag(x.last.ende) : ""}</span></div>
+        <h3>Kapitel</h3><div class="kap-chips">${F.kapitel.map(k => {
+          const n = (k.pakete || []).filter(p => g("read", p.id)).length, all = (k.pakete || []).length;
+          return `<span class="kap-chip ${all && n === all ? "done" : n ? "part" : ""}" title="${n}/${all} Pakete">${all && n === all ? "✓ " : ""}${esc(k.titel)}${n && n < all ? ` · ${n}/${all}` : ""}</span>`;
+        }).join("")}</div></section>`;
+    };
+    page(fid, `${crumbs(fid, ich ? [{ t: "Mein Profil" }] : [{ t: "Freunde & Chat", h: "#/freunde" }, { t: acc.name }])}
+      <div class="prof-head"><span class="av">${esc(acc.avatar || "🎓")}</span>
+        <div><h1>${esc(acc.name)}</h1><div class="meta">${acc.created_at ? "Dabei seit " + fmtTag(acc.created_at) : ""}${!ich && acc.last_login ? " · zuletzt angemeldet " + fmtTag(acc.last_login) : ""}</div></div>
+        <div class="acts">${ich ? `<a class="btn ghost" href="#/freunde">👥 Freunde & Chat${socialCount() ? ` <span class="pill">${socialCount()}</span>` : ""}</a>`
+          : freund ? `<a class="btn primary" href="#/chat/${id}">💬 Chat</a><button class="btn ghost" data-act="fr" data-a="entfernen" data-id="${id}">Freundschaft beenden</button>` : ""}</div></div>
+      <div class="kpis">
+        <div class="kpi"><b>${tot("read")}</b><span>Lernpakete erledigt</span></div>
+        <div class="kpi"><b>${tot("kapDone")}</b><span>Kapitel abgeschlossen</span></div>
+        <div class="kpi"><b>${tot(x => x.cnt.ja)}</b><span>Karten gewusst</span></div>
+        <div class="kpi"><b>${tot(x => x.exams.length)}</b><span>Probeprüfungen</span></div>
+      </div>
+      <h3>Erfolge</h3><div class="erfolge">${erfolge(st).map(([ic, t, on]) => `<div class="erfolg ${on ? "" : "off"}"><span class="e-ic">${ic}</span><span>${esc(t)}</span></div>`).join("")}</div>
+      ${FAECHER.map(fachBox).join("")}`, "narrow");
+  }
+
+  /* ================================================================== */
   /*  ROUTER                                                             */
   /* ================================================================== */
   async function render() {
     clearInterval(tickTimer._i);
+    stopChat();
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     if (parts[0] === "admin") return viewAdmin(true);
     if (!S.token) return viewLogin();
@@ -793,11 +1163,15 @@
     const [f, sec, a, b] = parts;
     if (!f) { const p = S.account.prefs.fach; return go(p && fach(p) ? "#/" + p : "#/fach"); }
     if (f === "fach") return viewFachwahl();
+    if (!S.social && !S.socialLaedt) { S.socialLaedt = true; refreshSocial().finally(() => { S.socialLaedt = false; }); }
+    if (f === "freunde") return viewFreunde();
+    if (f === "chat" && sec) return viewChat(sec);
+    if (f === "profil") return viewProfil(sec);
     if (!fach(f)) return go("#/fach");
     if (S.account.prefs.fach !== f) setFach(f);
     if (!sec) return viewDashboard(f);
-    if (sec === "theorie") return a ? viewKapitel(f, a) : viewTheorie(f);
-    if (sec === "karten") return a === "lernen" ? viewKartenLernen(f) : viewKarten(f);
+    if (sec === "theorie") return a ? (b ? viewPaket(f, a, b) : viewKapitel(f, a)) : viewTheorie(f);
+    if (sec === "karten") return a === "lernen" ? viewKartenLernen(f) : a === "quiz" ? viewQuiz(f) : viewKarten(f);
     if (sec === "pruefung") {
       if (a === "laeuft") return viewExamRun(f);
       if (a === "ergebnis" && b) return viewErgebnis(f, b);
@@ -820,6 +1194,8 @@
       case "dd": { const dd = el.closest(".dd"); const open = dd.classList.contains("open"); document.querySelectorAll(".dd.open").forEach(x => x.classList.remove("open")); if (!open) dd.classList.add("open"); break; }
       case "nav": go(d.h); break;
       case "logout": logout(); break;
+      case "theme": setTheme(isDark() ? "light" : "dark"); if (S.token || location.hash.startsWith("#/admin")) render(); else viewLogin(); break;
+      case "fr": friendAction(d.id, d.a); break;
       /* Login */
       case "pick": S.loginSel = d.id; S.code = []; viewLogin(); break;
       case "unpick": S.loginSel = null; S.code = []; viewLogin(); break;
@@ -842,8 +1218,18 @@
         render(); break;
       }
       /* Karten */
-      case "kap": { const w = wahl(d.f); w.kap.has(d.k) ? w.kap.delete(d.k) : w.kap.add(d.k); render(); break; }
-      case "kapall": { const w = wahl(d.f), F = fach(d.f); w.kap = w.kap.size === F.kapitel.length ? new Set() : new Set(F.kapitel.map(k => k.id)); render(); break; }
+      case "kap": { const w = wahl(d.f); w.set = "eigen"; w.kap.has(d.k) ? w.kap.delete(d.k) : w.kap.add(d.k); render(); break; }
+      case "kset": setWaehlen(d.f, d.s); render(); break;
+      case "kart": wahl(d.f).art = d.m; render(); break;
+      case "kanz": wahl(d.f).anzahl = +d.v; render(); break;
+      case "qstart": startQuiz(d.f); break;
+      case "qcheck": quizCheck(); break;
+      case "qnext": if (S.quiz) { S.quiz.pos++; S.quiz.checked = false; viewQuiz(S.quiz.fid); } break;
+      case "qend": if (S.quiz) { S.quiz.ids = S.quiz.ids.slice(0, S.quiz.pos + (S.quiz.checked ? 1 : 0)); S.quiz.pos = S.quiz.ids.length; viewQuiz(S.quiz.fid); } break;
+      case "qagain": { const Q = S.quiz; const ids = Q.ids.filter(id => Q.res[id] != null && Q.res[id] < frage(Q.fid, id).punkte); S.quiz = { fid: Q.fid, ids: shuffle(ids), pos: 0, answers: {}, checked: false, res: {} }; render(); break; }
+      case "pdone": await setP(d.f, "read", d.p, { t: new Date().toISOString() }); toast("Paket erledigt ✓"); go(d.next); break;
+      case "pundo": await delP(d.f, "read", d.p); render(); break;
+      case "kapall": { const w = wahl(d.f), F = fach(d.f); w.set = "eigen"; w.kap = w.kap.size === F.kapitel.length ? new Set() : new Set(F.kapitel.map(k => k.id)); render(); break; }
       case "modus": wahl(d.f).modus = d.m; render(); break;
       case "kstart": startKarten(d.f); break;
       case "kreset": if (await ask("Alle Lernkarten-Bewertungen in diesem Fach zurücksetzen?", "Zurücksetzen", true)) { await delP(d.f, "card", null); toast("Zurückgesetzt"); render(); } break;
@@ -904,11 +1290,18 @@
     const el = e.target;
     if (el.matches("[data-q]")) onExamInput(el);
     if (el.dataset.act === "pzeit") { pwahl(el.dataset.f).zeit = el.checked; render(); }
+    if (el.dataset.act === "theostern") { theoStern[el.dataset.f] = el.checked; render(); }
+    if (el.dataset.act === "kstern") { const w = wahl(el.dataset.f); w.stern = el.checked; w.set = "eigen"; render(); }
   });
-  document.addEventListener("input", (e) => { if (e.target.matches("input[data-q], textarea[data-q]")) onExamInput(e.target); });
+  document.addEventListener("input", (e) => {
+    if (e.target.matches("input[data-q], textarea[data-q]")) onExamInput(e.target);
+    if (e.target.id === "socSearch") { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#findList .person").forEach(p => { p.hidden = !!q && !p.dataset.name.includes(q); }); }
+    if (e.target.matches("#chatForm textarea")) { e.target.style.height = "auto"; e.target.style.height = Math.min(140, e.target.scrollHeight) + "px"; }
+  });
 
   document.addEventListener("submit", async (e) => {
     const f = e.target; e.preventDefault();
+    if (f.id === "chatForm") { sendChat(f); return; }
     if (f.id === "adminForm") {
       const err = document.getElementById("aerr");
       try { await API.admin.login(f.email.value.trim(), f.pw.value); viewAdmin(true); }
@@ -933,12 +1326,14 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.target.matches("#chatForm textarea") && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(e.target.form); return; }
     if (e.target.matches("input, textarea")) return;
     const parts = location.hash.split("/");
     if (parts[2] === "karten" && parts[3] === "lernen" && S.karten) {
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); flipKarte(false); }
       const r = RATINGS.find(x => x.key === e.key); if (r && S.karten.flipped) rateKarte(r.id);
     }
+    if (parts[3] === "quiz" && S.quiz && e.key === "Enter") { e.preventDefault(); S.quiz.checked ? document.querySelector('[data-act="qnext"]').click() : quizCheck(); }
     if (!S.token && S.loginSel) {
       if (e.key === "Backspace") { S.code.pop(); viewLogin(); }
     }

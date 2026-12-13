@@ -19,3 +19,15 @@ Link «Adminbereich» auf der Startseite (oder `#/admin`). Login mit dem Supabas
 - Statische Webseite (GitHub Pages), Daten im Supabase-Projekt `astrolab` in eigenen `pl_`-Tabellen. Schema: `supabase/schema.sql`.
 - `?demo=1` → Demo-Modus, alles nur auf diesem Gerät.
 - Die Datenbank wird über den Wachhalte-Workflow von Astrolab wach gehalten.
+
+## Inhalte
+
+- `js/inhalt/nmg-1.js`, `nmg-2.js`, `nmg-3.js` → zusammengesetzt in `nmg.js` (14 Kapitel, 100 Lernpakete, davon 37 ⭐ Sternstoff von Knöpke mit Originalfolien in `bilder/nmg/`)
+- `js/inhalt/sport-1.js`, `sport-2.js` → zusammengesetzt in `sport.js` (5 Prüfungsthemen, 43 Lernpakete, Grafiken in `bilder/sport/`)
+- Bausteine für Fragen und Karten: `js/inhalt/helfer.js`
+
+## Freunde, Chat, Profil, Darkmode
+
+- Accounts schicken sich Freundschaftsanfragen; Freunde können chatten und sehen gegenseitig ihr Profil (erledigte Pakete, Kapitel, Karten, Probeprüfungen, Erfolge – ohne Prüfungsantworten).
+- Datenbank dazu: `supabase/social.sql` (Tabellen `pl_friends`, `pl_messages`, Funktionen `pl_social`, `pl_friend`, `pl_chat`, `pl_send`, `pl_profile`). Chats sind privat, auch der Adminbereich liest sie nicht.
+- Darkmode: Menü oben rechts (bzw. 🌙 auf der Anmeldeseite); ohne Wahl folgt er der Systemeinstellung.

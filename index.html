@@ -11,10 +11,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script>
+/* Darkmode: gespeicherte Wahl, sonst Systemeinstellung – vor dem ersten Zeichnen setzen */
+(function () {
+  var t = null; try { t = localStorage.getItem("phc-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+  if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#12151C");
+})();
 /* Neue Version? Dann einmal frisch laden (GitHub Pages speichert bis zu 10 Min. zwischen) */
-window.PHC_V = "1";
+window.PHC_V = "2";
 fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
   v = (v || "").trim();
   if (v && v !== window.PHC_V && sessionStorage.getItem("phc-reload") !== v) { sessionStorage.setItem("phc-reload", v); location.reload(); }
@@ -26,11 +33,17 @@ fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.t
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>PH-Coach braucht JavaScript.</noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.0/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=1"></script>
-<script src="js/inhalt/platzhalter.js?v=1"></script>
-<script src="js/inhalt/nmg.js?v=1"></script>
-<script src="js/inhalt/sport.js?v=1"></script>
-<script src="js/backend.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/config.js?v=2"></script>
+<script src="js/inhalt/platzhalter.js?v=2"></script>
+<script src="js/inhalt/helfer.js?v=2"></script>
+<script src="js/inhalt/nmg-1.js?v=2"></script>
+<script src="js/inhalt/nmg-2.js?v=2"></script>
+<script src="js/inhalt/nmg-3.js?v=2"></script>
+<script src="js/inhalt/nmg.js?v=2"></script>
+<script src="js/inhalt/sport-1.js?v=2"></script>
+<script src="js/inhalt/sport-2.js?v=2"></script>
+<script src="js/inhalt/sport.js?v=2"></script>
+<script src="js/backend.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
