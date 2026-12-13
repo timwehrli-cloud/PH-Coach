@@ -44,3 +44,16 @@ Unter «⚙️ Profilbild & Code ändern» (Menü oben rechts oder im Profil) w�
 ## «Keine Motivation»
 
 Roter Knopf unten auf der Fachübersicht und der Fachauswahl. Er öffnet ein bildschirmfüllendes Motivationsvideo (`js/motivation.js`), das im Takt der Tonspur `motivation/motivation.m4a|ogg` animiert ist: mit Namen, Lernstand und Tagen bis zur Prüfung. Tonspur (Beat, Effekte, Sprecher) und Zeitplan (`js/motivation-daten.js`) erzeugt `werkzeuge/motivation/make.py`.
+
+## Zusammenfassung als PDF
+Auf der Fachübersicht und auf der Seite «Theorie lernen» gibt es den Knopf **«Zusammenfassung laden»**. Er lädt pro Fach ein PDF herunter:
+Titelblatt, anklickbares Inhaltsverzeichnis, «Auf einen Blick» (alle Pakete mit Merksätzen), alle Kapitel ausführlich
+(NMG mit Knöpkes Sternfolien), Lernkarten zum Abdecken im Anhang.
+
+Die PDFs entstehen direkt aus `js/inhalt/*.js`. Nach einer Inhaltsänderung neu erzeugen:
+`python3 werkzeuge/zusammenfassung/make.py` (braucht node, Playwright mit Chromium, pypdf, Pillow).
+Das Skript schreibt die PDFs nach `zusammenfassung/` und aktualisiert `js/inhalt/zusammenfassung.js` (Seitenzahl, Grösse, Stand).
+
+## Benachrichtigungen
+Neue Chatnachrichten und Freundschaftsanfragen erscheinen als rotes Abzeichen beim 👥-Symbol oben, als kurze Meldung oben rechts
+(antippen öffnet den Chat), im Menü und als Zahl im Browser-Tab. Die Seite schaut alle 15 Sekunden nach und sofort, wenn man zurück in den Tab wechselt.

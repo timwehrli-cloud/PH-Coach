@@ -688,3 +688,48 @@ html.mv-open, html.mv-open body { overflow: hidden; }
 .mv-end-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .mv-end-row button { font: 700 17px var(--body); border-radius: 999px; padding: 13px 22px; cursor: pointer; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); color: #fff; }
 .mv-end-row .mv-go { background: linear-gradient(180deg, #ff453a, #c8102e); border: 0; font-weight: 800; font-size: 19px; padding: 15px 28px; box-shadow: 0 12px 30px -10px rgba(255, 40, 40, .8); }
+
+/* =====================================================================
+   Zusammenfassung als PDF
+   ===================================================================== */
+.zf-box { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 18px 22px; background: var(--paper);
+  border: 1.5px solid var(--line); border-radius: 22px; }
+.zf-ic { flex: none; width: 54px; height: 54px; display: grid; place-items: center; font-size: 28px; background: var(--acc-soft); border-radius: 16px; }
+.zf-txt { flex: 1; min-width: 0; }
+.zf-txt b { display: block; font-family: var(--head); font-size: 20px; line-height: 1.2; }
+.zf-txt small { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.4; margin-top: 2px; }
+.zf-txt small.zf-meta { color: var(--muted); font-size: 13px; }
+.zf-btn { flex: none; }
+.zf-link { margin: 14px 0 0; }
+@media (max-width: 600px) {
+  .zf-box { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .zf-ic { width: 46px; height: 46px; font-size: 24px; }
+  .zf-txt { flex-basis: calc(100% - 60px); }
+  .zf-btn { width: 100%; }
+}
+
+/* =====================================================================
+   Benachrichtigung bei neuen Chatnachrichten und Anfragen
+   ===================================================================== */
+.icon-btn.has-new { border-color: var(--low); background: var(--low-bg); }
+.badge.pop { animation: badgePop .55s cubic-bezier(.3, 1.6, .5, 1) 3; }
+@keyframes badgePop { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.dd-item small[hidden] { display: none; }
+#socMenu { color: var(--low); font-weight: 700; }
+.person.unread { border-color: var(--low); background: var(--low-bg); }
+.pill.new { background: var(--low); }
+
+#notif { position: fixed; top: 76px; right: 18px; z-index: 900; display: flex; align-items: stretch; width: 400px; max-width: calc(100vw - 24px);
+  background: var(--paper); border: 1.5px solid var(--low); border-radius: 18px; box-shadow: var(--shadow-lg);
+  transform: translateY(-14px); opacity: 0; pointer-events: none; transition: transform .25s ease, opacity .25s ease; }
+#notif.show { transform: none; opacity: 1; pointer-events: auto; }
+.notif-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 4px 12px 14px; background: none; border: 0;
+  text-align: left; cursor: pointer; border-radius: 16px 0 0 16px; }
+.notif-go .av { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 26px; border-radius: 50%; background: var(--low-bg); }
+.notif-txt { min-width: 0; }
+.notif-txt b { display: block; font-size: 15px; line-height: 1.3; }
+.notif-txt small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.notif-x { flex: none; width: 42px; border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; border-radius: 0 16px 16px 0; }
+.notif-x:hover { color: var(--ink); }
+@media (max-width: 600px) { #notif { top: 66px; left: 10px; right: 10px; width: auto; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .badge.pop { animation: none; } }

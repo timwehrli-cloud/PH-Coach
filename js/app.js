@@ -119,7 +119,7 @@
     return `<header class="top">
       <a class="brand" href="#/${fid || "fach"}">${LOGO}<span>PH-Coach</span></a>
       <div class="top-right">
-        <a class="icon-btn" href="#/freunde" title="Freunde & Chat" aria-label="Freunde und Chat">👥<span class="badge" id="socBadge" ${socialCount() ? "" : "hidden"}>${socialCount()}</span></a>
+        <a class="icon-btn ${socialCount() ? "has-new" : ""}" href="#/freunde" title="${socialCount() ? "Freunde & Chat: " + esc(socialText()) : "Freunde & Chat"}" aria-label="Freunde und Chat">👥<span class="badge" id="socBadge" ${socialCount() ? "" : "hidden"}>${socialCount()}</span></a>
         ${F ? `<div class="dd" data-dd>
           <button class="chip-btn" data-act="dd" aria-haspopup="true"><span class="dot"></span>${esc(F.icon)} ${esc(F.name)} <span class="caret">▾</span></button>
           <div class="dd-menu" role="menu"><div class="dd-title">Fach wechseln</div>
@@ -130,7 +130,7 @@
           <div class="dd-menu right" role="menu">
             <div class="dd-title">${esc(a.name || "")}</div>
             <button class="dd-item" data-act="nav" data-h="#/profil"><span>👤</span><span><b>Mein Profil</b><small>Was du schon geschafft hast</small></span></button>
-            <button class="dd-item" data-act="nav" data-h="#/freunde"><span>👥</span><span><b>Freunde & Chat</b></span></button>
+            <button class="dd-item" data-act="nav" data-h="#/freunde"><span>👥</span><span><b>Freunde & Chat</b><small id="socMenu" ${socialCount() ? "" : "hidden"}>${socialText()}</small></span></button>
             <button class="dd-item" data-act="nav" data-h="#/konto"><span>⚙️</span><span><b>Profilbild & Code ändern</b></span></button>
             <button class="dd-item" data-act="nav" data-h="#/fach"><span>🧭</span><span><b>Fachauswahl</b></span></button>
             <button class="dd-item" data-act="theme"><span>${isDark() ? "☀️" : "🌙"}</span><span><b>${isDark() ? "Heller Modus" : "Darkmode"}</b></span></button>
@@ -215,7 +215,7 @@
 
   async function logout(silent) {
     if (S.token && !silent) API.logout(S.token);
-    S.token = null; S.account = null; S.prog = {}; S.karten = null; S.accounts = null; S.social = null; stopChat();
+    S.token = null; S.account = null; S.prog = {}; S.karten = null; S.accounts = null; S.social = null; S.socPrev = null; stopChat(); hideNotif(); updateSocBadge();
     STORE.del("phc-token");
     go("#/");
   }
@@ -263,6 +263,19 @@
   /* ================================================================== */
   /*  ÜBERSICHT EINES FACHS                                              */
   /* ================================================================== */
+  /* ---------- Zusammenfassung als PDF (erzeugt mit werkzeuge/zusammenfassung/make.py) ---------- */
+  const zfInfo = (fid) => (window.PHC_ZF || {})[fid];
+  const zfHref = (z) => esc(z.datei) + "?v=" + esc(z.v || "");
+  function zfBox(fid) {
+    const z = zfInfo(fid); if (!z) return "";
+    const was = fid === "nmg" ? "alle Kapitel, Merksätze, Knöpkes Sternfolien und Lernkarten" : "alle Themen, Merksätze, Abbildungen und Lernkarten";
+    return `<div class="zf-box"><span class="zf-ic">📄</span>
+      <div class="zf-txt"><b>Zusammenfassung ${esc(fach(fid).name)}</b><small>${was} · zum Lesen am Handy oder Ausdrucken</small>
+        <small class="zf-meta">PDF · ${z.seiten} Seiten · ${String(z.mb).replace(".", ",")} MB · Stand ${esc(z.stand)}</small></div>
+      <a class="btn primary zf-btn" href="${zfHref(z)}" download="${esc(z.datei.split("/").pop())}" data-zf="${fid}">⬇️ Zusammenfassung laden</a></div>`;
+  }
+  const zfLink = (fid) => { const z = zfInfo(fid); return z ? `<p class="zf-link"><a class="btn ghost small" href="${zfHref(z)}" download="${esc(z.datei.split("/").pop())}">📄 Zusammenfassung als PDF laden</a></p>` : ""; };
+
   function viewDashboard(fid) {
     const F = fach(fid), st = stats(fid);
     const nextP = allePakete(F).find(p => !getP(fid, "read", p.id));
@@ -289,6 +302,7 @@
           ${st.exams.length ? sparkline(st.exams.slice(0, 8).reverse().map(e => e.note)) : progress(0)}
           <span class="tile-go">Prüfung starten →</span></a>
       </div>
+      ${zfBox(fid)}
       ${motivKnopf(fid)}`);
   }
 
@@ -312,7 +326,7 @@
     const hasStars = allePakete(F).some(p => p.stern);
     const kaps = F.kapitel.filter(k => !only || (k.pakete || []).some(p => p.stern));
     page(fid, `${crumbs(fid, [{ t: "Theorie lernen" }])}
-      <section class="hero small"><h1>📖 Theorie lernen</h1><p class="lead">${st.read} von ${st.pakete} Lernpaketen erledigt. Jedes Paket dauert nur wenige Minuten.</p>${progress(pct(st.read, st.pakete))}</section>
+      <section class="hero small"><h1>📖 Theorie lernen</h1><p class="lead">${st.read} von ${st.pakete} Lernpaketen erledigt. Jedes Paket dauert nur wenige Minuten.</p>${progress(pct(st.read, st.pakete))}${zfLink(fid)}</section>
       ${platzhalterHinweis(F)}
       ${hasStars ? `<div class="row wrapline filterbar"><label class="switch"><input type="checkbox" data-act="theostern" data-f="${fid}" ${only ? "checked" : ""}><span></span>Nur ⭐ Sternstoff zeigen</label><span class="muted small">⭐ = auf den Folien mit blauem Stern markiert (Knöpke): für die Prüfung besonders relevant.</span></div>` : ""}
       <ol class="chapters">${kaps.map(k => {
@@ -998,18 +1012,79 @@
   /*  FREUNDE · CHAT · PROFIL                                            */
   /* ================================================================== */
   const curF = () => (S.account && S.account.prefs.fach && fach(S.account.prefs.fach)) ? S.account.prefs.fach : "";
-  const socialCount = () => S.social ? S.social.eingang.length + S.social.freunde.reduce((n, f) => n + (+f.ungelesen || 0), 0) : 0;
+  // Ungelesene Nachrichten (ohne den gerade offenen Chat) und offene Freundschaftsanfragen
+  const unread = (f) => (S.chat && S.chat.mit === f.id) ? 0 : (+f.ungelesen || 0);
+  const msgCount = () => S.social ? S.social.freunde.reduce((n, f) => n + unread(f), 0) : 0;
+  const socialCount = () => S.social ? S.social.eingang.length + msgCount() : 0;
+  const socialText = () => {
+    const m = msgCount(), a = S.social ? S.social.eingang.length : 0, t = [];
+    if (m) t.push(m === 1 ? "1 neue Nachricht" : m + " neue Nachrichten");
+    if (a) t.push(a === 1 ? "1 Anfrage" : a + " Anfragen");
+    return t.join(" · ");
+  };
+  const BASIS_TITEL = document.title;
+  function updateSocBadge(neu) {
+    const n = S.token ? socialCount() : 0;
+    const b = document.getElementById("socBadge");
+    if (b) {
+      b.textContent = n > 99 ? "99+" : n; b.hidden = !n;
+      b.parentElement.classList.toggle("has-new", !!n);
+      b.parentElement.title = n ? "Freunde & Chat: " + socialText() : "Freunde & Chat";
+      if (neu) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+    }
+    const m = document.getElementById("socMenu");
+    if (m) { m.textContent = socialText(); m.hidden = !n; }
+    document.title = (n ? "(" + (n > 99 ? "99+" : n) + ") " : "") + BASIS_TITEL;
+  }
+
+  /* Benachrichtigung oben rechts, wenn eine Nachricht oder Anfrage neu dazukommt */
+  function hideNotif() { const el = document.getElementById("notif"); if (el) { el.classList.remove("show"); clearTimeout(hideNotif._t); } }
+  function showNotif(list) {
+    if (!S.account || !list.length) return;
+    let el = document.getElementById("notif");
+    if (!el) { el = document.createElement("div"); el.id = "notif"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    const msgs = list.filter(x => x.typ === "msg"), reqs = list.filter(x => x.typ === "req");
+    let av, titel, text, ziel;
+    if (msgs.length === 1 && !reqs.length) {
+      const x = msgs[0]; av = x.p.avatar; ziel = "#/chat/" + x.p.id;
+      titel = "💬 Neue Nachricht von " + x.p.name;
+      text = x.n > 1 ? x.n + " ungelesene Nachrichten · Tippen zum Lesen" : "Tippen zum Lesen";
+    } else if (msgs.length) {
+      const n = msgs.reduce((s, x) => s + x.n, 0); av = "💬"; ziel = "#/freunde";
+      titel = n + " neue Nachrichten";
+      text = "von " + msgs.map(x => x.p.name).join(", ") + (reqs.length ? " · dazu " + reqs.length + " Freundschaftsanfrage" + (reqs.length > 1 ? "n" : "") : "");
+    } else {
+      av = reqs[0].p.avatar; ziel = "#/freunde";
+      titel = reqs.length === 1 ? "📬 " + reqs[0].p.name + " möchte mit dir befreundet sein" : "📬 " + reqs.length + " neue Freundschaftsanfragen";
+      text = "Tippen zum Annehmen";
+    }
+    el.innerHTML = `<button class="notif-go" data-act="notifgo" data-h="${esc(ziel)}"><span class="av">${esc(av || "🎓")}</span><span class="notif-txt"><b>${esc(titel)}</b><small>${esc(text)}</small></span></button><button class="notif-x" data-act="notifx" aria-label="Benachrichtigung schliessen">✕</button>`;
+    el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+    clearTimeout(hideNotif._t); hideNotif._t = setTimeout(hideNotif, 9000);
+  }
   const fmtTag = (iso) => iso ? new Date(iso).toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" }) : "–";
   const fmtZeit = (iso) => new Date(iso).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
 
   async function refreshSocial() {
     if (!S.token || !API.social) return;
-    try { S.social = await API.social(S.token); S.socialFehlt = false; }
+    const tok = S.token;
+    try { const so = await API.social(tok); if (S.token !== tok) return; S.social = so; S.socialFehlt = false; }
     catch (e) { if (e.code === "FEHLT") S.socialFehlt = true; else if (e.code === "SITZUNG") handleErr(e); else console.error(e); }
-    const b = document.getElementById("socBadge");
-    if (b) { const n = socialCount(); b.textContent = n; b.hidden = !n; }
+    let neu = [];
+    if (S.social) {
+      const prev = S.socPrev || { m: {}, e: new Set() };
+      for (const f of S.social.freunde) { const u = unread(f); if (u > (prev.m[f.id] || 0)) neu.push({ typ: "msg", p: f, n: u }); }
+      for (const x of S.social.eingang) if (!prev.e.has(x.id)) neu.push({ typ: "req", p: x });
+      S.socPrev = { m: Object.fromEntries(S.social.freunde.map(f => [f.id, unread(f)])), e: new Set(S.social.eingang.map(x => x.id)) };
+      // Im offenen Chat mit genau dieser Person braucht es keine Meldung
+      neu = neu.filter(x => !(x.typ === "msg" && location.hash === "#/chat/" + x.p.id));
+      if (neu.length) showNotif(neu);
+    }
+    updateSocBadge(neu.length > 0);
   }
-  setInterval(() => { if (S.token && S.account && !S.chat && document.visibilityState === "visible") refreshSocial(); }, 30000);
+  // Alle 15 Sekunden nachschauen (auch während eines Chats) und sofort, wenn man zur Seite zurückkehrt
+  setInterval(() => { if (S.token && S.account && document.visibilityState === "visible") refreshSocial(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.token && S.account) refreshSocial(); });
 
   const fehltHinweis = () => `<div class="note-info"><b>Freunde & Chat werden gerade eingerichtet.</b> Die Datenbank für diese Funktion ist noch nicht aktiviert – bald geht's los.</div>`;
   const personAv = (p) => `<span class="av">${esc(p.avatar || "🎓")}</span>`;
@@ -1034,8 +1109,8 @@
       ${so.eingang.length ? sec("📬 Anfragen an dich", so.eingang.length, `<div class="soc-list">${so.eingang.map(p => `
         <div class="person">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b><small>möchte mit dir befreundet sein · ${fmtTag(p.seit)}</small></span>
           <span class="acts"><button class="btn primary small" data-act="fr" data-a="annehmen" data-id="${p.id}">✓ Annehmen</button><button class="btn ghost small" data-act="fr" data-a="ablehnen" data-id="${p.id}">Ablehnen</button></span></div>`).join("")}</div>`) : ""}
-      ${sec("💬 Deine Freunde", so.freunde.length, so.freunde.length ? `<div class="soc-list">${so.freunde.map(p => `
-        <div class="person"><a class="who-link" href="#/profil/${p.id}">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b><small>${+p.ungelesen ? `<span class="pill">${p.ungelesen} neu</span> ` : ""}${p.letzte ? "Letzte Nachricht " + fmtDate(p.letzte) : "Befreundet seit " + fmtTag(p.seit)}</small></span></a>
+      ${sec("💬 Deine Freunde", so.freunde.length, so.freunde.length ? `<div class="soc-list">${so.freunde.slice().sort((x, y) => (+y.ungelesen || 0) - (+x.ungelesen || 0)).map(p => `
+        <div class="person ${+p.ungelesen ? "unread" : ""}"><a class="who-link" href="#/profil/${p.id}">${personAv(p)}<span class="who-txt"><b>${esc(p.name)}</b><small>${+p.ungelesen ? `<span class="pill new">💬 ${p.ungelesen} neu</span> ` : ""}${p.letzte ? "Letzte Nachricht " + fmtDate(p.letzte) : "Befreundet seit " + fmtTag(p.seit)}</small></span></a>
           <span class="acts"><a class="btn primary small" href="#/chat/${p.id}">💬 Chat</a><a class="btn ghost small" href="#/profil/${p.id}">👤 Profil</a></span></div>`).join("")}</div>`
         : `<div class="empty">Noch keine Freunde. Schick unten eine Anfrage an deine Mitstudierenden!</div>`)}
       ${so.ausgang.length ? sec("⏳ Gesendete Anfragen", so.ausgang.length, `<div class="soc-list">${so.ausgang.map(p => `
@@ -1088,7 +1163,7 @@
       if (S.chat !== c) return;
       if (neu.length) { c.msgs = c.msgs.concat(neu); c.last = neu[neu.length - 1].id; }
       if (neu.length || first) drawMsgs();
-      if (neu.some(m => !m.mir) && S.social) { const f = S.social.freunde.find(x => x.id === c.mit); if (f) f.ungelesen = 0; }
+      if (neu.some(m => !m.mir) && S.social) { const f = S.social.freunde.find(x => x.id === c.mit); if (f) f.ungelesen = 0; if (S.socPrev) S.socPrev.m[c.mit] = 0; updateSocBadge(); }
     } catch (e) {
       if (e.code === "KEINE_FREUNDE") { stopChat(); S.social = null; toast("Ihr seid nicht mehr befreundet.", true); go("#/freunde"); }
       else if (first) handleErr(e, "Chat konnte nicht geladen werden.");
@@ -1259,8 +1334,8 @@
     }
     const [f, sec, a, b] = parts;
     if (!f) { const p = S.account.prefs.fach; return go(p && fach(p) ? "#/" + p : "#/fach"); }
-    if (f === "fach") return viewFachwahl();
     if (!S.social && !S.socialLaedt) { S.socialLaedt = true; refreshSocial().finally(() => { S.socialLaedt = false; }); }
+    if (f === "fach") return viewFachwahl();
     if (f === "freunde") return viewFreunde();
     if (f === "chat" && sec) return viewChat(sec);
     if (f === "profil") return viewProfil(sec);
@@ -1293,6 +1368,8 @@
       case "nav": go(d.h); break;
       case "logout": logout(); break;
       case "motiv": motivation(d.f); break;
+      case "notifx": hideNotif(); break;
+      case "notifgo": hideNotif(); go(d.h); break;
       case "theme": setTheme(isDark() ? "light" : "dark"); if (S.token || location.hash.startsWith("#/admin")) render(); else viewLogin(); break;
       case "fr": friendAction(d.id, d.a); break;
       case "myav": setAvatar(d.a); break;
