@@ -1,0 +1,21 @@
+# PH-Coach · Prüfungsvorbereitung
+
+Lernportal zur Prüfungsvorbereitung (PH FHNW) für **NMG** und **Sporttheorie**.
+
+## Für Lernende
+- Account wählen und mit dem **Emoji-Code** (4 Emojis) anmelden.
+- Fach wählen (NMG oder Sporttheorie) – oben rechts jederzeit wechselbar.
+- **Theorie lernen:** Semesterthemen in Kapiteln, «Als gelesen markieren» wird gespeichert.
+- **Lernkarten:** Frage (teils mit Bild) → Antwort → Selbsteinschätzung: gewusst · teils · nicht · gar nicht. Schwaches kommt öfter.
+- **Prüfungssimulator:** prüfungsähnliche Fragen (Single/Multiple Choice, richtig/falsch, Lückentext, offene Fragen) mit Zeitlimit → theoretische Note 1–6.
+
+## Adminbereich
+Link «Adminbereich» auf der Startseite (oder `#/admin`). Login mit dem Supabase-Konto (gleich wie Astrolab). Accounts erstellen, Code ändern, Fortschritt sehen, Login-Infos kopieren.
+
+## Inhalt
+`js/inhalt/nmg.js` und `js/inhalt/sport.js` (Aufbau im Kopf von `nmg.js` beschrieben). Bilder in `bilder/` ablegen und mit `bild: { titel, beschreibung, src: "bilder/…" }` einbinden.
+
+## Technik
+- Statische Webseite (GitHub Pages), Daten im Supabase-Projekt `astrolab` in eigenen `pl_`-Tabellen. Schema: `supabase/schema.sql`.
+- `?demo=1` → Demo-Modus, alles nur auf diesem Gerät.
+- Die Datenbank wird über den Wachhalte-Workflow von Astrolab wach gehalten.

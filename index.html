@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PH-Coach · Prüfungsvorbereitung</title>
+<meta name="theme-color" content="#F5F2EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PH-Coach">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>
+/* Neue Version? Dann einmal frisch laden (GitHub Pages speichert bis zu 10 Min. zwischen) */
+window.PHC_V = "1";
+fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
+  v = (v || "").trim();
+  if (v && v !== window.PHC_V && sessionStorage.getItem("phc-reload") !== v) { sessionStorage.setItem("phc-reload", v); location.reload(); }
+}).catch(() => {});
+</script>
+</head>
+<body>
+<div id="app"><main class="boot"><p>PH-Coach startet …</p></main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>PH-Coach braucht JavaScript.</noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.0/dist/umd/supabase.js"></script>
+<script src="js/config.js?v=1"></script>
+<script src="js/inhalt/platzhalter.js?v=1"></script>
+<script src="js/inhalt/nmg.js?v=1"></script>
+<script src="js/inhalt/sport.js?v=1"></script>
+<script src="js/backend.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
